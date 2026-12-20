@@ -1,0 +1,12 @@
+# Módulo «spinner»: el spinner del carril derecho de INFERNUM (pinball.sculta, líneas 418-422) en un pasillo recto.
+# Espacio local: Z arriba, la bola entra por -Y y sale por +Y. Dos postes a x = ±0.026 dejan 0.046 de pasillo;
+# la paleta (anim_spinner) gira sobre su eje X a z 0.042 y la página la hará girar con el evento «giro».
+
+postes = cyl(0.003, 0.045, segs=12, z0=0, at=[(-0.026, 0, 0), (0.026, 0, 0)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+guias = box(0.006, 0.1, 0.03, z0=0, at=[(-0.026, 0, 0), (0.026, 0, 0)])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.15)
+anim_spinner = box(0.046, 0.0016, 0.022, at=(0, 0, 0), z0=0.020)
+  | mat("spinner_gold", color=(1.0, 0.75, 0.25), metallic=0.9, roughness=0.2) | pivot((0, 0, 0.042))
+spinner_axle = cyl(0.0012, 0.05, axis=x, segs=8, at=(0, 0, 0.042))
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.15)

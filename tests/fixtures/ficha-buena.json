@@ -1,0 +1,27 @@
+{
+  "norma": 1,
+  "id": "rampa_entrada",
+  "clase": "recorrido",
+  "estilo": "infernum",
+  "franjas": ["tiros"],
+  "peso": 1.0,
+  "giro": [-30, 30],
+  "espejable": true,
+  "altura_max": 0.07,
+  "huella": { "poligono": [[-0.03, -0.04], [0.03, -0.04], [0.03, 0.09], [-0.03, 0.09]], "margen": 0.032 },
+  "agujeros": [],
+  "puertos": [
+    { "id": "boca", "tipo": "suelo", "sentido": "entrada",
+      "pos": [0, -0.04, 0], "dir": [0, 1, 0], "ancho": 0.044, "cono_tiro": [-20, 20] },
+    { "id": "salida", "tipo": "rampa", "sentido": "salida",
+      "pos": [0, 0.09, 0.03], "dir": [0, 1, 0.3], "ancho": 0.044 }
+  ],
+  "colisionadores": [
+    { "forma": "muro", "linea": [[-0.022, -0.02], [-0.022, 0.09]], "grosor": 0.004, "alto": 0.05, "material": "plastico" },
+    { "forma": "muro", "linea": [[0.022, -0.02], [0.022, 0.09]], "grosor": 0.004, "alto": 0.05, "material": "plastico" },
+    { "forma": "superficie", "nodo": "col_labio", "material": "plastico" },
+    { "forma": "sensor", "caja": { "centro": [0, 0.0, 0.01], "medidas": [0.04, 0.01, 0.02] }, "evento": "paso" }
+  ],
+  "activos": [],
+  "eventos": ["paso"]
+}

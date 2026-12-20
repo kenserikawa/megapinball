@@ -1,0 +1,190 @@
+{
+  "norma": 2,
+  "id": "flipper_superior",
+  "clase": "recorrido",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros",
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -15,
+    15
+  ],
+  "espejable": true,
+  "altura_max": 0.07,
+  "huella": {
+    "poligono": [
+      [
+        -0.03,
+        -0.06
+      ],
+      [
+        0.062,
+        -0.06
+      ],
+      [
+        0.062,
+        0.07
+      ],
+      [
+        -0.03,
+        0.07
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [
+    {
+      "id": "llegada",
+      "tipo": "suelo",
+      "sentido": "entrada",
+      "pos": [
+        0.03,
+        0.07,
+        0
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "ancho": 0.024,
+      "final": true
+    },
+    {
+      "id": "llegada_alta",
+      "tipo": "alambre",
+      "sentido": "entrada",
+      "pos": [
+        0.03,
+        0.07,
+        0.046
+      ],
+      "dir": [
+        0,
+        -1,
+        -0.2
+      ],
+      "ancho": 0.024,
+      "final": true
+    }
+  ],
+  "colisionadores": [
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.025,
+          -0.055
+        ],
+        [
+          -0.025,
+          0.07
+        ]
+      ],
+      "grosor": 0.006,
+      "alto": 0.03,
+      "material": "metal"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.058,
+          -0.055
+        ],
+        [
+          0.058,
+          0.07
+        ]
+      ],
+      "grosor": 0.006,
+      "alto": 0.03,
+      "material": "metal"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.025,
+          -0.055
+        ],
+        [
+          0.058,
+          -0.055
+        ]
+      ],
+      "grosor": 0.006,
+      "alto": 0.03,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.042,
+        0.02
+      ],
+      "radio": 0.006,
+      "alto": 0.065,
+      "material": "madera"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.03988,
+          0.02212
+        ],
+        [
+          0.058,
+          0.04024
+        ]
+      ],
+      "grosor": 0.006,
+      "alto": 0.065,
+      "material": "madera"
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          0.01,
+          -0.015,
+          0.0135
+        ],
+        "medidas": [
+          0.06,
+          0.04,
+          0.04
+        ]
+      },
+      "evento": "paso",
+      "nodo": "zona_sup"
+    }
+  ],
+  "activos": [
+    {
+      "tipo": "flipper",
+      "id": "sup",
+      "mando": "der",
+      "pivote": [
+        0.036,
+        0
+      ],
+      "L": 0.058,
+      "r0": 0.0105,
+      "r1": 0.006,
+      "alto": 0.022,
+      "reposo": 208,
+      "arriba": 153.6,
+      "nodo": "anim_flipper_sup"
+    }
+  ],
+  "eventos": [
+    "golpe",
+    "paso"
+  ]
+}

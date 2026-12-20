@@ -1,0 +1,16 @@
+OK [19.34ms] parts=4
+- aro: V=702 F=1384 WT=ok NM=0 B=0 g=2 vol=8.66e-7 bbox=[-0.04,-0.04,0.00]..[0.04,0.04,0.00] size=[0.08,0.08,0.00]
+  tags: back(40) bore(256) bottom(376) front(40) left(10) right(30) side(256) top(376)
+- fondo: V=192 F=98 WT=ok NM=0 B=0 g=0 vol=2.65e-6 bbox=[-0.04,-0.04,0.00]..[0.04,0.04,0.00] size=[0.07,0.07,0.00]
+  tags: bottom(1) side(96) top(1)
+- lineas: V=60 F=110 WT=ok NM=0 B=0 g=6 vol=4.01e-7 bbox=[-0.04,-0.03,0.00]..[0.04,0.04,0.00] size=[0.07,0.07,0.00]
+  tags: bottom(40) hole(20) side(10) top(40)
+- luces: V=410 F=500 WT=ok NM=0 B=0 g=0 vol=2.09e-7 bbox=[-0.04,-0.04,0.00]..[0.04,0.05,0.00] size=[0.09,0.08,0.00]
+  tags: cap(200) profile(300)
+diff: +aro (vol=8.66e-7); +fondo (vol=2.65e-6); +lineas (vol=4.01e-7); +luces (vol=2.09e-7)
+lint[WARN|FLOATING_SHELL]: aro: 7 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: luces: 5 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: aro<->fondo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: aro<->lineas: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: aro<->luces: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: fondo<->lineas: parts volumetrically interpenetrate (add clearance or boolean-union)

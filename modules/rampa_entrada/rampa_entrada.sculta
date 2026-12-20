@@ -1,0 +1,18 @@
+# Módulo «rampa_entrada»: arranque de rampa de sangre de INFERNUM (perfil _ramp_u) con su arco de entrada.
+# Espacio local: Z arriba, la bola entra hacia +Y; la boca está en y = -0.04 y la salida (rampa) en
+# (0, 0.09, 0.03), donde empieza el tramo generado.
+
+_ramp_u = [(-0.022, 0), (0.022, 0), (0.022, -0.031), (0.019, -0.031), (0.019, -0.003), (-0.019, -0.003), (-0.019, -0.031), (-0.022, -0.031)]
+# boca curva: arco cóncavo de radio 0.0681 de 0° a 16.7° y luego recta hasta la salida (sin cuña que haga
+# botar la bola)
+_perfil_boca = nurbs([(0, -0.02000, -0.00300), (0, -0.01669, -0.00292), (0, -0.01339, -0.00268), (0, -0.01011, -0.00228), (0, -0.00684, -0.00172), (0, -0.00361, -0.00100), (0, -0.00042, -0.00013), (0, 0.09000, 0.02700)], segs=16)
+
+rampa = sweep(_ramp_u, _perfil_boca)
+  | mat("ramp_blood", color=(0.95, 0.15, 0.08), alpha=0.45, roughness=0.12, emissive=(0.5, 0.05, 0.02), emissive_strength=0.25)
+# superficie de choque: el suelo de la U, de z = 0 en y = -0.02 a z = 0.03 en y = 0.09 con la misma curva
+col_labio = extrude2d([(-0.02, 0), (0.09, 0), (0.09000, 0.03000), (-0.00042, 0.00287), (-0.00361, 0.00200), (-0.00684, 0.00128), (-0.01011, 0.00072), (-0.01339, 0.00032), (-0.01669, 0.00008)], -0.020, 0.020) | rot(90, 0, 90)
+  | mat("col", color=(1, 0, 1))
+arco = union([arc_tube(center=(0, -0.02, 0.032), rx=0.026, rz=0.02, start=0, end=180, r=0.0035), cone(0.004, 0.0, 0.014, segs=6, z0=0.051, at=(0, -0.02, 0))])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+postes = cyl(0.0035, 0.032, segs=10, z0=0, at=[(-0.026, -0.02, 0), (0.026, -0.02, 0)])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)

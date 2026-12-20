@@ -1,0 +1,24 @@
+# Módulo «lapida»: lápida gótica de INFERNUM con una cruz invertida de brasas y la piedra agrietada.
+# Espacio local: Z arriba, la cara mira a -Y; anclada en el centro de su zócalo. Norma de módulos v2 (ver module.json).
+# La losa (x ±0.014, y ±0.004) acaba en medio punto de radio 0.014 centrado a z 0.032; la cara lleva un panel
+# rehundido 0.4 mm, la cruz en relieve y dos grietas talladas con el fondo oscuro.
+
+# Arco de medio punto en el plano XZ: radio r, centro a altura zc, base a altura zb (contorno antihorario).
+def arco(r, zc, zb, n) = [(r * cos(pi * min(i, n) / n) * (1 - 2 * max(0, i - n - 1)), zc + r * sin(pi * min(i, n) / n) - (zc - zb) * min(1, max(0, i - n))) for i in range(n + 3)]
+# Contorno XZ extruido en Y entre y0 e y1 (y0 < y1).
+def placa(poly, y0, y1) = extrude2d(poly, -y1, -y0) | rot(90, 0, 0)
+
+_g1 = [(-0.01181, 0.03092), (-0.01011, 0.02982), (-0.00871, 0.03080), (-0.00721, 0.02967), (-0.00590, 0.03050), (-0.00719, 0.02993), (-0.00869, 0.03120), (-0.01009, 0.03038), (-0.01139, 0.03148)]
+_g2 = [(0.01015, 0.03915), (0.00898, 0.03778), (0.00789, 0.03850), (0.00596, 0.03673), (0.00440, 0.03690), (0.00604, 0.03647), (0.00791, 0.03810), (0.00902, 0.03722), (0.01065, 0.03865)]
+
+zocalo = box(0.036, 0.016, 0.005, z0=0)
+  | bevel(top_rim, 0.0008)
+  | mat("stone_dark", color=(0.2717, 0.2601, 0.2601), roughness=0.9)
+losa = placa(arco(0.014, 0.032, 0.005, 20), -0.004, 0.004)
+  | cut(placa(arco(0.0115, 0.032, 0.0085, 16), -0.005, -0.0036))
+  | cut(union([placa(_g1, -0.005, -0.00305), placa(_g2, -0.005, -0.00305)]))
+  | mat("stone", color=(0.4366, 0.4236, 0.4236), roughness=0.85)
+cruz = placa([(0.0013, 0.0201), (0.0013, 0.0332), (0.0021, 0.0347), (0, 0.036), (-0.0021, 0.0347), (-0.0013, 0.0332), (-0.0013, 0.0201), (-0.0037, 0.0201), (-0.0052, 0.0209), (-0.0065, 0.0188), (-0.0052, 0.0167), (-0.0037, 0.0175), (-0.0013, 0.0175), (-0.0013, 0.0148), (-0.0021, 0.0133), (0, 0.012), (0.0021, 0.0133), (0.0013, 0.0148), (0.0013, 0.0175), (0.0037, 0.0175), (0.0052, 0.0167), (0.0065, 0.0188), (0.0052, 0.0209), (0.0037, 0.0201)], -0.0044, -0.0035)
+  | mat("ember", color=(1.0, 0.2478, 0.0999), roughness=0.5, emissive=(1.0, 0.2209, 0.0), emissive_strength=2.5)
+grietas = union([placa(_g1, -0.00345, -0.003), placa(_g2, -0.00345, -0.003)])
+  | mat("stone_dark", color=(0.2717, 0.2601, 0.2601), roughness=0.9)

@@ -1,0 +1,24 @@
+OK [291.49ms] parts=7
+- base: V=170 F=196 WT=ok NM=0 B=0 g=0 vol=6.80e-6 bbox=[-0.01,-0.01,0.00]..[0.01,0.01,0.01] size=[0.03,0.03,0.01]
+  tags: cap(56) profile(140)
+- craneo: V=1383 F=2762 WT=ok NM=0 B=0 g=0 vol=1.85e-5 bbox=[-0.02,-0.02,0.01]..[0.02,0.02,0.05] size=[0.03,0.03,0.03]
+  tags: back(8) bottom(6) remesh(2434) side(12) surface(298) top(4)
+- cuernos: V=644 F=620 WT=ok NM=0 B=0 g=0 vol=2.41e-6 bbox=[-0.03,-0.00,0.03]..[0.03,0.02,0.06] size=[0.07,0.02,0.03]
+  tags: cap_end(2) cap_start(2) sweep(616)
+- dientes: V=50 F=35 WT=ok NM=0 B=0 g=0 vol=4.83e-8 bbox=[-0.01,-0.02,0.02]..[0.01,-0.02,0.02] size=[0.01,0.00,0.00]
+  tags: bottom(5) side(25) top(5)
+- huesos: V=623 F=1246 WT=ok NM=0 B=0 g=1 vol=1.38e-6 bbox=[-0.03,-0.02,0.00]..[0.03,0.03,0.01] size=[0.05,0.05,0.01]
+  tags: remesh(1246)
+- nariz: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=8.70e-9 bbox=[-0.00,-0.02,0.02]..[0.00,-0.02,0.03] size=[0.00,0.00,0.00]
+  tags: bottom(1) side(6) top(1)
+- ojos: V=200 F=224 WT=ok NM=0 B=0 g=0 vol=4.28e-7 bbox=[-0.01,-0.02,0.03]..[0.01,-0.01,0.03] size=[0.02,0.01,0.01]
+  tags: surface(224)
+diff: +base (vol=6.80e-6); +craneo (vol=1.85e-5); +cuernos (vol=2.41e-6); +dientes (vol=4.83e-8); +huesos (vol=1.38e-6); +nariz (vol=8.70e-9); +ojos (vol=4.28e-7)
+lint[WARN|FLOATING_SHELL]: cuernos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: dientes: 5 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: ojos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: base<->craneo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: base<->huesos: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: craneo<->cuernos: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: craneo<->dientes: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: craneo<->ojos: parts volumetrically interpenetrate (add clearance or boolean-union)

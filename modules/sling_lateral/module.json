@@ -1,0 +1,114 @@
+{
+  "norma": 2,
+  "id": "sling_lateral",
+  "clase": "obstaculo",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros",
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -90,
+    90
+  ],
+  "espejable": true,
+  "altura_max": 0.045,
+  "huella": {
+    "poligono": [
+      [
+        -0.024,
+        0.06542
+      ],
+      [
+        0.02441,
+        -0.0314
+      ],
+      [
+        -0.024,
+        -0.04848
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [],
+  "colisionadores": [
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.016,
+          -0.028
+        ],
+        [
+          -0.018,
+          0.04
+        ]
+      ],
+      "grosor": 0.004,
+      "alto": 0.03,
+      "material": "goma"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.018,
+          0.04
+        ],
+        [
+          -0.018,
+          -0.04
+        ],
+        [
+          0.016,
+          -0.028
+        ]
+      ],
+      "grosor": 0.004,
+      "alto": 0.03,
+      "material": "goma"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        -0.018,
+        0.04
+      ],
+      "radio": 0.0035,
+      "alto": 0.034,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        -0.018,
+        -0.04
+      ],
+      "radio": 0.0035,
+      "alto": 0.034,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.016,
+        -0.028
+      ],
+      "radio": 0.0035,
+      "alto": 0.034,
+      "material": "metal"
+    }
+  ],
+  "activos": [
+    {
+      "tipo": "sling",
+      "colisionador": 0,
+      "impulso": 0.8
+    }
+  ],
+  "eventos": [
+    "golpe"
+  ]
+}

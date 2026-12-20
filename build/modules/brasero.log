@@ -1,0 +1,19 @@
+OK [49.65ms] parts=6
+- borde: V=240 F=480 WT=ok NM=0 B=0 g=1 vol=1.19e-6 bbox=[-0.02,-0.02,0.04]..[0.02,0.02,0.04] size=[0.04,0.04,0.00]
+  tags: cap(192) profile(192) side(96)
+- brasas: V=444 F=892 WT=ok NM=0 B=0 g=2 vol=2.07e-6 bbox=[-0.01,-0.01,0.03]..[0.01,0.01,0.04] size=[0.02,0.02,0.01]
+  tags: remesh(892)
+- cuenco: V=310 F=336 WT=ok NM=0 B=0 g=0 vol=9.15e-6 bbox=[-0.02,-0.02,0.02]..[0.02,0.02,0.04] size=[0.04,0.04,0.01]
+  tags: cap(56) profile(280)
+- llamas: V=194 F=384 WT=ok NM=0 B=0 g=0 vol=2.60e-6 bbox=[-0.01,-0.01,0.04]..[0.01,0.01,0.07] size=[0.02,0.02,0.03]
+  tags: bottom(25) loft(354) top(5)
+- patas: V=363 F=714 WT=ok NM=0 B=0 g=0 vol=7.43e-7 bbox=[-0.01,-0.01,-0.00]..[0.01,0.01,0.02] size=[0.03,0.02,0.03]
+  tags: cap_start(12) surface(362) sweep(340)
+- pinchos: V=84 F=120 WT=ok NM=0 B=0 g=0 vol=8.96e-8 bbox=[-0.02,-0.02,0.04]..[0.02,0.02,0.04] size=[0.04,0.04,0.01]
+  tags: bottom(48) side(72)
+diff: +borde (vol=1.19e-6); +brasas (vol=2.07e-6); +cuenco (vol=9.15e-6); +llamas (vol=2.60e-6); +patas (vol=7.43e-7); +pinchos (vol=8.96e-8)
+lint[WARN|FLOATING_SHELL]: patas: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: pinchos: 12 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: borde<->pinchos: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: brasas<->llamas: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cuenco<->patas: parts volumetrically interpenetrate (add clearance or boolean-union)

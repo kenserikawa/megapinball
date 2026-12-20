@@ -1,0 +1,119 @@
+OK [55.03ms] parts=30
+- ag_blue: V=80 F=60 WT=ok NM=0 B=0 g=0 vol=1.73e-6 bbox=[-0.20,-0.15,0.03]..[0.20,-0.10,0.03] size=[0.41,0.05,0.00]
+  tags: back(10) bottom(10) front(10) left(10) right(10) top(10)
+- ag_gold: V=80 F=60 WT=ok NM=0 B=0 g=0 vol=1.73e-6 bbox=[-0.20,-0.15,0.03]..[0.20,-0.10,0.03] size=[0.41,0.05,0.00]
+  tags: back(10) bottom(10) front(10) left(10) right(10) top(10)
+- ag_green: V=64 F=48 WT=ok NM=0 B=0 g=0 vol=1.38e-6 bbox=[-0.19,-0.15,0.03]..[0.19,-0.10,0.03] size=[0.38,0.05,0.00]
+  tags: back(8) bottom(8) front(8) left(8) right(8) top(8)
+- ag_red: V=80 F=60 WT=ok NM=0 B=0 g=0 vol=1.73e-6 bbox=[-0.20,-0.15,0.03]..[0.20,-0.10,0.03] size=[0.41,0.05,0.00]
+  tags: back(10) bottom(10) front(10) left(10) right(10) top(10)
+- ag_violet: V=80 F=60 WT=ok NM=0 B=0 g=0 vol=1.73e-6 bbox=[-0.20,-0.15,0.03]..[0.20,-0.10,0.03] size=[0.41,0.05,0.00]
+  tags: back(10) bottom(10) front(10) left(10) right(10) top(10)
+- anim_flipper_der: V=156 F=308 WT=ok NM=0 B=0 g=0 vol=3.74e-5 bbox=[0.02,-0.04,0.00]..[0.10,0.01,0.03] size=[0.09,0.05,0.02]
+  tags: bottom(84) side(100) top(124)
+- anim_flipper_der_goma: V=116 F=228 WT=ok NM=0 B=0 g=0 vol=2.42e-5 bbox=[0.01,-0.04,0.01]..[0.10,0.01,0.02] size=[0.09,0.06,0.01]
+  tags: bottom(84) side(60) top(84)
+- anim_flipper_izq: V=156 F=308 WT=ok NM=0 B=0 g=0 vol=3.74e-5 bbox=[-0.10,-0.04,0.00]..[-0.02,0.01,0.03] size=[0.09,0.05,0.02]
+  tags: bottom(84) side(100) top(124)
+- anim_flipper_izq_goma: V=116 F=228 WT=ok NM=0 B=0 g=0 vol=2.42e-5 bbox=[-0.10,-0.04,0.01]..[-0.01,0.01,0.02] size=[0.09,0.06,0.01]
+  tags: bottom(84) side(60) top(84)
+- apron: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.00121 bbox=[-0.24,-0.17,0.00]..[0.24,-0.06,0.03] size=[0.47,0.11,0.03]
+  tags: bottom(1) side(8) top(1)
+- apron_faces: V=64 F=36 WT=ok NM=0 B=0 g=0 vol=1.84e-7 bbox=[-0.17,-0.12,0.03]..[0.17,-0.10,0.03] size=[0.34,0.01,0.00]
+  tags: bottom(2) side(32) top(2)
+- apron_halos: V=192 F=192 WT=ok NM=0 B=0 g=2 vol=2.24e-7 bbox=[-0.17,-0.12,0.03]..[0.17,-0.10,0.03] size=[0.34,0.02,0.00]
+  tags: bore(48) bottom(48) side(48) top(48)
+- apron_lead: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=7.60e-6 bbox=[-0.21,-0.15,0.03]..[0.21,-0.10,0.03] size=[0.41,0.05,0.00]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- apron_saints: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=1.08e-6 bbox=[-0.17,-0.15,0.03]..[0.17,-0.12,0.03] size=[0.35,0.03,0.00]
+  tags: bottom(2) side(8) top(2)
+- apron_text: V=736 F=552 WT=ok NM=0 B=0 g=0 vol=7.39e-7 bbox=[-0.05,-0.14,0.03]..[0.05,-0.13,0.03] size=[0.09,0.01,0.00]
+  tags: back(92) bottom(92) front(92) left(92) right(92) text(552) top(92)
+- col_tapa_bloques: V=20 F=14 WT=ok NM=0 B=0 g=0 vol=8.85e-5 bbox=[-0.21,-0.07,0.04]..[0.21,0.08,0.04] size=[0.42,0.14,0.00]
+  tags: bottom(2) side(10) top(2)
+- col_tapa_slings: V=12 F=10 WT=ok NM=0 B=0 g=0 vol=2.35e-5 bbox=[-0.17,0.06,0.04]..[0.17,0.20,0.04] size=[0.34,0.14,0.00]
+  tags: bottom(2) side(6) top(2)
+- inlane_guides: V=100 F=192 WT=ok NM=0 B=0 g=0 vol=8.97e-5 bbox=[-0.21,0.08,-0.00]..[0.21,0.22,0.04] size=[0.42,0.14,0.04]
+  tags: back(4) bottom(32) front(4) side(64) top(88)
+- lower_blocks: V=20 F=14 WT=ok NM=0 B=0 g=0 vol=8.85e-4 bbox=[-0.21,-0.07,0.00]..[0.21,0.08,0.04] size=[0.42,0.14,0.04]
+  tags: bottom(2) side(10) top(2)
+- lower_trim: V=160 F=312 WT=ok NM=0 B=0 g=0 vol=3.09e-6 bbox=[-0.21,0.02,0.04]..[0.21,0.08,0.04] size=[0.42,0.06,0.00]
+  tags: back(4) bottom(108) front(4) left(8) right(8) side(72) top(108)
+- pentagram_eye: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=3.07e-7 bbox=[-0.01,0.09,0.00]..[0.01,0.10,0.00] size=[0.02,0.02,0.00]
+  tags: bottom(1) side(4) top(1)
+- pentagram_ring: V=256 F=256 WT=ok NM=0 B=0 g=1 vol=1.37e-6 bbox=[-0.04,0.05,0.00]..[0.04,0.14,0.00] size=[0.09,0.09,0.00]
+  tags: bore(64) bottom(64) side(64) top(64)
+- pentagram_star: V=180 F=380 WT=ok NM=0 B=0 g=6 vol=1.71e-6 bbox=[-0.04,0.06,0.00]..[0.04,0.14,0.00] size=[0.08,0.08,0.00]
+  tags: back(50) bottom(120) front(50) left(20) right(20) top(120)
+- post_caps: V=96 F=64 WT=ok NM=0 B=0 g=0 vol=1.89e-6 bbox=[-0.21,0.06,0.04]..[0.21,0.22,0.04] size=[0.42,0.16,0.00]
+  tags: bottom(8) side(48) top(8)
+- posts: V=256 F=144 WT=ok NM=0 B=0 g=0 vol=1.98e-5 bbox=[-0.21,0.06,0.00]..[0.21,0.22,0.04] size=[0.42,0.16,0.04]
+  tags: bottom(8) side(128) top(8)
+- shoot_again: V=20 F=12 WT=ok NM=0 B=0 g=0 vol=1.15e-7 bbox=[-0.01,-0.01,0.00]..[0.01,0.01,0.00] size=[0.02,0.01,0.00]
+  tags: bottom(1) side(10) top(1)
+- sling_body: V=12 F=10 WT=ok NM=0 B=0 g=0 vol=1.35e-4 bbox=[-0.16,0.07,0.00]..[0.16,0.19,0.03] size=[0.33,0.11,0.03]
+  tags: bottom(2) side(6) top(2)
+- sling_plastic_trim: V=430 F=860 WT=ok NM=0 B=0 g=2 vol=3.08e-6 bbox=[-0.17,0.06,0.04]..[0.17,0.20,0.04] size=[0.35,0.14,0.00]
+  tags: back(12) bottom(348) front(14) left(8) right(8) side(72) top(398)
+- sling_plastics: V=12 F=10 WT=ok NM=0 B=0 g=0 vol=2.35e-5 bbox=[-0.17,0.06,0.04]..[0.17,0.20,0.04] size=[0.34,0.14,0.00]
+  tags: bottom(2) side(6) top(2)
+- sling_rubbers: V=422 F=844 WT=ok NM=0 B=0 g=2 vol=4.28e-5 bbox=[-0.17,0.06,0.01]..[0.17,0.20,0.02] size=[0.34,0.13,0.01]
+  tags: back(12) bottom(336) front(14) left(8) right(8) side(72) top(394)
+diff: +ag_blue (vol=1.73e-6); +ag_gold (vol=1.73e-6); +ag_green (vol=1.38e-6); +ag_red (vol=1.73e-6); +ag_violet (vol=1.73e-6); +anim_flipper_der (vol=3.74e-5); +anim_flipper_der_goma (vol=2.42e-5); +anim_flipper_izq (vol=3.74e-5); +anim_flipper_izq_goma (vol=2.42e-5); +apron (vol=0.00121); +apron_faces (vol=1.84e-7); +apron_halos (vol=2.24e-7); +apron_lead (vol=7.60e-6); +apron_saints (vol=1.08e-6); +apron_text (vol=7.39e-7); +col_tapa_bloques (vol=8.85e-5); +col_tapa_slings (vol=2.35e-5); +inlane_guides (vol=8.97e-5); +lower_blocks (vol=8.85e-4); +lower_trim (vol=3.09e-6); +pentagram_eye (vol=3.07e-7); +pentagram_ring (vol=1.37e-6); +pentagram_star (vol=1.71e-6); +post_caps (vol=1.89e-6); +posts (vol=1.98e-5); +shoot_again (vol=1.15e-7); +sling_body (vol=1.35e-4); +sling_plastic_trim (vol=3.08e-6); +sling_plastics (vol=2.35e-5); +sling_rubbers (vol=4.28e-5)
+lint[WARN|FLOATING_SHELL]: ag_blue: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_blue: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_blue: extreme aspect ratio (340.4:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: ag_gold: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_gold: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_gold: extreme aspect ratio (340.4:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: ag_green: 8 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_green: paper-thin geometry (wall_proxy=0.0026 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_green: extreme aspect ratio (317.1:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: ag_red: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_red: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_red: extreme aspect ratio (340.4:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: ag_violet: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_violet: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_violet: extreme aspect ratio (340.4:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: apron_faces: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: apron_faces: paper-thin geometry (wall_proxy=0.0029 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: apron_faces: extreme aspect ratio (280.0:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: apron_halos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: apron_halos: paper-thin geometry (wall_proxy=0.0022 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: apron_halos: extreme aspect ratio (285.8:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: apron_lead: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: apron_lead: paper-thin geometry (wall_proxy=0.0019 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: apron_lead: extreme aspect ratio (517.5:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: apron_saints: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: apron_saints: paper-thin geometry (wall_proxy=0.0031 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: apron_saints: extreme aspect ratio (288.3:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: col_tapa_bloques: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: col_tapa_slings: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: inlane_guides: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: lower_blocks: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: lower_trim: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: lower_trim: paper-thin geometry (wall_proxy=0.0040 < 0.0050)
+lint[WARN|FLOATING_SHELL]: post_caps: 8 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: post_caps: paper-thin geometry (wall_proxy=0.0041 < 0.0050)
+lint[WARN|FLOATING_SHELL]: posts: 8 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: sling_body: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: sling_plastic_trim: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: sling_plastic_trim: paper-thin geometry (wall_proxy=0.0027 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: sling_plastic_trim: extreme aspect ratio (231.3:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: sling_plastics: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: sling_rubbers: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: anim_flipper_der<->anim_flipper_der_goma: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: anim_flipper_izq<->anim_flipper_izq_goma: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: apron<->lower_blocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: apron_halos<->apron_saints: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: col_tapa_bloques<->inlane_guides: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: col_tapa_bloques<->lower_blocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: col_tapa_slings<->post_caps: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: col_tapa_slings<->sling_plastics: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: inlane_guides<->lower_blocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: inlane_guides<->posts: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: pentagram_eye<->pentagram_star: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: pentagram_ring<->pentagram_star: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: post_caps<->sling_plastics: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: posts<->sling_rubbers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sling_body<->sling_rubbers: parts volumetrically interpenetrate (add clearance or boolean-union)

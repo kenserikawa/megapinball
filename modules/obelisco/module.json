@@ -1,0 +1,94 @@
+{
+  "norma": 2,
+  "id": "obelisco",
+  "clase": "decorado",
+  "estilo": "infernum",
+  "franjas": [
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -45,
+    45
+  ],
+  "espejable": true,
+  "altura_max": 0.1,
+  "huella": {
+    "poligono": [
+      [
+        -0.017,
+        -0.017
+      ],
+      [
+        0.017,
+        -0.017
+      ],
+      [
+        0.017,
+        0.017
+      ],
+      [
+        -0.017,
+        0.017
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [],
+  "colisionadores": [
+    {
+      "forma": "caja",
+      "centro": [
+        0,
+        0,
+        0.0055
+      ],
+      "medidas": [
+        0.03,
+        0.03,
+        0.011
+      ],
+      "material": "madera"
+    },
+    {
+      "forma": "caja",
+      "centro": [
+        0,
+        0,
+        0.03
+      ],
+      "medidas": [
+        0.016,
+        0.016,
+        0.04
+      ],
+      "material": "madera"
+    }
+  ],
+  "activos": [],
+  "eventos": [],
+  "macizos": [
+    {
+      "poligono": [
+        [
+          -0.007,
+          -0.007
+        ],
+        [
+          0.007,
+          -0.007
+        ],
+        [
+          0.007,
+          0.007
+        ],
+        [
+          -0.007,
+          0.007
+        ]
+      ],
+      "alto": 0.045
+    }
+  ]
+}

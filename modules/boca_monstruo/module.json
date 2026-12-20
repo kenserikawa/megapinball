@@ -1,0 +1,168 @@
+{
+  "norma": 2,
+  "id": "boca_monstruo",
+  "clase": "recorrido",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros",
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -60,
+    60
+  ],
+  "espejable": true,
+  "altura_max": 0.092,
+  "huella": {
+    "poligono": [
+      [
+        -0.07,
+        -0.06
+      ],
+      [
+        0.07,
+        -0.06
+      ],
+      [
+        0.07,
+        0.08
+      ],
+      [
+        -0.07,
+        0.08
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [
+    {
+      "id": "entrada_alta",
+      "tipo": "alambre",
+      "sentido": "entrada",
+      "pos": [
+        0.07,
+        -0.03,
+        0.046
+      ],
+      "dir": [
+        -1,
+        0,
+        -0.2
+      ],
+      "ancho": 0.036
+    },
+    {
+      "id": "expulsion",
+      "tipo": "suelo",
+      "sentido": "salida",
+      "pos": [
+        0,
+        -0.06,
+        0.0135
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "ancho": 0.03
+    }
+  ],
+  "colisionadores": [
+    {
+      "forma": "caja",
+      "centro": [
+        0,
+        0.0225,
+        0.03375
+      ],
+      "medidas": [
+        0.055,
+        0.045,
+        0.0675
+      ],
+      "material": "plastico"
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          0,
+          -0.03,
+          0.03
+        ],
+        "medidas": [
+          0.04,
+          0.04,
+          0.06
+        ]
+      },
+      "evento": "captura",
+      "captura": {
+        "retener": 1.0,
+        "puerto": "expulsion",
+        "velocidad": 1.4
+      }
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          0.0445,
+          -0.03,
+          0.0525
+        ],
+        "medidas": [
+          0.049,
+          0.04,
+          0.035
+        ]
+      },
+      "evento": "captura",
+      "captura": {
+        "retener": 1.0,
+        "puerto": "expulsion",
+        "velocidad": 1.4
+      }
+    }
+  ],
+  "activos": [
+    {
+      "tipo": "scoop",
+      "colisionador": 1
+    },
+    {
+      "tipo": "scoop",
+      "colisionador": 2
+    }
+  ],
+  "eventos": [
+    "captura",
+    "expulsion"
+  ],
+  "macizos": [
+    {
+      "poligono": [
+        [
+          -0.0275,
+          0.0
+        ],
+        [
+          0.0275,
+          0.0
+        ],
+        [
+          0.0275,
+          0.045
+        ],
+        [
+          -0.0275,
+          0.045
+        ]
+      ],
+      "alto": 0.0675
+    }
+  ]
+}

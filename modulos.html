@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de módulos</title>
+<meta name="claude:search" content="Catálogo de los módulos de pinball de estilo Infernum que cumplen la norma modular: zona baja, bumper, banco de dianas, entrada de rampa, entrada de órbita, scoop de calavera, cripta, bumper caldero, diana suelta, tirachinas, poste, compuerta, rampas y puente elevados y decorado. Cada módulo se ve en 3D con sus colisionadores, sus puertos de conexión con nombre, su huella y su margen, junto a su ficha (clase, franjas, giro, puertos, activos, eventos) y el resultado de la validación contra la norma.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Disposición y estilos copiados de piezas.html (catálogo de manual de servicio: papel blanco, banda
+   de tinta, rojo de señal), adaptados: vista 3D y ficha a la izquierda, módulos por clase a la derecha. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141414,#ececec);--dim:light-dark(#5a5a5a,#a2a3a8);--line:light-dark(#dcdcdc,#2c2d31);--well:light-dark(#efefed,#1b1c20);--band:light-dark(#141414,#1f2024);--red:light-dark(#c8102e,#ff5566);--ok:light-dark(#1d7a3a,#5fd08a);--sel:light-dark(#fff0f2,#2b1619)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header{background:var(--band);color:#f3f3f3;padding:12px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+h1{margin:0;font:600 clamp(28px,3vw,36px)/1.05 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+.meta{margin:3px 0 0;color:#bdbdbd;font-size:14px}
+button{font:500 16px/1 Barlow,system-ui,sans-serif;min-height:44px;border-radius:8px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,30vw,420px);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage cat" "spec cat";min-height:0}
+.stage{grid-area:stage;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--well);min-height:280px;overflow:hidden}
+.view{position:relative;min-height:0}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 4px}
+.vbar>*{flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{flex:none;border:0;border-radius:0;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.tg,.seg button{background:var(--bg);color:var(--ink);padding:0 12px;cursor:pointer;white-space:nowrap}
+.tg{border:1px solid var(--line)}
+.tg:hover,.seg button:hover{background:var(--well)}
+[aria-pressed=true].tg,.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.leyenda{position:absolute;left:14px;bottom:10px;margin:0;font-size:13px;color:var(--dim);pointer-events:none;display:flex;flex-wrap:wrap;gap:4px 12px}
+.leyenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.status{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;color:var(--dim);background:var(--well);z-index:3}
+.status[hidden]{display:none}
+.spec{grid-area:spec;border-top:1px solid var(--line);padding:14px max(16px,1.6vw) 16px;max-height:46vh;overflow:auto;container-type:inline-size}
+.sin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 28px}
+@container (max-width:560px){.sin{grid-template-columns:minmax(0,1fr)}}
+h2{margin:0;font:600 clamp(26px,2.6vw,34px)/1.05 "Barlow Condensed",Barlow,sans-serif;overflow-wrap:anywhere}
+.sub{margin:4px 0 10px;color:var(--dim);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.sq{width:44px;padding:0;font-size:20px}
+.figs{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;font-size:15px;align-content:start}
+dt{color:var(--dim)}
+dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+dd small{display:block;color:var(--dim);font-size:13px}
+.k{margin:0 0 4px;font-weight:600;font-size:14px;color:var(--dim)}
+.blk{margin:0 0 12px}
+.veredicto{margin:0 0 10px;font-weight:600}
+.veredicto.ok{color:var(--ok)}
+.veredicto.mal{color:var(--red)}
+.errores{margin:0 0 10px;padding-left:18px;color:var(--red);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:3px 8px 3px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--dim);font-size:14px;min-height:32px}
+pre{margin:6px 0 0;padding:10px;background:var(--well);border-radius:8px;font-size:12px;line-height:1.4;overflow:auto;max-height:320px}
+.cat{grid-area:cat;overflow:auto;border-left:1px solid var(--line);padding:0 14px 28px}
+.cathead{padding:12px 0 2px;margin:0;color:var(--dim);font-size:14px}
+.fam{position:sticky;top:0;z-index:1;background:var(--bg);margin:0 0 8px;padding:14px 0 6px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:baseline;font:600 18px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.fam span{color:var(--dim);font:500 13px Barlow,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+.card{display:grid;gap:2px;align-content:start;padding:10px 10px 10px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:44px}
+.card:hover{border-color:var(--dim)}
+.card[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:var(--sel)}
+.card b{font:600 17px/1.15 "Barlow Condensed",Barlow,sans-serif;overflow-wrap:anywhere}
+.card small{font-size:13px;line-height:1.3;color:var(--dim)}
+.card .ok{color:var(--ok)}
+.card .mal{color:var(--red)}
+@media(max-width:899px){
+  html,body{height:auto}
+  body{display:block}
+  main{display:block}
+  .stage{position:sticky;top:0;z-index:4;height:46svh;min-height:240px;border-bottom:1px solid var(--line)}
+  .spec{max-height:none;border-top:0}
+  .cat{overflow:visible;border-left:0;border-top:1px solid var(--line);padding:0 max(16px,2vw) 28px}
+  .fam{position:static}
+}
+@media(max-width:600px){
+  .stage{height:42svh}
+  .vbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 8px 4px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<script src="build/modules-lib.js"></script>
+<script src="src/geom.js"></script>
+<script src="src/norma.js"></script>
+<script src="src/montaje.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Catálogo de módulos</h1>
+    <p class="meta" id="meta">Cargando la biblioteca…</p>
+  </div>
+</header>
+
+<main>
+  <section class="stage" aria-label="Vista 3D del módulo elegido">
+    <div class="vbar">
+      <div class="seg" role="group" aria-label="Capas">
+        <button type="button" data-capa="modelo" aria-pressed="true">Modelo</button>
+        <button type="button" data-capa="colisionadores" aria-pressed="true">Colisionadores</button>
+        <button type="button" data-capa="puertos" aria-pressed="true">Puertos</button>
+        <button type="button" data-capa="huella" aria-pressed="true">Huella</button>
+        <button type="button" data-capa="margen" aria-pressed="true">Margen</button>
+        <button type="button" data-capa="macizos" aria-pressed="true">Macizos</button>
+        <button type="button" data-capa="apoyos" aria-pressed="true">Apoyos</button>
+      </div>
+      <button type="button" class="tg" id="fit">Encuadrar</button>
+    </div>
+    <div class="view" id="stage">
+      <p class="leyenda"><span><i style="background:#ffd23a"></i>muro</span><span><i style="background:#39d0ff"></i>cilindro</span><span><i style="background:#ff8a2a"></i>caja</span><span><i style="background:#4cff7a"></i>sensor</span><span><i style="background:#ff4cf0"></i>cápsula</span><span><i style="background:#7fb2ff"></i>huella</span><span><i style="background:#3a5a99"></i>margen</span><span><i style="background:#ff3b1f"></i>macizo</span><span><i style="background:#c9a227"></i>apoyo</span></p>
+    </div>
+    <div class="status" id="status"><span>Cargando el visor…</span></div>
+  </section>
+
+  <section class="spec" aria-label="Ficha del módulo">
+    <div class="sin">
+      <div>
+        <h2 id="mName" aria-live="polite">—</h2>
+        <p class="sub" id="mSub"></p>
+        <div class="nav">
+          <button type="button" class="tg sq" id="prev" aria-label="Módulo anterior" title="Anterior (←)">←</button>
+          <button type="button" class="tg sq" id="next" aria-label="Módulo siguiente" title="Siguiente (→)">→</button>
+        </div>
+        <div class="blk" style="margin-top:14px">
+          <p class="veredicto" id="veredicto"></p>
+          <ul class="errores" id="errores" hidden></ul>
+        </div>
+        <dl class="figs" id="figs"></dl>
+      </div>
+      <div>
+        <div class="blk"><p class="k">Puertos</p><div id="puertos"></div></div>
+        <div class="blk"><p class="k">Colisionadores y activos</p><div id="cols"></div></div>
+        <details><summary>Ficha completa (module.json)</summary><pre id="json"></pre></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" aria-label="Todos los módulos">
+    <p class="cathead" id="count"></p>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const PB = window.PB = window.PB || {};
+PB.catalogo = { estado: 'cargando' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const NOMBRE_CLASE = { marco: 'Marco', recorrido: 'Recorridos', obstaculo: 'Obstáculos', decorado: 'Decorado' };
+
+if (!window.PINBALL_MODULES || !PB.norma || !PB.montaje) {
+  $('status').firstElementChild.textContent = 'No se encuentra la biblioteca de módulos: ejecuta python3 tools/build_modules.py';
+  $('meta').textContent = 'Sin biblioteca';
+  PB.catalogo.estado = 'error';
+} else {
+  try { await arrancar(); } catch (e) { $('status').firstElementChild.textContent = 'No se pudo abrir el catálogo: ' + (e && e.message || e); console.error(e); }
+}
+
+async function arrancar() {
+  const BIB = window.PINBALL_MODULES.modulos;
+  // el hash solo lleva letras, cifras y guiones: orbita_entrada <-> #orbita-entrada
+  const aHash = id => id.replace(/_/g, '-');
+  const deHash = h => Object.keys(BIB).find(id => aHash(id) === h.replace(/^#/, '')) || null;
+  const ids = Object.keys(BIB).sort((a, b) => PB.norma.CLASES.indexOf(BIB[a].ficha.clase) - PB.norma.CLASES.indexOf(BIB[b].ficha.clase) || a.localeCompare(b));
+  // validación (no necesita three): la ficha contra la norma, con la info de la malla
+  const resumen = ids.map(id => {
+    const errores = PB.norma.validarFicha(BIB[id].ficha, BIB[id].info);
+    return { id, clase: BIB[id].ficha.clase, errores };
+  });
+  PB.catalogo.resumen = () => resumen.map(r => ({ id: r.id, clase: r.clase, errores: r.errores.length }));
+  const malos = resumen.filter(r => r.errores.length).length;
+  $('meta').textContent = `${ids.length} módulos · norma ${PB.norma.VERSION} · ` + (malos ? `${malos} con errores` : 'todos cumplen la norma');
+  $('count').textContent = `${ids.length} módulos, por clase`;
+
+  // lista por clase
+  const list = $('list');
+  for (const clase of PB.norma.CLASES) {
+    const deClase = resumen.filter(r => r.clase === clase);
+    if (!deClase.length) continue;
+    const h = document.createElement('h3');
+    h.className = 'fam';
+    h.innerHTML = `${esc(NOMBRE_CLASE[clase] || clase)} <span>${deClase.length}</span>`;
+    const g = document.createElement('div');
+    g.className = 'grid';
+    for (const r of deClase) {
+      const f = BIB[r.id].ficha, b = document.createElement('button');
+      b.type = 'button'; b.className = 'card'; b.dataset.id = r.id; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<b>${esc(r.id)}</b><small>${f.puertos.length} puertos · ${f.colisionadores.length} colisionadores</small>`
+        + `<small class="${r.errores.length ? 'mal' : 'ok'}">${r.errores.length ? r.errores.length + ' errores' : 'Cumple la norma'}</small>`;
+      b.onclick = () => elegir(r.id);
+      g.append(b);
+    }
+    list.append(h, g);
+  }
+
+  // ---------- visor
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const stage = $('stage');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  stage.append(renderer.domElement);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.7;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.8));
+  const sol = new THREE.DirectionalLight(0xffffff, 1.4); sol.position.set(0.6, 1.4, 0.8); scene.add(sol);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.002, 20);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  const rejilla = new THREE.GridHelper(1, 100, 0x999999, 0xcccccc);
+  rejilla.material.transparent = true; rejilla.material.opacity = 0.35; rejilla.position.y = -0.0005;
+  scene.add(rejilla);
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  const cargador = new GLTFLoader(), modelos = {};
+  async function modelo(id) {
+    if (modelos[id]) return modelos[id];
+    const b = atob(BIB[id].glb), u = new Uint8Array(b.length);
+    for (let k = 0; k < b.length; k++) u[k] = b.charCodeAt(k);
+    const g = await cargador.parseAsync(u.buffer, '');
+    g.scene.traverse(o => { if (/^col_/.test(o.name)) o.visible = false; if (o.isMesh && o.material.transparent) o.material.depthWrite = false; });
+    return (modelos[id] = g.scene);
+  }
+
+  const capas = { modelo: true, colisionadores: true, puertos: true, huella: true, margen: true, macizos: true, apoyos: true };
+  let actual = null, grupo = null;
+  function aplicarCapas() {
+    if (!grupo) return;
+    grupo.userData.modelo.visible = capas.modelo;
+    grupo.userData.depu.traverse(o => { if (o.userData.capa) o.visible = capas[o.userData.capa]; });
+  }
+  function encuadrar() {
+    if (!grupo) return;
+    const caja = new THREE.Box3().setFromObject(grupo.userData.modelo);
+    caja.union(new THREE.Box3().setFromObject(grupo.userData.depu));
+    const c = caja.getCenter(new THREE.Vector3()), r = Math.max(0.03, caja.getSize(new THREE.Vector3()).length() / 2);
+    const d = r / Math.sin(camera.fov * Math.PI / 360) * 0.8;
+    controls.target.copy(c);
+    camera.position.copy(c).add(new THREE.Vector3(0.55, 0.75, 0.9).normalize().multiplyScalar(d));
+    camera.near = d / 100; camera.far = d * 20; camera.updateProjectionMatrix();
+    controls.update();
+  }
+
+  // Apoyos del colocado (col.apoyos, [{c, r}]): columnas del suelo a zBase, en la capa 'apoyos' de la depuración.
+  function apoyosDepu(apoyos, zBase) {
+    const g = new THREE.Group();
+    for (const a of apoyos) {
+      const o = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(a.r, a.r, zBase, 16)), new THREE.LineBasicMaterial({ color: 0xc9a227, depthTest: false }));
+      o.position.copy(PB.montaje.aThree(THREE, [a.c[0], a.c[1], zBase / 2]));
+      o.renderOrder = 5;
+      o.userData.capa = 'apoyos';
+      g.add(o);
+    }
+    return [...g.children];
+  }
+
+  const fmt = v => typeof v === 'number' ? (+v.toFixed(4)).toString() : v;
+  const lista = v => Array.isArray(v) ? '[' + v.map(fmt).join(', ') + ']' : fmt(v);
+  async function elegir(id) {
+    actual = id;
+    try { if (location.hash.slice(1) !== aHash(id)) history.replaceState(null, '', '#' + aHash(id)); } catch (e) { /* marco aislado: sin hash */ }
+    document.querySelectorAll('.card').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+    const f = BIB[id].ficha, r = resumen.find(x => x.id === id);
+    $('mName').textContent = id;
+    $('mSub').textContent = `${NOMBRE_CLASE[f.clase] || f.clase} · estilo ${f.estilo} · norma ${f.norma}`;
+    $('veredicto').textContent = r.errores.length ? `No cumple la norma (${r.errores.length})` : 'Cumple la norma';
+    $('veredicto').className = 'veredicto ' + (r.errores.length ? 'mal' : 'ok');
+    $('errores').hidden = !r.errores.length;
+    $('errores').innerHTML = r.errores.map(e => `<li>${esc(e)}</li>`).join('');
+    const mandos = (f.activos || []).filter(a => a.tipo === 'flipper' && a.mando), desvios = (f.activos || []).filter(a => a.tipo === 'desvio');
+    const filas = [
+      ['Nivel', f.nivel === 'aire' ? 'en el aire' : 'en el suelo'],
+      ...(f.nivel === 'aire' ? [['z_base', `${(f.z_base * 1000).toFixed(1)} mm`]] : []),
+      ['Franjas', f.franjas.join(', ')],
+      ['Giro', `${f.giro[0]}° a ${f.giro[1]}°`],
+      ['Espejable', f.espejable ? 'sí' : 'no'],
+      ['Altura máxima', `${(f.altura_max * 1000).toFixed(0)} mm`],
+      ['Huella', `${f.huella.poligono.length} vértices · margen ${(f.huella.margen * 1000).toFixed(0)} mm`],
+      ['Agujeros', f.agujeros.length || 'ninguno'],
+      ['Peso', f.peso],
+      ['Macizos', (f.macizos || []).length ? (f.macizos || []).map(m => `${m.poligono.length} vértices, alto ${(m.alto * 1000).toFixed(1)} mm`).join(' · ') : 'ninguno'],
+      ...(f.nivel === 'aire' ? [['Apoyos', (f.apoyos || []).length]] : []),
+      ...(mandos.length ? [['Mandos', mandos.map(a => `${a.id}: ${a.mando}`).join(', ')]] : []),
+      ...(desvios.length ? [['Desvíos', desvios.map(a => `${a.id} (inicial ${a.inicial})`).join(', ')]] : []),
+      ['Eventos', (f.eventos || []).join(', ') || '—'],
+      ['Malla', BIB[id].info.estanco ? 'estanca' : '<em class="mal">no estanca</em>'],
+    ];
+    $('figs').innerHTML = filas.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${typeof v === 'string' && v.startsWith('<em') ? v : esc(v)}</dd>`).join('');
+    $('puertos').innerHTML = f.puertos.length ? '<table><thead><tr><th>id</th><th>tipo</th><th>sentido</th><th>pos</th><th>dir</th><th>ancho</th><th>tiro</th><th>final</th></tr></thead><tbody>'
+      + f.puertos.map(p => `<tr><td>${esc(p.id)}</td><td>${esc(p.tipo)}</td><td>${esc(p.sentido)}</td><td>${esc(lista(p.pos))}</td><td>${esc(lista(p.dir))}</td><td>${esc(fmt(p.ancho))}</td><td>${p.cono_tiro ? esc(`${p.cono_tiro[0]}° a ${p.cono_tiro[1]}°` + (p.vel_tiro ? ` · ≥ ${p.vel_tiro} m/s` : '')) : '—'}</td><td>${p.final ? '<b data-final>sí</b>' : ''}</td></tr>`).join('')
+      + '</tbody></table>' : '<p class="sub">Sin puertos</p>';
+    const formas = {};
+    for (const c of f.colisionadores) formas[c.forma] = (formas[c.forma] || 0) + 1;
+    $('cols').innerHTML = '<table><tbody>' + Object.entries(formas).map(([k, n]) => `<tr><td>${esc(k)}</td><td>${n}</td></tr>`).join('')
+      + (f.activos || []).map(a => `<tr><td>activo ${esc(a.tipo)}</td><td>${esc(a.id || (a.colisionador !== undefined ? 'colisionador ' + a.colisionador : ''))}${a.impulso !== undefined ? ' · impulso ' + esc(a.impulso) : ''}${a.nodo ? ' · ' + esc(a.nodo) : ''}</td></tr>`).join('')
+      + '</tbody></table>';
+    $('json').textContent = JSON.stringify(f, null, 2);
+
+    const m = await modelo(id);
+    if (actual !== id) return;
+    if (grupo) scene.remove(grupo);
+    const col = PB.norma.colocar(f, BIB[id].info, { pos: [0, 0], giro: 0, espejo: false }, id);
+    const depu = PB.montaje.depuracion(THREE, col.colisionadores, col.puertos, col.huella, col.margen, col.macizos);
+    for (const o of apoyosDepu(col.apoyos, col.zBase)) depu.add(o);
+    grupo = new THREE.Group();
+    grupo.add(m, depu);
+    grupo.userData = { modelo: m, depu };
+    scene.add(grupo);
+    aplicarCapas();
+    encuadrar();
+  }
+  PB.catalogo.ids = ids;
+  PB.catalogo.elegir = elegir;
+  // Lo que dibujan las capas nuevas para el módulo id y lo que muestra su ficha (lo usa el guion del navegador).
+  PB.catalogo.capas = async id => {
+    await elegir(id);
+    const f = BIB[id].ficha, cuenta = capa => { let n = 0; grupo.userData.depu.traverse(o => { if (o.userData.capa === capa) n++; }); return n; };
+    const campos = [...document.querySelectorAll('#figs dt')].map(d => d.textContent);
+    if (document.querySelector('#puertos [data-final]')) campos.push('puertos final');
+    const exigidos = ['Nivel', 'Macizos'];
+    if (f.nivel === 'aire') exigidos.push('z_base', 'Apoyos');
+    if ((f.activos || []).some(a => a.tipo === 'flipper' && a.mando)) exigidos.push('Mandos');
+    if ((f.activos || []).some(a => a.tipo === 'desvio')) exigidos.push('Desvíos');
+    if (f.puertos.some(p => p.final)) exigidos.push('puertos final');
+    return { nivel: f.nivel || 'suelo', macizos: cuenta('macizos'), apoyos: cuenta('apoyos'), fichaMacizos: (f.macizos || []).length, fichaApoyos: f.nivel === 'aire' ? (f.apoyos || []).length : 0, campos, exigidos };
+  };
+  const paso = d => elegir(ids[(ids.indexOf(actual) + d + ids.length) % ids.length]);
+  addEventListener('hashchange', () => { const id = deHash(location.hash); if (id && id !== actual) elegir(id); });
+  $('prev').onclick = () => paso(-1);
+  $('next').onclick = () => paso(1);
+  $('fit').onclick = encuadrar;
+  document.querySelectorAll('[data-capa]').forEach(b => b.onclick = () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on); capas[b.dataset.capa] = on; aplicarCapas();
+  });
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowLeft') paso(-1); else if (e.key === 'ArrowRight') paso(1);
+  });
+
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  const inicial = deHash(location.hash) || ids.find(i => BIB[i].ficha.clase === 'recorrido') || ids[0];
+  await elegir(inicial);
+  $('status').hidden = true;
+  PB.catalogo.estado = 'lista';
+}
+</script>
+</body>
+</html>

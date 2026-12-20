@@ -1,0 +1,33 @@
+# Módulo «flipper_lateral» (flippers laterales §7.1): un flipper abierto, pegado a la pared izquierda (x = 0 es la
+# cara de la pared; el módulo va hacia +x y el espejo da el de la derecha), con una guía corta encima. Pala del flipper
+# superior (L 0.058, r0 0.0105, r1 0.006, alto 0.022), pivote en (0.0125, 0) = r0 + 0.002 de la pared: entre los dos
+# quedan 2 mm y la bola no pasa. Reposo −28°, arriba 26.4°, como el flipper izquierdo de la zona baja. Sin cajón: por
+# debajo de la pala está abierto y la bola que no se golpea sigue hacia los flippers de abajo.
+# Guía: raíl de cromo x = 0.048 (grosor 0.006, cara en x = 0.045) de y = 0.06 a 0.115, poste de oro arriba (r 0.004) y
+# goma abajo (r 0.005). Entre la pared y el raíl, la bola cabe con el centro de x 0.0135 a 0.0315 (las bolas de prueba
+# bajan a R + 0.001, R + 0.008 y R + 0.016 de la pared). La llegada alta (alambre) cae en x = 0.0225, y = 0.115.
+# Al fondo de la guía, una chapa curva de cromo (física metal) sale de la pared a −75° y acaba a −61° en (0.0175,
+# 0.0225); grosor 0.004, alto 0.04. Sin ella, la bola que baja pegada a la pared da casi de frente en el pivote (goma,
+# e 0.8) y rebota guía arriba (medido: sale de la guía a 0.57 m/s); con ella, sale hacia la pala, que la tiene al
+# alcance de 0.08 a 0.28 s según la velocidad. La chapa queda fuera de todo el barrido de la pala: a 8.4 mm de la
+# pala y a 6.4 mm de su goma. Con una chapa recta a −45° (madera) la bola rodaba por delante de la pala, a 2.7 cm de
+# su cara, sin tocarla y, sin pala, quedaba al alcance 0.29 s seguidos (la prueba de control pide < 0.3); con esta
+# curva la toca y, sin pala, 0.24 s.
+# Sensor zona_lat en la guía de y = 0.075 a 0.095 (encima del punto donde la bola toca la chapa: un rebote en la chapa
+# no vuelve a cruzarlo). El raíl acaba en y = 0.06 para no tapar los tiros: desde la pala (bolaEnPala, d 0.030–0.070)
+# salen de 34° a 70° a 1.6–3.0 m/s; el de d = 0.025 da en la goma del raíl y el de 0.020 sube por la guía a 1 m/s.
+
+def flip(L, r0, r1, za, zb) = union([cyl(r0, zb - za, segs=32, z0=za), cyl(r1, zb - za, segs=24, at=(L, 0, 0), z0=za), extrude2d([(0, -r0), (L, -r1), (L, r1), (0, r0)], za, zb)])
+def flipper_set(L, r0, r1, zb) = union([flip(L, r0, r1, 0.003, zb), cyl(0.0055, 0.004, segs=20, z0=zb - 0.0005)])
+def flipper_rub(L, r0, r1, zb) = flip(L, r0 + 0.002, r1 + 0.002, 0.008, zb - 0.005)
+
+anim_flipper_lat = flipper_set(0.058, 0.0105, 0.006, 0.022) | rot(0, 0, -28) | move(0.0125, 0, 0)
+  | mat("flipper_white", color=(0.96, 0.95, 0.92), roughness=0.3) | pivot((0.0125, 0, 0))
+anim_flipper_lat_goma = flipper_rub(0.058, 0.0105, 0.006, 0.022) | rot(0, 0, -28) | move(0.0125, 0, 0)
+  | mat("rubber_red", color=(0.85, 0.08, 0.06), roughness=0.7) | pivot((0.0125, 0, 0))
+guia = union([box(0.006, 0.055, 0.035, z0=0, at=(0.048, 0.0875, 0)), extrude2d([(0, 0.05724), (0.0021, 0.04935), (0.0082, 0.03512), (0.01575, 0.02153), (0.01925, 0.02347), (0.0118, 0.03688), (0.0059, 0.05065), (0, 0.07276)], 0, 0.04)])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.15)
+poste = cyl(0.004, 0.04, segs=16, z0=0, at=(0.048, 0.115, 0))
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+goma = cyl(0.005, 0.035, segs=24, z0=0, at=(0.048, 0.06, 0))
+  | mat("rubber_black", color=(0.08, 0.07, 0.07), roughness=0.85)

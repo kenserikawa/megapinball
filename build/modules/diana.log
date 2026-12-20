@@ -1,0 +1,13 @@
+OK [0.57ms] parts=5
+- anim_diana_0: V=10 F=7 WT=ok NM=0 B=0 g=0 vol=1.50e-6 bbox=[-0.03,-0.00,0.00]..[-0.02,0.00,0.03] size=[0.02,0.00,0.03]
+  tags: bottom(1) side(5) top(1)
+- anim_diana_1: V=10 F=7 WT=ok NM=0 B=0 g=0 vol=1.50e-6 bbox=[-0.01,-0.00,0.00]..[0.01,0.00,0.03] size=[0.02,0.00,0.03]
+  tags: bottom(1) side(5) top(1)
+- anim_diana_2: V=10 F=7 WT=ok NM=0 B=0 g=0 vol=1.50e-6 bbox=[0.02,-0.00,0.00]..[0.03,0.00,0.03] size=[0.02,0.00,0.03]
+  tags: bottom(1) side(5) top(1)
+- postes: V=24 F=18 WT=ok NM=0 B=0 g=0 vol=1.51e-6 bbox=[-0.03,0.00,0.00]..[0.03,0.01,0.01] size=[0.05,0.01,0.01]
+  tags: back(3) bottom(3) front(3) left(3) right(3) top(3)
+- soporte: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=2.45e-6 bbox=[-0.03,0.01,0.00]..[0.03,0.01,0.01] size=[0.07,0.01,0.01]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+diff: +anim_diana_0 (vol=1.50e-6); +anim_diana_1 (vol=1.50e-6); +anim_diana_2 (vol=1.50e-6); +postes (vol=1.51e-6); +soporte (vol=2.45e-6)
+lint[WARN|FLOATING_SHELL]: postes: 3 disconnected shells in one part (overlap/union or split into named parts)

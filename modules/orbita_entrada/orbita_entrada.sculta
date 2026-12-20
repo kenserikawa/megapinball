@@ -1,0 +1,16 @@
+# Módulo «orbita_entrada»: boca de órbita. El canal va de x = -0.020 (la pared lateral de la mesa) a la
+# guía interior (cara en x = 0.018); la bola entra hacia +Y por y = -0.035 y sale por y = 0.035, donde
+# empieza la guía de suelo generada que sube por la pared hasta el arco. Postes y chevrons de INFERNUM.
+
+def chevron(x, y, s=1.0, z=0.0014) = extrude2d([(x, y + 0.018 * s), (x - 0.014 * s, y), (x - 0.008 * s, y), (x, y + 0.010 * s), (x + 0.008 * s, y), (x + 0.014 * s, y)], 0, z)
+
+guia = box(0.004, 0.070, 0.040, z0=0, at=(0.020, 0, 0))
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.15)
+poste = cyl(0.0035, 0.040, segs=16, z0=0, at=(0.020, -0.035, 0))
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+poste_goma = torus(0.0045, 0.0010, segs=20, rings=8, at=(0.020, -0.035, 0.018))
+  | mat("rubber_black", color=(0.06, 0.05, 0.05), roughness=0.8)
+poste_tapa = cyl(0.0045, 0.003, segs=6, z0=0.040, at=(0.020, -0.035, 0))
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+flechas = union([chevron(-0.001, -0.030), chevron(-0.001, -0.005)])
+  | mat("insert_amber", color=(1.0, 0.6, 0.1), emissive=(1.0, 0.55, 0.08), emissive_strength=2.0)

@@ -1,0 +1,25 @@
+OK [11.60ms] parts=8
+- agujero: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=9.59e-7 bbox=[-0.02,-0.02,-0.00]..[0.02,0.02,0.00] size=[0.03,0.03,0.00]
+  tags: bottom(1) side(32) top(1)
+- anillo: V=160 F=160 WT=ok NM=0 B=0 g=1 vol=9.27e-7 bbox=[-0.02,-0.02,0.00]..[0.02,0.02,0.00] size=[0.04,0.04,0.00]
+  tags: bore(40) bottom(40) side(40) top(40)
+- arco: V=212 F=230 WT=ok NM=0 B=0 g=0 vol=9.63e-6 bbox=[-0.04,0.02,0.04]..[0.04,0.03,0.09] size=[0.08,0.01,0.04]
+  tags: cap_end(1) cap_start(1) side(8) tube(220)
+- gomas: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=5.63e-6 bbox=[-0.03,-0.01,0.00]..[0.03,0.02,0.02] size=[0.06,0.03,0.02]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- pilares: V=32 F=20 WT=ok NM=0 B=0 g=0 vol=1.60e-5 bbox=[-0.04,0.02,0.00]..[0.04,0.03,0.04] size=[0.08,0.01,0.04]
+  tags: back(2) bevel(8) bottom(2) front(2) left(2) right(2) top(2)
+- portal: V=53 F=102 WT=ok NM=0 B=0 g=0 vol=9.09e-6 bbox=[-0.02,0.03,0.00]..[0.02,0.03,0.07] size=[0.05,0.00,0.07]
+  tags: back(2) bottom(17) front(17) left(2) right(2) side(32) top(30)
+- rejas: V=112 F=70 WT=ok NM=0 B=0 g=0 vol=1.14e-6 bbox=[-0.02,0.02,0.00]..[0.02,0.02,0.04] size=[0.05,0.00,0.04]
+  tags: bottom(7) side(56) top(7)
+- sello: V=186 F=392 WT=ok NM=0 B=0 g=6 vol=7.10e-7 bbox=[-0.02,0.03,0.03]..[0.02,0.03,0.06] size=[0.03,0.00,0.03]
+  tags: back(50) bottom(126) front(50) left(20) right(20) top(126)
+diff: +agujero (vol=9.59e-7); +anillo (vol=9.27e-7); +arco (vol=9.63e-6); +gomas (vol=5.63e-6); +pilares (vol=1.60e-5); +portal (vol=9.09e-6); +rejas (vol=1.14e-6); +sello (vol=7.10e-7)
+lint[WARN|FLOATING_SHELL]: gomas: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: pilares: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: rejas: 7 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: agujero<->anillo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: anillo<->rejas: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: arco<->pilares: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: gomas<->pilares: parts volumetrically interpenetrate (add clearance or boolean-union)

@@ -1,0 +1,16 @@
+# Módulo «bumper_caldero»: caldero de lava que hace de bumper. Anclado en el centro de su base, con el mismo cilindro
+# y la misma huella que «bumper»: el generador cambia uno por otro. La lava es anim_cap, como la tapa del bumper.
+
+faldon = revolve([(0, 0), (0.033, 0), (0.033, 0.002), (0.025, 0.005), (0, 0.005)], segs=40)
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+brasas = union([cone(0.0042, 0.0, 0.011, segs=7, z0=0.0035) | move(0.0265 * cos(k * 40 * pi / 180), 0.0265 * sin(k * 40 * pi / 180), 0) for k in range(9)])
+  | mat("fire", color=(1.0, 0.45, 0.05), emissive=(1.0, 0.40, 0.05), emissive_strength=3)
+caldero = revolve([(0, 0.005), (0.013, 0.005), (0.0195, 0.010), (0.0228, 0.018), (0.0222, 0.026), (0.0200, 0.032), (0.0235, 0.036), (0.0250, 0.039), (0.0235, 0.042), (0.0205, 0.042), (0.0190, 0.037), (0, 0.037)], segs=48)
+  | mat("cauldron", color=(0.10, 0.08, 0.09), metallic=0.8, roughness=0.4)
+asas = union([torus(0.0055, 0.0013, segs=24, rings=8) | rot(90, 0, 90) | move(-0.0262 + 0.0524 * k, 0, 0.0345) for k in range(2)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+remaches = sphere(0.0016, segs=10, at=[(0.0247 * cos((k * 45 + 22.5) * pi / 180), 0.0247 * sin((k * 45 + 22.5) * pi / 180), 0.039) for k in range(8)])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+anim_cap = union([cyl(0.0195, 0.003, segs=40, z0=0.0368), sphere(0.0062, segs=20, at=(0.006, 0.004, 0.0385)), sphere(0.0045, segs=18, at=(-0.008, 0.005, 0.0388)), sphere(0.0038, segs=16, at=(-0.003, -0.009, 0.0390)), sphere(0.0028, segs=14, at=(0.010, -0.007, 0.0392))])
+  | mat("cap_red", color=(1.0, 0.30, 0.05), roughness=0.25, emissive=(1.0, 0.28, 0.03), emissive_strength=2.0)
+  | pivot((0, 0, 0.0368))

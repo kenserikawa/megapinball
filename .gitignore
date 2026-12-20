@@ -1,0 +1,12 @@
+# Trabajo interno de las sesiones (registros, copias de seguridad, maquetas)
+.superpowers/
+# Compilados
+__pycache__/
+*.pyc
+node_modules/
+vendor/sculta/target/
+# Generados con base64 dentro: se rehacen con tools/build_modules.py --sin-sculta (la biblioteca, también en el
+# despliegue de Pages) y con build.sh (pinball-data.js, solo para abrir index.html con file://)
+build/modules-lib.js
+build/modules-lib.json
+build/pinball-data.js

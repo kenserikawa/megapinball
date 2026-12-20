@@ -1,0 +1,12 @@
+OK [2.38ms] parts=4
+- base: V=98 F=128 WT=ok NM=0 B=0 g=0 vol=2.88e-7 bbox=[-0.01,-0.01,0.00]..[0.01,0.01,0.00] size=[0.02,0.02,0.00]
+  tags: cap(64) profile(64)
+- goma: V=362 F=400 WT=ok NM=0 B=0 g=0 vol=1.04e-6 bbox=[-0.01,-0.01,0.01]..[0.01,0.01,0.02] size=[0.01,0.01,0.01]
+  tags: cap(80) profile(320)
+- poste: V=98 F=128 WT=ok NM=0 B=0 g=0 vol=1.32e-6 bbox=[-0.00,-0.00,0.00]..[0.00,0.00,0.04] size=[0.01,0.01,0.03]
+  tags: cap(64) profile(64)
+- tapa: V=30 F=22 WT=ok NM=0 B=0 g=0 vol=8.97e-8 bbox=[-0.01,-0.01,0.04]..[0.01,0.01,0.04] size=[0.01,0.01,0.00]
+  tags: bottom(1) loft(20) top(1)
+diff: +base (vol=2.88e-7); +goma (vol=1.04e-6); +poste (vol=1.32e-6); +tapa (vol=8.97e-8)
+lint[WARN|PART_INTERSECTION]: base<->poste: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: goma<->poste: parts volumetrically interpenetrate (add clearance or boolean-union)

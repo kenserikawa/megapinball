@@ -1,0 +1,352 @@
+{
+  "norma": 2,
+  "id": "desvio_rampa",
+  "clase": "recorrido",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros",
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -45,
+    45
+  ],
+  "espejable": true,
+  "altura_max": 0.112,
+  "nivel": "aire",
+  "z_base": 0.08,
+  "apoyos": [
+    {
+      "centro": [
+        -0.021,
+        -0.045
+      ],
+      "radio": 0.0035
+    },
+    {
+      "centro": [
+        0.021,
+        -0.045
+      ],
+      "radio": 0.0035
+    },
+    {
+      "centro": [
+        -0.0507,
+        0.0591
+      ],
+      "radio": 0.0035
+    },
+    {
+      "centro": [
+        0.0507,
+        0.0591
+      ],
+      "radio": 0.0035
+    }
+  ],
+  "huella": {
+    "poligono": [
+      [
+        -0.03,
+        -0.06
+      ],
+      [
+        0.03,
+        -0.06
+      ],
+      [
+        0.06734,
+        0.07342
+      ],
+      [
+        0.01296,
+        0.09878
+      ],
+      [
+        -0.01296,
+        0.09878
+      ],
+      [
+        -0.06734,
+        0.07342
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [
+    {
+      "id": "entrada",
+      "tipo": "rampa",
+      "sentido": "entrada",
+      "pos": [
+        0,
+        -0.06,
+        0.08
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "ancho": 0.038
+    },
+    {
+      "id": "salida_a",
+      "tipo": "rampa",
+      "sentido": "salida",
+      "pos": [
+        -0.04015,
+        0.0861,
+        0.08
+      ],
+      "dir": [
+        -0.42262,
+        0.90631,
+        0
+      ],
+      "ancho": 0.038
+    },
+    {
+      "id": "salida_b",
+      "tipo": "rampa",
+      "sentido": "salida",
+      "pos": [
+        0.04015,
+        0.0861,
+        0.08
+      ],
+      "dir": [
+        0.42262,
+        0.90631,
+        0
+      ],
+      "ancho": 0.038
+    }
+  ],
+  "colisionadores": [
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.021,
+          -0.06
+        ],
+        [
+          -0.021,
+          -0.00466
+        ],
+        [
+          -0.05918,
+          0.07722
+        ]
+      ],
+      "grosor": 0.004,
+      "z0": 0.08,
+      "alto": 0.028,
+      "material": "plastico"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.021,
+          -0.06
+        ],
+        [
+          0.021,
+          -0.00466
+        ],
+        [
+          0.05918,
+          0.07722
+        ]
+      ],
+      "grosor": 0.004,
+      "z0": 0.08,
+      "alto": 0.028,
+      "material": "plastico"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.0,
+          0.04969
+        ],
+        [
+          -0.02112,
+          0.09497
+        ]
+      ],
+      "grosor": 0.004,
+      "z0": 0.08,
+      "alto": 0.028,
+      "material": "plastico"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.0,
+          0.04969
+        ],
+        [
+          0.02112,
+          0.09497
+        ]
+      ],
+      "grosor": 0.004,
+      "z0": 0.08,
+      "alto": 0.028,
+      "material": "plastico"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.0,
+          0.049690233246202475
+        ],
+        [
+          0.021,
+          -0.004655587915501739
+        ]
+      ],
+      "grosor": 0.004,
+      "z0": 0.08,
+      "alto": 0.028,
+      "material": "metal",
+      "paso": [
+        -0.93278,
+        -0.36044
+      ]
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.0,
+          0.049690233246202475
+        ],
+        [
+          -0.021,
+          -0.004655587915501739
+        ]
+      ],
+      "grosor": 0.004,
+      "z0": 0.08,
+      "alto": 0.028,
+      "material": "metal",
+      "paso": [
+        0.93278,
+        -0.36044
+      ]
+    },
+    {
+      "forma": "superficie",
+      "nodo": "col_suelo",
+      "material": "plastico"
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          -0.03085,
+          0.06616,
+          0.0935
+        ],
+        "medidas": [
+          0.04,
+          0.01,
+          0.04
+        ],
+        "giro": 25
+      },
+      "evento": "paso",
+      "nodo": "salida_a"
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          0.03085,
+          0.06616,
+          0.0935
+        ],
+        "medidas": [
+          0.04,
+          0.01,
+          0.04
+        ],
+        "giro": -25
+      },
+      "evento": "paso",
+      "nodo": "salida_b"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        -0.021,
+        -0.045
+      ],
+      "radio": 0.0035,
+      "alto": 0.0765,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.021,
+        -0.045
+      ],
+      "radio": 0.0035,
+      "alto": 0.0765,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        -0.0507,
+        0.0591
+      ],
+      "radio": 0.0035,
+      "alto": 0.0765,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.0507,
+        0.0591
+      ],
+      "radio": 0.0035,
+      "alto": 0.0765,
+      "material": "metal"
+    }
+  ],
+  "activos": [
+    {
+      "tipo": "desvio",
+      "id": "paleta",
+      "inicial": "a",
+      "a": [
+        4
+      ],
+      "b": [
+        5
+      ],
+      "cambia": [
+        7,
+        8
+      ],
+      "nodo": "anim_paleta"
+    }
+  ],
+  "eventos": [
+    "paso",
+    "cambio"
+  ]
+}

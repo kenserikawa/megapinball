@@ -1,0 +1,18 @@
+OK [14.67ms] parts=4
+- alambres: V=840 F=1664 WT=ok NM=0 B=0 g=0 vol=4.98e-6 bbox=[-0.10,-0.06,0.10]..[0.02,0.06,0.11] size=[0.12,0.12,0.02]
+  tags: cap_end(32) cap_start(32) tube(1600)
+- apoyos: V=258 F=364 WT=ok NM=0 B=0 g=0 vol=7.44e-6 bbox=[-0.07,-0.02,0.00]..[0.00,0.05,0.10] size=[0.07,0.06,0.10]
+  tags: back(12) bottom(20) cap(52) front(12) left(4) profile(256) right(4) top(4)
+- aros: V=240 F=210 WT=ok NM=0 B=0 g=0 vol=1.16e-6 bbox=[-0.08,-0.04,0.10]..[0.02,0.06,0.11] size=[0.10,0.10,0.02]
+  tags: cap_end(5) cap_start(5) tube(200)
+- col_suelo: V=60 F=32 WT=ok NM=0 B=0 g=0 vol=1.05e-5 bbox=[-0.10,-0.06,0.10]..[0.01,0.05,0.10] size=[0.11,0.11,0.00]
+  tags: bottom(1) side(30) top(1)
+diff: +alambres (vol=4.98e-6); +apoyos (vol=7.44e-6); +aros (vol=1.16e-6); +col_suelo (vol=1.05e-5)
+lint[WARN|FLOATING_SHELL]: alambres: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: apoyos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: aros: 5 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: alambres<->aros: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: alambres<->col_suelo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: apoyos<->aros: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: apoyos<->col_suelo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: aros<->col_suelo: parts volumetrically interpenetrate (add clearance or boolean-union)

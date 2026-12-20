@@ -1,0 +1,25 @@
+# Módulo «boca_monstruo»: la cabeza del monstruo de INFERNUM (pinball.sculta, líneas 235-250, escala 0.10) con su boca como captura.
+# Espacio local: Z arriba; el monstruo mira a -Y y su pivote (el original lo giraba -16° y lo ponía en (0.152, 0.225)) está en el
+# origen. El cuerpo de la cabeza es macizo (caja x ±0.0275, y de 0 a 0.045, hasta z 0.0675); delante queda la boca
+# (sensor de captura en (0, -0.03)). Una rampa de alambre llega por la derecha (+X) a z 0.046 y deja caer la bola en la boca;
+# la expulsión sale por delante (-Y) sobre el suelo.
+
+def circ(r, n=16) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n)) for i in range(n)]
+
+_mh = union([box(0.55, 0.6, 0.45, at=(0, 0.15, 0.1)) | bevel(all, 0.18, segs=3), box(0.46, 0.55, 0.18, at=(0, -0.3, 0.05)) | bevel(all, 0.07, segs=2) | rot(12, 0, 0), box(0.6, 0.2, 0.14, at=(0, -0.08, 0.32)) | bevel(all, 0.06, segs=2)]) | remesh(voxel_size=0.025) | decimate(0.4)
+monster_head = _mh | scale(0.10, 0.10, 0.10) | move(0, 0, 0.035)
+  | vcolor(low=(0.08, 0.10, 0.08), high=(0.42, 0.48, 0.38), axis=z)
+  | mat("monster", color=(1, 1, 1), roughness=0.55)
+monster_jaw = box(0.42, 0.55, 0.12, at=(0, -0.27, 0)) | bevel(all, 0.05, segs=2) | rot(-42, 0, 0) | move(0, 0, -0.22) | scale(0.10, 0.10, 0.10) | move(0, 0, 0.035)
+  | vcolor(low=(0.08, 0.10, 0.08), high=(0.38, 0.44, 0.35), axis=z)
+  | mat("monster", color=(1, 1, 1), roughness=0.55)
+monster_teeth = union([cone(0.03, 0.0, 0.10, segs=6) | rot(180, 0, 0) | move(-0.17 + i * 0.068, -0.52, -0.06) for i in range(6)]) | add(union([cone(0.025, 0.0, 0.08, segs=6) | move(-0.14 + i * 0.07, -0.47, -0.36) for i in range(5)])) | scale(0.10, 0.10, 0.10) | move(0, 0, 0.035)
+  | mat("fang", color=(0.97, 0.94, 0.85), roughness=0.4)
+monster_horns = sweep(circ(0.06), bezier([(0.18, 0.2, 0.3), (0.3, 0.35, 0.45), (0.25, 0.6, 0.55), (0.12, 0.75, 0.5)], segs=24), scale_end=0.1) | mirror(x) | scale(0.10, 0.10, 0.10) | move(0, 0, 0.035)
+  | vcolor(low=(0.15, 0.10, 0.08), high=(0.85, 0.75, 0.55), axis=z)
+  | mat("horn", color=(1, 1, 1), roughness=0.5)
+monster_maw = sphere(0.17, segs=20) | move(0, -0.15, -0.12) | scale(0.10, 0.10, 0.10) | move(0, 0, 0.035)
+  | mat("maw", color=(1, 0.2, 0.05), emissive=(1, 0.15, 0.03), emissive_strength=3)
+monster_eyes = sphere(0.06, segs=14, at=[(-0.18, -0.15, 0.27), (0.18, -0.15, 0.27)]) | scale(0.10, 0.10, 0.10) | move(0, 0, 0.035)
+  | mat("demon_eyes", color=(1.0, 0.85, 0.1), emissive=(1.0, 0.8, 0.1), emissive_strength=4)
+

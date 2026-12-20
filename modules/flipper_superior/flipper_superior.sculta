@@ -1,0 +1,27 @@
+# Módulo «flipper_superior»: el flipper superior de INFERNUM (pinball.sculta, línea 394: L 0.058, r0 0.0105, r1 0.006,
+# alto 0.022) en un cajón abierto por arriba. Espacio local: Z arriba, la bola llega de +Y y cae sobre la pala.
+# Pivote en (0.036, 0). Pala en reposo a 208° (como el flipper derecho de la zona baja), arriba a 153.6°.
+# Muros: izquierdo x = -0.025 (la bola descansa contra él sobre la punta), derecho x = 0.058, fondo y = -0.055.
+# Las dos llegadas entran por x = 0.03 y dan contra el tope muerto (0.042, 0.02), r 0.006, alto 0.065 (material
+# madera, e 0.3): frena la bola que llega a 0.3–1.5 m/s, también la que vuela desde el alambre, y la desvía a la
+# pala; sin él rebota en la pala y sale de la caja. El disparo sale por x ≈ 0.005, lejos del tope.
+# El tope es una cuña: del cilindro sale hasta el muro derecho una pared a 45° (muro de (0.03988, 0.02212) a
+# (0.058, 0.04024), grosor 0.006, tangente al cilindro por arriba a la izquierda; la malla acaba en la cara del
+# muro, x 0.0549, y su cara queda 0.3 mm por dentro del colisionador). Sin ella, con el módulo girado
+# hacia el muro derecho (giro < 0, o > 0 en espejo) la bola que caía sobre el tope se quedaba quieta en la V entre
+# el tope y el muro, fuera del barrido de la pala (revisión final de travesías, C1). Giro ±15 (antes ±45).
+
+def flip(L, r0, r1, za, zb) = union([cyl(r0, zb - za, segs=32, z0=za), cyl(r1, zb - za, segs=24, at=(L, 0, 0), z0=za), extrude2d([(0, -r0), (L, -r1), (L, r1), (0, r0)], za, zb)])
+def flipper_set(L, r0, r1, zb) = union([flip(L, r0, r1, 0.003, zb), cyl(0.0055, 0.004, segs=20, z0=zb - 0.0005)])
+def flipper_rub(L, r0, r1, zb) = flip(L, r0 + 0.002, r1 + 0.002, 0.008, zb - 0.005)
+
+anim_flipper_sup = flipper_set(0.058, 0.0105, 0.006, 0.022) | rot(0, 0, 208) | move(0.036, 0, 0)
+  | mat("flipper_white", color=(0.96, 0.95, 0.92), roughness=0.3) | pivot((0.036, 0, 0))
+anim_flipper_sup_goma = flipper_rub(0.058, 0.0105, 0.006, 0.022) | rot(0, 0, 208) | move(0.036, 0, 0)
+  | mat("rubber_red", color=(0.85, 0.08, 0.06), roughness=0.7) | pivot((0.036, 0, 0))
+muros = union([box(0.006, 0.125, 0.03, z0=0, at=(-0.025, 0.0075, 0)), box(0.006, 0.125, 0.03, z0=0, at=(0.058, 0.0075, 0)), box(0.089, 0.006, 0.03, z0=0, at=(0.0165, -0.055, 0))])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.15)
+postes = cyl(0.003, 0.04, segs=12, z0=0, at=[(-0.025, 0.07, 0), (0.058, 0.07, 0)])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+tope = union([cyl(0.006, 0.065, segs=24, z0=0, at=(0.042, 0.02, 0)), extrude2d([(0.03797, 0.02403), (0.042, 0.02), (0.0549, 0.0329), (0.0549, 0.04096)], 0, 0.065)])
+  | mat("rubber_black", color=(0.08, 0.07, 0.07), roughness=0.85)

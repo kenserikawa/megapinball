@@ -1,0 +1,28 @@
+# Módulo «candelabro»: candelabro de tres brazos de INFERNUM sobre un pedestal hexagonal de piedra (decorado, unos 4 x 4 x 8.5 cm).
+# Espacio local: Z arriba, centrado en el origen; la bola lo esquiva por el cilindro de r 0.0145 y alto 0.031 (ver module.json).
+# El pedestal (vértices del hexágono a 0°, 60°…; r 0.015 abajo, 0.0105 el fuste, z de 0 a 0.031) lleva una estrella invertida
+# de brasa en cada cara. Encima, un tallo de hierro torneado hasta z 0.055 del que salen tres brazos (a 90°, 210° y 330°,
+# platos a r 0.019) con velas de distinta altura (0.064, 0.067 y 0.070) y sus llamas, que llegan a z 0.084.
+
+def estrella(R, cz, n=10) = [((R * (1 - 0.618 * (i % 2))) * cos(rad(-90 + 36 * i)), cz + (R * (1 - 0.618 * (i % 2))) * sin(rad(-90 + 36 * i))) for i in range(n)]
+def circ(r, cx, cy, n=12) = [(cx + r * cos(2 * pi * i / n), cy + r * sin(2 * pi * i / n)) for i in range(n)]
+def llama(x, y, t, dx, dy) = loft([(t + 0.0004, circ(0.0008, x, y)), (t + 0.0015, circ(0.0019, x, y)), (t + 0.0035, circ(0.0026, x, y)), (t + 0.0060, circ(0.0021, x + 0.3 * dx, y + 0.3 * dy)), (t + 0.0090, circ(0.0012, x + 0.8 * dx, y + 0.8 * dy)), (t + 0.0118, circ(0.0005, x + dx, y + dy)), (t + 0.0138, circ(0.0001, x + 0.7 * dx, y + 0.7 * dy))], segs=12)
+def vela(x, y, t) = union([cyl(0.0026, t - 0.0538, segs=12, z0=0.0538, at=(x, y, 0)), cyl(0.0007, 0.0042, segs=6, z0=t - 0.0045, at=(x + 0.0022, y + 0.0010, 0)), cyl(0.0006, 0.0028, segs=6, z0=t - 0.0030, at=(x - 0.0012, y - 0.0021, 0)), sphere(0.0008, segs=6, rings=4, at=(x + 0.0022, y + 0.0010, t - 0.0045))])
+def plato(x, y) = revolve([(0, 0.0525), (0.0036, 0.0525), (0.0045, 0.0534), (0.0045, 0.0540), (0.0039, 0.0540), (0.0031, 0.0535), (0.0031, 0.0552), (0.0028, 0.0552), (0.0028, 0.0545), (0, 0.0545)], segs=20) | move(x, y, 0)
+def brazo(a) = extrude2d([(0, 0.0507), (0.0080, 0.0507), (0.0093, 0.0489), (0.0106, 0.0507), (0.0190, 0.0507), (0.0190, 0.0532), (0, 0.0532)], -0.0011, 0.0011) | rot(90, 0, 0) | rot(0, 0, a)
+
+pedestal = revolve([(0, 0), (0.0150, 0), (0.0150, 0.0025), (0.0128, 0.0040), (0.0105, 0.0046), (0.0105, 0.0268), (0.0118, 0.0276), (0.0130, 0.0288), (0.0130, 0.0310), (0, 0.0310)], segs=6)
+  | vcolor(low=(0.70, 0.67, 0.66), high=(1, 1, 1), axis=z)
+  | mat("stone", color=(0.4366, 0.4236, 0.4236), roughness=0.85)
+tallo = revolve([(0, 0.0310), (0.0038, 0.0310), (0.0038, 0.0322), (0.0024, 0.0335), (0.0022, 0.0372), (0.0030, 0.0384), (0.0039, 0.0400), (0.0042, 0.0420), (0.0039, 0.0440), (0.0030, 0.0456), (0.0022, 0.0466), (0.0022, 0.0490), (0.0032, 0.0498), (0.0032, 0.0510), (0.0025, 0.0516), (0.0025, 0.0550), (0, 0.0550)], segs=16)
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+brazos = union([brazo(90 + 120 * k) for k in range(3)])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+platos = union([plato(0, 0.019), plato(-0.016454, -0.0095), plato(0.016454, -0.0095)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+velas = union([vela(0, 0.019, 0.070), vela(-0.016454, -0.0095, 0.067), vela(0.016454, -0.0095, 0.064)])
+  | mat("wax", color=(0.9163, 0.8756, 0.7674), roughness=0.6)
+llamas = union([llama(0, 0.019, 0.070, 0.0004, 0.0003), llama(-0.016454, -0.0095, 0.067, -0.0003, 0.0004), llama(0.016454, -0.0095, 0.064, 0.0004, -0.0002)])
+  | mat("flame", color=(1.0, 0.7674, 0.3133), roughness=0.5, emissive=(1.0, 0.68, 0.2209), emissive_strength=4.0)
+runas = union([extrude2d(estrella(0.00365, 0.01635), 0.0087, 0.0097) | rot(90, 0, 0) | rot(0, 0, 60 * k) for k in range(6)])
+  | mat("ember", color=(1.0, 0.2478, 0.0999), roughness=0.5, emissive=(1.0, 0.2209, 0.0), emissive_strength=2.5)

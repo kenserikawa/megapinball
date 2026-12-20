@@ -1,0 +1,60 @@
+{
+  "norma": 2,
+  "id": "pentagrama_suelo",
+  "clase": "decorado",
+  "estilo": "infernum",
+  "franjas": [
+    "baja",
+    "tiros",
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -180,
+    180
+  ],
+  "espejable": true,
+  "altura_max": 0.003,
+  "huella": {
+    "poligono": [
+      [
+        0.04619,
+        0.01913
+      ],
+      [
+        0.01913,
+        0.04619
+      ],
+      [
+        -0.01913,
+        0.04619
+      ],
+      [
+        -0.04619,
+        0.01913
+      ],
+      [
+        -0.04619,
+        -0.01913
+      ],
+      [
+        -0.01913,
+        -0.04619
+      ],
+      [
+        0.01913,
+        -0.04619
+      ],
+      [
+        0.04619,
+        -0.01913
+      ]
+    ],
+    "margen": 0.0
+  },
+  "agujeros": [],
+  "puertos": [],
+  "colisionadores": [],
+  "activos": [],
+  "eventos": []
+}

@@ -1,0 +1,30 @@
+# Módulo «rampa_recta»: tramo recto de rampa de plástico rojo translúcido (INFERNUM) en el aire, a z_base 0.08.
+# Espacio local: Z arriba, la bola entra hacia +Y por (0, -0.06) y sale por (0, 0.06) (ver module.json). Suelo de
+# 0.076 a 0.08, paredes de 4 mm hasta 0.108 con filo de latón, dos flechas de brasa y cuatro apoyos de hierro.
+
+# apoyo de hierro: plinto octogonal, fuste, anillo a media altura y capitel que abre bajo el suelo (z = 0.076)
+def apoyo(x, y) = union([cyl(0.006, 0.002, segs=8, z0=0, at=(x, y, 0)), cyl(0.0035, 0.0742, segs=16, z0=0.0015, at=(x, y, 0)), cyl(0.0047, 0.0025, segs=8, z0=0.034, at=(x, y, 0)), cone(0.003, 0.0055, 0.0045, segs=16, z0=0.0715, at=(x, y, 0))])
+# flecha de brasa sobre el suelo: galón de 18 mm con la punta en (x, y), girado «a» grados desde +Y
+def flecha(x, y, a) = extrude2d([(-0.009, -0.009), (0, 0), (0.009, -0.009), (0.009, -0.0125), (0, -0.0035), (-0.009, -0.0125)], 0.08, 0.0808) | rot(0, 0, a) | move(x, y, 0)
+
+# suelo de plástico: el contorno de la huella, de z = 0.076 a z_base 0.08
+_suelo = [(-0.023, -0.06), (0.023, -0.06), (0.023, 0.06), (-0.023, 0.06)]
+rampa_suelo = extrude2d(_suelo, 0.076, 0.08)
+  | mat("plastic_red", color=(1.0, 0.15, 0.08), alpha=0.8, roughness=0.2, emissive=(1.0, 0.12, 0.05), emissive_strength=0.8)
+# paredes: las líneas de los muros de la ficha engrosadas ±0.002 (ingletes), de 0.08 a 0.108
+rampa_paredes = union([
+  extrude2d([(-0.019, -0.06), (-0.019, 0.06), (-0.023, 0.06), (-0.023, -0.06)], 0.08, 0.108),
+  extrude2d([(0.023, -0.06), (0.023, 0.06), (0.019, 0.06), (0.019, -0.06)], 0.08, 0.108)])
+  | mat("plastic_red", color=(1.0, 0.15, 0.08), alpha=0.8, roughness=0.2, emissive=(1.0, 0.12, 0.05), emissive_strength=0.8)
+# filos de latón sobre las paredes: ±0.0024 y 0.4 mm más largos por cada punta
+filos = union([
+  extrude2d([(-0.0186, -0.0604), (-0.0186, 0.0604), (-0.0234, 0.0604), (-0.0234, -0.0604)], 0.108, 0.1095),
+  extrude2d([(0.0234, -0.0604), (0.0234, 0.0604), (0.0186, 0.0604), (0.0186, -0.0604)], 0.108, 0.1095)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+flechas = union([flecha(0, -0.0065, 0), flecha(0, 0.0135, 0)])
+  | mat("ember", color=(1.0, 0.25, 0.1), emissive=(1.0, 0.22, 0.0), emissive_strength=2.5)
+apoyos = union([apoyo(-0.021, -0.045), apoyo(0.021, -0.045), apoyo(-0.021, 0.045), apoyo(0.021, 0.045)])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+# superficie de choque: el mismo suelo (z de 0.076 a 0.08)
+col_suelo = extrude2d(_suelo, 0.076, 0.08)
+  | mat("plastic_red", color=(1.0, 0.15, 0.08), alpha=0.8, roughness=0.2, emissive=(1.0, 0.12, 0.05), emissive_strength=0.8)

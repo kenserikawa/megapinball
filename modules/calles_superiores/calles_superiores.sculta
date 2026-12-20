@@ -1,0 +1,24 @@
+# Módulo «calles_superiores»: tres calles de bola con rodillo, diseño nuevo con los insertos de INFERNUM
+# (lens_*: pinball.sculta, líneas 438-442; arrows_lane: chevrons del carril). Espacio local: Z arriba, la bola baja de +Y a -Y.
+# Calles de centros x = -0.044, 0, 0.044 (ancho útil 0.038) separadas por dos gomas en x = ±0.022; muros exteriores en x = ±0.066.
+# Cada calle lleva su inserto anim_rodillo_k, que la página enciende al pasar la bola.
+
+def chevron(x, y, s=1.0, z=0.0014) = extrude2d([(x, y + 0.018 * s), (x - 0.014 * s, y), (x - 0.008 * s, y), (x, y + 0.010 * s), (x + 0.008 * s, y), (x + 0.014 * s, y)], 0, z)
+
+gomas = box(0.006, 0.1, 0.03, z0=0, at=[(-0.022, 0, 0), (0.022, 0, 0)])
+  | mat("rubber_red", color=(0.85, 0.08, 0.06), roughness=0.7)
+muros = box(0.006, 0.1, 0.03, z0=0, at=[(-0.066, 0, 0), (0.066, 0, 0)])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.15)
+postes = cyl(0.003, 0.04, segs=12, z0=0, at=[(-0.066, 0.05, 0), (-0.022, 0.05, 0), (0.022, 0.05, 0), (0.066, 0.05, 0), (-0.066, -0.05, 0), (-0.022, -0.05, 0), (0.022, -0.05, 0), (0.066, -0.05, 0)])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+arrows_lane = union([chevron(0, 0, 1.0) | rot(0, 0, 180) | move(-0.044 + 0.044 * (i % 3), 0.025 - 0.01 * (i - i % 3), 0) for i in range(6)])
+  | mat("insert_amber", color=(1.0, 0.6, 0.1), emissive=(1.0, 0.55, 0.08), emissive_strength=2.0)
+lens_blue = revolve([(0, 0), (0.0065, 0), (0.0065, 0.0008), (0.004, 0.0016), (0, 0.0018)], segs=20, at=[(-0.044, 0.04, 0), (0, 0.04, 0), (0.044, 0.04, 0)])
+  | mat("insert_blue", color=(0.2, 0.4, 1.0), emissive=(0.25, 0.45, 1.0), emissive_strength=2.0)
+_lente = revolve([(0, 0), (0.0065, 0), (0.0065, 0.0008), (0.004, 0.0016), (0, 0.0018)], segs=20)
+anim_rodillo_0 = _lente | move(-0.044, -0.04, 0)
+  | mat("insert_amber", color=(1.0, 0.6, 0.1), emissive=(1.0, 0.55, 0.08), emissive_strength=2.0) | pivot((-0.044, -0.04, 0))
+anim_rodillo_1 = _lente | move(0, -0.04, 0)
+  | mat("insert_amber", color=(1.0, 0.6, 0.1), emissive=(1.0, 0.55, 0.08), emissive_strength=2.0) | pivot((0, -0.04, 0))
+anim_rodillo_2 = _lente | move(0.044, -0.04, 0)
+  | mat("insert_amber", color=(1.0, 0.6, 0.1), emissive=(1.0, 0.55, 0.08), emissive_strength=2.0) | pivot((0.044, -0.04, 0))

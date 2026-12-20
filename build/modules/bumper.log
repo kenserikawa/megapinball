@@ -1,0 +1,19 @@
+OK [7.54ms] parts=6
+- anim_cap: V=162 F=200 WT=ok NM=0 B=0 g=0 vol=4.33e-5 bbox=[-0.03,-0.03,0.03]..[0.03,0.03,0.05] size=[0.06,0.06,0.02]
+  tags: cap(80) profile(120)
+- body: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=3.25e-5 bbox=[-0.02,-0.02,0.01]..[0.02,0.02,0.03] size=[0.04,0.04,0.03]
+  tags: bottom(1) side(32) top(1)
+- ring: V=128 F=128 WT=ok NM=0 B=0 g=1 vol=2.47e-6 bbox=[-0.02,-0.02,0.02]..[0.02,0.02,0.02] size=[0.05,0.05,0.01]
+  tags: bore(32) bottom(32) side(32) top(32)
+- sigil: V=188 F=396 WT=ok NM=0 B=0 g=6 vol=6.61e-7 bbox=[-0.02,-0.02,0.05]..[0.02,0.02,0.05] size=[0.04,0.03,0.00]
+  tags: back(50) bottom(128) front(50) left(20) right(20) top(128)
+- skirt: V=122 F=160 WT=ok NM=0 B=0 g=0 vol=2.41e-5 bbox=[-0.03,-0.03,0.00]..[0.03,0.03,0.01] size=[0.07,0.07,0.01]
+  tags: cap(80) profile(80)
+- spikes_ring: V=72 F=112 WT=ok NM=0 B=0 g=0 vol=9.27e-7 bbox=[-0.03,-0.03,0.03]..[0.03,0.03,0.04] size=[0.06,0.06,0.01]
+  tags: bottom(48) side(64)
+diff: +anim_cap (vol=4.33e-5); +body (vol=3.25e-5); +ring (vol=2.47e-6); +sigil (vol=6.61e-7); +skirt (vol=2.41e-5); +spikes_ring (vol=9.27e-7)
+lint[WARN|FLOATING_SHELL]: spikes_ring: 8 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: anim_cap<->body: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: anim_cap<->sigil: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: anim_cap<->spikes_ring: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: body<->skirt: parts volumetrically interpenetrate (add clearance or boolean-union)

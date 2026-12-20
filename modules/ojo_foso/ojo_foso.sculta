@@ -1,0 +1,23 @@
+# Módulo «ojo_foso»: el ojo del foso de INFERNUM sin el foso (pinball.sculta, líneas 303-316).
+# Espacio local: Z arriba, el centro del disco en el origen. Pilar y disco son un tambor macizo (r 0.052, alto 0.03);
+# el ojo (esclera, iris y pupila) es el nodo anim_ojo, con el pivote en el centro de la esfera: la página lo girará
+# hacia la bola. Iris y pupila miran a +Y.
+
+def pentagram(cx, cy, r, t, z, h) = union([box(1.902 * r + 1.2 * t, t, h, z0=z) | rot(0, 0, 72 * i + 252) | move(cx + 0.309 * r * cos((162 + 72 * i) * pi / 180), cy + 0.309 * r * sin((162 + 72 * i) * pi / 180), 0) for i in range(5)])
+
+pilar = cyl(0.046, 0.025, segs=7, z0=0)
+  | vcolor(low=(0.9, 0.3, 0.05), high=(0.12, 0.08, 0.07), axis=z)
+  | mat("pit_rock", color=(1, 1, 1), roughness=0.9)
+disco = cyl(0.052, 0.004, segs=64, z0=0.025)
+  | mat("disc_dark", color=(0.14, 0.02, 0.02), metallic=0.3, roughness=0.4)
+anillo = union([torus(0.05, 0.003, segs=64, rings=8, at=(0, 0, 0.029)), box(0.003, 0.006, 0.0012, at=[(0.044 * cos(k * 30 * pi / 180), 0.044 * sin(k * 30 * pi / 180), 0.0295) for k in range(12)])])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+pentagrama = pentagram(0, 0, 0.039, 0.0028, 0.029, 0.0013)
+  | mat("sigil_red", color=(1.0, 0.15, 0.05), emissive=(1.0, 0.15, 0.05), emissive_strength=2.5)
+_ojo = sphere(0.013, segs=32, at=(0, 0, 0.033))
+  | mat("sclera", color=(0.95, 0.92, 0.85), roughness=0.25)
+_iris = sphere(0.0131, segs=32, at=(0, 0, 0.033)) | cut(box(0.05, 0.05, 0.05, at=(0, 0, 0.0434 - 0.025)))
+  | mat("iris", color=(1.0, 0.35, 0.02), emissive=(1.0, 0.35, 0.02), emissive_strength=3)
+_pupila = sphere(0.01318, segs=32, at=(0, 0, 0.033)) | intersect(box(0.0022, 0.0095, 0.02, at=(0, 0, 0.045)))
+  | mat("hole_black", color=(0.01, 0.01, 0.01), roughness=0.9)
+anim_ojo = [_ojo, _iris, _pupila] | pivot((0, 0, 0.033))

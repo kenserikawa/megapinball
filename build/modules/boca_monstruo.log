@@ -1,0 +1,23 @@
+OK [28.58ms] parts=6
+- monster_eyes: V=312 F=336 WT=ok NM=0 B=0 g=0 vol=1.72e-6 bbox=[-0.02,-0.02,0.06]..[0.02,-0.01,0.07] size=[0.05,0.01,0.01]
+  tags: surface(336)
+- monster_head: V=1530 F=3056 WT=ok NM=0 B=0 g=0 vol=1.50e-4 bbox=[-0.03,-0.06,0.02]..[0.03,0.05,0.07] size=[0.06,0.10,0.05]
+  tags: remesh(3056)
+- monster_horns: V=800 F=772 WT=ok NM=0 B=0 g=0 vol=5.54e-6 bbox=[-0.03,0.02,0.06]..[0.03,0.08,0.09] size=[0.06,0.06,0.03]
+  tags: cap_end(2) cap_start(2) sweep(768)
+- monster_jaw: V=48 F=62 WT=ok NM=0 B=0 g=0 vol=2.48e-5 bbox=[-0.02,-0.04,0.01]..[0.02,0.00,0.05] size=[0.04,0.04,0.04]
+  tags: back(1) bevel(24) bevel_corner(32) bottom(1) front(1) left(1) right(1) top(1)
+- monster_maw: V=222 F=240 WT=ok NM=0 B=0 g=0 vol=1.99e-5 bbox=[-0.02,-0.03,0.01]..[0.02,0.00,0.04] size=[0.03,0.03,0.03]
+  tags: surface(240)
+- monster_teeth: V=77 F=77 WT=ok NM=0 B=0 g=0 vol=6.84e-7 bbox=[-0.02,-0.05,-0.00]..[0.02,-0.04,0.03] size=[0.04,0.01,0.04]
+  tags: bottom(11) side(66)
+diff: +monster_eyes (vol=1.72e-6); +monster_head (vol=1.50e-4); +monster_horns (vol=5.54e-6); +monster_jaw (vol=2.48e-5); +monster_maw (vol=1.99e-5); +monster_teeth (vol=6.84e-7)
+lint[WARN|FLOATING_SHELL]: monster_eyes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: monster_horns: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: monster_teeth: 11 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: monster_eyes<->monster_head: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_head<->monster_horns: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_head<->monster_jaw: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_head<->monster_maw: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_head<->monster_teeth: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_jaw<->monster_maw: parts volumetrically interpenetrate (add clearance or boolean-union)

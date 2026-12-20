@@ -1,0 +1,27 @@
+# Módulo «brasero»: brasero de hierro forjado de INFERNUM con el fuego encendido (decorado, unos 4 x 4 x 7 cm).
+# Espacio local: Z arriba, centrado en el origen; la bola lo esquiva por el cilindro de r 0.0195 y alto 0.036 (ver module.json).
+# Tres patas curvas (a 90°, 210° y 330°, pie de bola a r 0.012) sostienen un cuenco de hierro (r 0.019, z de 0.022 a 0.036)
+# hueco por dentro; encima, un aro de latón con doce pinchos alternos, el montón de brasas y cuatro llamas que llegan
+# a z 0.067.
+
+def circ(r, n=6) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n)) for i in range(n)]
+def lob(r, cx, cy, g, n=8) = [(cx + r * (0.72 + 0.28 * (i % 2)) * cos(2 * pi * i / n + g), cy + r * (0.72 + 0.28 * (i % 2)) * sin(2 * pi * i / n + g)) for i in range(n)]
+def llama(x, y, z, r, h, dx, dy, g) = loft([(z, lob(0.70 * r, x, y, 0)), (z + 0.18 * h, lob(r, x - 0.4 * dx, y - 0.4 * dy, g)), (z + 0.40 * h, lob(0.85 * r, x - 0.1 * dx, y - 0.1 * dy, 2 * g)), (z + 0.62 * h, lob(0.55 * r, x + 0.6 * dx, y + 0.6 * dy, 3 * g)), (z + 0.82 * h, lob(0.25 * r, x + dx, y + dy, 4 * g)), (z + h, lob(0.03 * r, x + 0.6 * dx, y + 0.6 * dy, 5 * g))], segs=8)
+def pata(a) = union([sweep(circ(0.0019), bezier([(0.0080 * cos(a), 0.0080 * sin(a), 0.0232), (0.0128 * cos(a), 0.0128 * sin(a), 0.0165), (0.0132 * cos(a), 0.0132 * sin(a), 0.0080), (0.0120 * cos(a), 0.0120 * sin(a), 0.0030)], segs=8), scale_end=0.75), sphere(0.0030, segs=10, rings=6, at=(0.0120 * cos(a), 0.0120 * sin(a), 0.0015))])
+
+patas = union([pata(rad(90 + 120 * k)) for k in range(3)])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+cuenco = revolve([(0, 0.0220), (0.0120, 0.0220), (0.0128, 0.0235), (0.0158, 0.0262), (0.0172, 0.0280), (0.0182, 0.0284), (0.0184, 0.0296), (0.0180, 0.0302), (0.0190, 0.0335), (0.0190, 0.0360), (0.0164, 0.0360), (0.0150, 0.0318), (0, 0.0310)], segs=28)
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+borde = revolve([(0, 0.0360), (0.0205, 0.0360), (0.0208, 0.0372), (0.0203, 0.0385), (0, 0.0385)], segs=48)
+  | cut(cyl(0.0165, 0.010, segs=48, z0=0.032))
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+pinchos = union([cone(0.0013, 0, 0.0060 - 0.0018 * (k % 2), segs=6, z0=0) | rot(0, 10, 0) | move(0.0185, 0, 0.0383) | rot(0, 0, 30 * k) for k in range(12)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+brasas = union([sphere(0.0050, segs=12, at=(0, 0, 0.0370)), union([sphere(0.0040 + 0.0004 * (k % 2), segs=10) | move(0.0078 * cos(rad(15 + 60 * k)), 0.0078 * sin(rad(15 + 60 * k)), 0.0362 + 0.0005 * (k % 3)) for k in range(6)])])
+  | remesh(voxel_size=0.0008)
+  | decimate(0.15)
+  | mat("ember", color=(1.0, 0.2478, 0.0999), roughness=0.5, emissive=(1.0, 0.2209, 0.0), emissive_strength=2.5)
+llamas = union([llama(0, 0, 0.0365, 0.0072, 0.0305, 0.0016, -0.0010, 0.35), llama(-0.0070, 0.0026, 0.0365, 0.0045, 0.0205, -0.0020, 0.0010, -0.3), llama(0.0013, -0.0074, 0.0365, 0.0045, 0.0205, 0.0010, -0.0020, 0.3), llama(0.0057, 0.0048, 0.0365, 0.0045, 0.0205, 0.0018, 0.0014, -0.35)])
+  | decimate(0.8)
+  | mat("flame", color=(1.0, 0.7674, 0.3133), roughness=0.5, emissive=(1.0, 0.68, 0.2209), emissive_strength=4.0)

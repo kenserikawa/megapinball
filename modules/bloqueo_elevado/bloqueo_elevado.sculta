@@ -1,0 +1,49 @@
+# Módulo «bloqueo_elevado»: bloqueo de bola en el aire (INFERNUM), a z_base 0.08: la bola entra hacia +Y por
+# (0, -0.06), queda retenida en la cuna de latón de (0, 0.03) bajo una jaula de hierro con una gema de brasa, y sale
+# expulsada hacia +X por (0.055, 0.03). Espacio local: Z arriba (ver module.json). Mismo perfil que «rampa_recta»:
+# suelo de 0.076 a 0.08 con el contorno de la huella, paredes de 4 mm hasta 0.108, filo de latón y cuatro apoyos.
+
+# apoyo de hierro: plinto octogonal, fuste, anillo a media altura y capitel que abre bajo el suelo (z = 0.076)
+def apoyo(x, y) = union([cyl(0.006, 0.002, segs=8, z0=0, at=(x, y, 0)), cyl(0.0035, 0.0742, segs=16, z0=0.0015, at=(x, y, 0)), cyl(0.0047, 0.0025, segs=8, z0=0.034, at=(x, y, 0)), cone(0.003, 0.0055, 0.0045, segs=16, z0=0.0715, at=(x, y, 0))])
+# flecha de brasa sobre el suelo: galón de 18 mm con la punta en (x, y), girado «a» grados desde +Y
+def flecha(x, y, a) = extrude2d([(-0.009, -0.009), (0, 0), (0.009, -0.009), (0.009, -0.0125), (0, -0.0035), (-0.009, -0.0125)], 0.08, 0.0808) | rot(0, 0, a) | move(x, y, 0)
+
+# suelo de plástico: el contorno de la huella, de z = 0.076 a z_base 0.08
+_suelo = [(0.023, -0.06), (-0.023, -0.06), (-0.023, 0.053), (0.055, 0.053), (0.055, 0.007), (0.023, 0.007)]
+rampa_suelo = extrude2d(_suelo, 0.076, 0.08)
+  | mat("plastic_red", color=(1.0, 0.15, 0.08), alpha=0.8, roughness=0.2, emissive=(1.0, 0.12, 0.05), emissive_strength=0.8)
+# paredes: las líneas de los muros de la ficha engrosadas ±0.002 (ingletes), de 0.08 a 0.108
+rampa_paredes = union([
+  extrude2d([(-0.019, -0.06), (-0.019, 0.049), (0.055, 0.049), (0.055, 0.053), (-0.023, 0.053), (-0.023, -0.06)], 0.08, 0.108),
+  extrude2d([(0.023, -0.06), (0.023, 0.007), (0.055, 0.007), (0.055, 0.011), (0.019, 0.011), (0.019, -0.06)], 0.08, 0.108)])
+  | mat("plastic_red", color=(1.0, 0.15, 0.08), alpha=0.8, roughness=0.2, emissive=(1.0, 0.12, 0.05), emissive_strength=0.8)
+# filos de latón sobre las paredes: ±0.0024 y 0.4 mm más largos por cada punta
+filos = union([
+  extrude2d([(-0.0186, -0.0604), (-0.0186, 0.0486), (0.0554, 0.0486), (0.0554, 0.0534), (-0.0234, 0.0534), (-0.0234, -0.0604)], 0.108, 0.1095),
+  extrude2d([(0.0234, -0.0604), (0.0234, 0.0066), (0.0554, 0.0066), (0.0554, 0.0114), (0.0186, 0.0114), (0.0186, -0.0604)], 0.108, 0.1095)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+flechas = union([flecha(0, -0.0215, 0), flecha(0.0485, 0.03, -90)])
+  | mat("ember", color=(1.0, 0.25, 0.1), emissive=(1.0, 0.22, 0.0), emissive_strength=2.5)
+apoyos = union([apoyo(-0.021, -0.045), apoyo(0.021, -0.045), apoyo(-0.021, 0.047), apoyo(0.049, 0.009)])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+# pentagrama de latón (como el del bumper) dentro de la cuna
+def pentagram(cx, cy, r, t, z, h) = union([box(1.902 * r + 1.2 * t, t, h, z0=z) | rot(0, 0, 72 * i + 252) | move(cx + 0.309 * r * cos((162 + 72 * i) * pi / 180), cy + 0.309 * r * sin((162 + 72 * i) * pi / 180), 0) for i in range(5)])
+# jaula de hierro sobre la cuna: cuatro barrotes que arrancan a la altura de los filos, marco cuadrado, aspa con un
+# engaste en el centro para la gema y pináculos en las esquinas (hasta z = 0.1275)
+jaula = union([
+  cyl(0.0015, 0.0145, segs=8, z0=0.1095, at=[(-0.017, 0.013, 0), (0.017, 0.013, 0), (-0.017, 0.047, 0), (0.017, 0.047, 0)]),
+  extrude2d([(-0.019, 0.011), (0.019, 0.011), (0.019, 0.049), (-0.019, 0.049)], 0.1235, 0.1255, holes=[[(-0.015, 0.015), (0.015, 0.015), (0.015, 0.045), (-0.015, 0.045)]]),
+  box(0.046, 0.0016, 0.0016, z0=0.1237) | rot(0, 0, 45) | move(0, 0.03, 0),
+  box(0.046, 0.0016, 0.0016, z0=0.1237) | rot(0, 0, -45) | move(0, 0.03, 0),
+  cone(0.0012, 0.0024, 0.0012, segs=8, z0=0.125, at=(0, 0.03, 0)),
+  cone(0.0016, 0.0, 0.0021, segs=8, z0=0.1254, at=[(-0.017, 0.013, 0), (0.017, 0.013, 0), (-0.017, 0.047, 0), (0.017, 0.047, 0)])])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+# cuna de latón en el suelo, donde se detiene la bola: aro de radio 0.012 con un pentagrama dentro
+cuna = union([pipe(0.012, 0.008, 0.002, segs=48) | move(0, 0.03, 0.081), pentagram(0, 0.03, 0.0076, 0.0012, 0.08, 0.0008)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+# gema de brasa tallada (bipirámide octogonal) engastada en el aspa de la jaula
+gema = revolve([(0, 0.126), (0.004, 0.1295), (0.004, 0.1305), (0, 0.134)], segs=8) | move(0, 0.03, 0)
+  | mat("ember", color=(1.0, 0.25, 0.1), emissive=(1.0, 0.22, 0.0), emissive_strength=2.5)
+# superficie de choque: el mismo suelo (z de 0.076 a 0.08)
+col_suelo = extrude2d(_suelo, 0.076, 0.08)
+  | mat("plastic_red", color=(1.0, 0.15, 0.08), alpha=0.8, roughness=0.2, emissive=(1.0, 0.12, 0.05), emissive_strength=0.8)

@@ -1,0 +1,21 @@
+# Módulo «obelisco»: obelisco de piedra negra de INFERNUM con runas de brasas y piramidión de oro.
+# Espacio local: Z arriba, anclado en el centro de su peana. Norma de módulos v2 (ver module.json).
+# Peana de dos escalones (0.030 y 0.024 de lado, hasta z 0.011); fuste de sección cuadrada que se estrecha de
+# 0.016 a 0.010 hasta z 0.085; piramidión hasta z 0.099. En cada cara, tres runas pegadas al talud del fuste:
+# estrella invertida (z 0.025), estrella de seis puntas (z 0.043) y cruz invertida (z 0.061).
+
+# Estrella de n puntas: radio exterior ro, interior ri, primera punta a a0 grados (contorno antihorario).
+def star(ro, ri, n, a0) = [((ri + (ro - ri) * ((i + 1) % 2)) * cos((a0 + 180 * i / n) * pi / 180), (ri + (ro - ri) * ((i + 1) % 2)) * sin((a0 + 180 * i / n) * pi / 180)) for i in range(2 * n)]
+# Runa: contorno XZ centrado en el origen, 0.5 mm por fuera y 0.1 mm por dentro de la cara -Y del fuste a la altura z,
+# inclinada con el talud (3 mm de entrada en 74 mm de alto).
+def runa(poly, z) = extrude2d(poly, -0.0001, 0.0005) | inset(top, 0.00025, depth=0.0002) | rot(90, 0, 0) | rot(-atan(0.003 / 0.074) * 180 / pi, 0, 0) | move(0, -(0.008 - 0.003 * (z - 0.011) / 0.074), z)
+
+peana = union([box(0.030, 0.030, 0.006, z0=0) | bevel(top_rim, 0.0008), box(0.024, 0.024, 0.0051, z0=0.0059) | bevel(top_rim, 0.0006)])
+  | mat("stone", color=(0.4366, 0.4236, 0.4236), roughness=0.85)
+fuste = cone(0.008 * sqrt(2), 0.005 * sqrt(2), 0.074, segs=4, z0=0.011) | rot(0, 0, 45)
+  | mat("stone_dark", color=(0.2717, 0.2601, 0.2601), roughness=0.9)
+punta = union([box(0.011, 0.011, 0.0022, z0=0.083), cone(0.005 * sqrt(2), 0, 0.014, segs=4, z0=0.085) | rot(0, 0, 45)])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+_cara = union([runa(star(0.0031, 0.0013, 5, -90), 0.025), runa(star(0.0030, 0.0016, 6, 90), 0.043), runa([(0.0006, -0.0031), (0.0006, -0.0018), (0.0021, -0.0018), (0.0021, -0.0006), (0.0006, -0.0006), (0.0006, 0.0031), (-0.0006, 0.0031), (-0.0006, -0.0006), (-0.0021, -0.0006), (-0.0021, -0.0018), (-0.0006, -0.0018), (-0.0006, -0.0031)], 0.061)])
+runas = union([_cara | rot(0, 0, 90 * k) for k in range(4)])
+  | mat("ember", color=(1.0, 0.2478, 0.0999), roughness=0.5, emissive=(1.0, 0.2209, 0.0), emissive_strength=2.5)

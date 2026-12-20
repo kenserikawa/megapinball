@@ -1,0 +1,24 @@
+# Módulo «puente_alambre»: tramo recto de alambre en el aire (z_base 0.1), de (0, -0.07) a (0, 0.07); la bola va hacia +Y.
+# Espacio local: Z arriba, metros, z absoluta (z = 0 es el suelo de la mesa); norma de módulos v2 (ver module.json).
+# Raíles de acero (r 0.0016) como PB.tramos.RAILES: dos de suelo en x = ±0.009 a z 0.1 y dos altos en x = ±0.0155 a z 0.112.
+# Cuatro aros en U de alambre redondo los abrazan; dos postes de hierro con travesaño en y = ±0.035 (cilindros de la ficha).
+# Sello: estrella invertida de oro sobre el primer aro. col_suelo es la cinta de 3 mm por la que rueda la bola (z 0.0956-0.0986).
+
+def aro(zc) = tube([(-0.0155, 0, zc + 0.0122), (-0.0155, 0, zc + 0.0005), (-0.0125, 0, zc - 0.0025), (0.0125, 0, zc - 0.0025), (0.0155, 0, zc + 0.0005), (0.0155, 0, zc + 0.0122)], r=0.0012, segs=8)
+def poste(t) = union([revolve([(0, 0), (0.006, 0), (0.006, 0.0012), (0.0034, 0.0035), (0.0034, t - 0.007), (0.0043, t - 0.006), (0.0034, t - 0.005), (0.0034, t + 0.0006), (0, t + 0.0006)], segs=16), box(0.016, 0.0032, 0.0031, z0=t - 0.0005)])
+
+alambres = union([
+  tube([(-0.009, -0.07, 0.1), (-0.009, 0.07, 0.1)], r=0.0016, segs=10),
+  tube([(0.009, -0.07, 0.1), (0.009, 0.07, 0.1)], r=0.0016, segs=10),
+  tube([(-0.0155, -0.07, 0.112), (-0.0155, 0.07, 0.112)], r=0.0016, segs=10),
+  tube([(0.0155, -0.07, 0.112), (0.0155, 0.07, 0.112)], r=0.0016, segs=10)])
+  | mat("steel", color=(0.854, 0.843, 0.865), metallic=1.0, roughness=0.28)
+aros = union([aro(0.1) | move(0, -0.05, 0), aro(0.1) | move(0, -0.01667, 0), aro(0.1) | move(0, 0.01667, 0), aro(0.1) | move(0, 0.05, 0)])
+  | mat("steel", color=(0.854, 0.843, 0.865), metallic=1.0, roughness=0.28)
+apoyos = union([poste(0.0954) | move(0, -0.035, 0), poste(0.0954) | move(0, 0.035, 0)])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+_estrella = extrude2d([(0, 0.11034), (0.00159, 0.11516), (0.00666, 0.11518), (0.00257, 0.11817), (0.00411, 0.123), (0, 0.12004), (-0.00411, 0.123), (-0.00257, 0.11817), (-0.00666, 0.11518), (-0.00159, 0.11516)], -0.0005, 0.0005) | rot(90, 0, 0) | move(0, -0.052, 0)
+sello = union([_estrella, box(0.004, 0.0033, 0.004, at=(0, -0.05015, 0), z0=0.11534)])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+col_suelo = box(0.0212, 0.14, 0.003, z0=0.0956)
+  | mat("steel", color=(0.854, 0.843, 0.865), metallic=1.0, roughness=0.28)

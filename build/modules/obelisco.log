@@ -1,0 +1,13 @@
+OK [3.73ms] parts=4
+- fuste: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.27e-5 bbox=[-0.01,-0.01,0.01]..[0.01,0.01,0.08] size=[0.02,0.02,0.07]
+  tags: bottom(1) side(4) top(1)
+- peana: V=24 F=44 WT=ok NM=0 B=0 g=0 vol=8.23e-6 bbox=[-0.01,-0.01,-0.00]..[0.01,0.01,0.01] size=[0.03,0.03,0.01]
+  tags: bevel(16) bottom(2) side(16) top(10)
+- punta: V=13 F=22 WT=ok NM=0 B=0 g=0 vol=7.13e-7 bbox=[-0.01,-0.01,0.08]..[0.01,0.01,0.10] size=[0.01,0.01,0.02]
+  tags: back(2) bottom(2) front(2) left(2) right(2) side(4) top(8)
+- runas: V=408 F=296 WT=ok NM=0 B=0 g=0 vol=1.13e-7 bbox=[-0.01,-0.01,0.02]..[0.01,0.01,0.06] size=[0.02,0.02,0.04]
+  tags: bottom(12) inner(12) rim(136) side(136) top(12)
+diff: +fuste (vol=1.27e-5); +peana (vol=8.23e-6); +punta (vol=7.13e-7); +runas (vol=1.13e-7)
+lint[WARN|FLOATING_SHELL]: runas: 12 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: fuste<->punta: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: fuste<->runas: parts volumetrically interpenetrate (add clearance or boolean-union)

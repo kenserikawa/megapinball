@@ -1,0 +1,27 @@
+# Módulo «desvio_rampa»: rampa en el aire con una entrada y dos salidas, y una paleta que alterna (activo desvio).
+# Espacio local: Z arriba, la bola entra hacia +Y por (0, -0.06) a z_base 0.08 (la z de la ficha es absoluta: z = 0 es el
+# suelo de la mesa). Un tronco recto de ancho interior 0.038 (PB.tramos.PERFIL_RAMPA: pared de 0.028) se abre en dos
+# ramas a ±25°; las paredes interiores se juntan en la punta (0.0, 0.04969), donde gira la paleta. Posición «a»:
+# la paleta cierra la rama derecha y desvía a la izquierda (salida_a); «b», al revés. Un sensor `cambia` por rama, pasada
+# la paleta, la pone en la otra posición. Perfil visual: _ramp_u de pinball.sculta (rojo de sangre translúcido).
+
+def seg(x1, y1, x2, y2, t=0.008, h=0.04, z=0) = union([box(sqrt((x2-x1)*(x2-x1) + (y2-y1)*(y2-y1)), t, h, z0=z) | rot(0, 0, atan2(y2-y1, x2-x1) * 180 / pi) | move((x1+x2)/2, (y1+y2)/2, 0), cyl(t/2, h, segs=16, at=(x1, y1, 0), z0=z), cyl(t/2, h, segs=16, at=(x2, y2, 0), z0=z)])
+
+_suelo = [(-0.023, -0.06), (0.023, -0.06), (0.023, -0.0051), (0.06099, 0.07638), (0.0193, 0.09582), (0, 0.05442), (-0.0193, 0.09582), (-0.06099, 0.07638), (-0.023, -0.0051)]
+rampa_suelo = extrude2d(_suelo, 0.0765, 0.08)
+  | mat("ramp_blood", color=(0.95, 0.15, 0.08), alpha=0.45, roughness=0.12, emissive=(0.5, 0.05, 0.02), emissive_strength=0.25)
+rampa_paredes = union([
+  seg(-0.021, -0.06, -0.021, -0.00466, 0.004, 0.028, 0.08),
+  seg(-0.021, -0.00466, -0.05918, 0.07722, 0.004, 0.028, 0.08),
+  seg(0.021, -0.06, 0.021, -0.00466, 0.004, 0.028, 0.08),
+  seg(0.021, -0.00466, 0.05918, 0.07722, 0.004, 0.028, 0.08),
+  seg(0.0, 0.04969, -0.02112, 0.09497, 0.004, 0.028, 0.08),
+  seg(0.0, 0.04969, 0.02112, 0.09497, 0.004, 0.028, 0.08)])
+  | mat("ramp_blood", color=(0.95, 0.15, 0.08), alpha=0.45, roughness=0.12, emissive=(0.5, 0.05, 0.02), emissive_strength=0.25)
+anim_paleta = box(0.05826, 0.004, 0.026, z0=0.08, at=(0.02913, 0, 0)) | rot(0, 0, -68.87276) | move(0.0, 0.04969, 0)
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6) | pivot((0.0, 0.04969, 0.093))
+apoyos = cyl(0.0035, 0.0765, segs=12, z0=0, at=[(-0.021, -0.045, 0), (0.021, -0.045, 0), (-0.0507, 0.0591, 0), (0.0507, 0.0591, 0)])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+# superficie de choque: el suelo plano a z = 0.08 (los puntos del contorno van por el eje de las paredes)
+col_suelo = extrude2d([(-0.021, -0.06), (0.021, -0.06), (0.021, -0.00466), (0.05918, 0.07722), (0.02112, 0.09497), (0, 0.04969), (-0.02112, 0.09497), (-0.05918, 0.07722), (-0.021, -0.00466)], 0.076, 0.08)
+  | mat("col", color=(1, 0, 1))

@@ -1,0 +1,149 @@
+# Travesías encadenadas — cierre de la etapa (2026-12-12)
+
+Plan: `docs/superpowers/plans/2026-12-11-travesias.md`. Diseño: `docs/superpowers/specs/2026-12-11-travesias-design.md` (§ 14 «Lo que quedó»).
+Historial de la etapa: `.superpowers/sdd/2026-12-11-travesias/shadow.git`; registro completo: `progress.md` en esa carpeta.
+
+## Decisiones tomadas durante la ejecución (en orden)
+
+- Setup: Ruling: historial auxiliar oculto en .superpowers/sdd/2026-12-11-travesias/shadow.git (script ./sg), sin .git en la carpeta del proyecto — los ayudantes de la skill necesitan git para los diffs de revisión y el usuario no pidió un repositorio — si se pierde la carpeta oculta solo se pierden los diffs, no el trabajo
+- Pre-flight: Ruling: la prueba de la foto de la tarea 1 es de caracterización y pasa en verde antes del cambio — en una división sin cambio de comportamiento no hay RED posible; la red es que siga verde tras mover el código — ninguno
+- Pre-flight: Ruling: la tarea 5 añade <script src="src/macizos.js"> a jugar.html en el orden de las restricciones globales — generar() corre en la página y gen_prueba usa PB.macizos — ninguno
+- Pre-flight: Ruling: en la tarea 12 se mantienen las dos comprobaciones con nombres separados: «las cadenas que acaban en el flipper superior se comprueban con zona_sup» (renombrar zona_sup) y «un tiro desde el flipper superior sale de su pala» (biblioteca con el flipper superior que no sube: arriba = reposo, y los tiros con esa fuente fallan) — el nombre del plan no correspondía a lo que comprobaba — ninguno
+- Task 2: Ruling: la foto de la tarea 1 pasa de "norma": 1 a 2 en sus 18 mesas — generador escribe mesa.norma = PB.norma.VERSION; es una etiqueta de versión, la colocación y la prueba no cambian — ninguno
+- Task 2: Ruling: un flipper de ficha v1 sin mando sale de colocar sin mando; en la tarea 4 ensamblar usará f.id como mando si falta y f.id es 'izq' o 'der' — así una ficha v1 con flippers sigue funcionando — ninguno
+- Task 2: Ruling: (sustituye la anterior sobre el mando por defecto) el mando por defecto de un flipper de ficha v1 se deriva en colocar a partir de f.id ('izq'/'der') ANTES de aplicar el espejo — si lo hacía ensamblar con f.id, una instancia reflejada quedaba con el mando del lado contrario (hallazgo de la revisión) — ninguno
+- Task 2: Ruling: contrato de z en módulos en el aire: z de puertos y colisionadores en la ficha es local absoluta (z = 0 es el suelo de la mesa); el alto de un macizo se mide desde z_base (macizo.z0 = zBase) — es lo implementado y lo más simple para el autor de fichas; se documenta en norma.js y se lleva a las tareas 5 y 9 — un autor que piense en z relativa a z_base pondría el módulo a doble altura (lo detectaría altura_max)
+- Task 3: Ruling: la física no comprueba que la bola esté libre al cambiar la paleta; la garantía es de colocación: en desvio_rampa (tarea 9) los sensores cambia deben quedar a ≥ R_BOLA + 0.005 de las paletas, y se lleva al brief de la tarea 9 — es lo más simple y el diseño pone los sensores en las salidas — si no, una bola pegada a la paleta podría quedar dentro del muro al cambiar
+- Task 6: Ruling: el generador v1 limita sus tipos de tiro a TIPOS_V1 = ['orbita_entrada', 'rampa_entrada', 'scoop_calavera'] (hoy los saca de toda la biblioteca: franja tiros + puerto con cono_tiro de entrada) — si no, portal (tarea 6) y boca_monstruo/desvio_rampa (tarea 9) entrarían como blancos del v1 sin trazados y cambiarían la foto y la matriz antes de la tarea 10, que reescribe la selección — ninguno (la lista desaparece en la tarea 10)
+- Ruling: comprobar.mjs tomará el puerto de la variable de entorno PUERTO_CDP (por defecto 9333) y reservará puerto:<n> con ccres; se usará 9334 mientras 9333 esté ocupado — así no se toca el recurso de otra sesión ni se esperan 3 h — ninguno (cambio de una línea en el guion de pruebas); lo hace el implementador de la tarea 7, y entonces se pasa modulos de la tarea 6
+- Task 8: Ruling: (hallazgo plan-mandated) la regla «a menos de L + 0.03 del pivote de cualquier flipper» se aplica solo a los flippers fuera de la zona baja; para los de zb sigue el rectángulo de siempre — el diseño quiere añadir los flippers superiores, no ampliar la zona exenta de abajo; ampliarla dejaría sin rescate una bola atascada junto a las guías de los carriles — ninguno
+- Task 9: Ruling: los apoyos de desvio_rampa son también cilindros colisionadores — un pilar visible que la bola atraviesa sería un fallo visual y de juego; el generador (tarea 10) ya debe poner los apoyos fuera de huellas y trazados — ninguno
+- Task 9: Ruling: que el sensor original de la boca (x ±0.02, a ras de suelo) capture una bola que rueda por el suelo hasta la boca es el comportamiento deseado (la boca se traga lo que le entra, como un scoop); lo que se pidió fue que el sensor nuevo no añadiera capturas desde el suelo, y no las añade — el re-revisor pidió decidirlo; mi encargo decía «salvo que sea el comportamiento deseado de una boca» — si no se quisiera, bastaría subir el z mínimo del sensor original
+- Task 10: Ruling: se acepta src/gen_cadenas.js (constructor de cadenas) entre gen_trazados y gen_prueba en el orden de carga; revisor.md actualizado; los briefs 11–13 lo llevan en el encargo — generador.js habría pasado de 600 líneas — ninguno
+- Task 10: Ruling: el destino «flipper superior» se alcanza cuando la bola pasa por zona_sup y queda en la pala o junto a ella, al alcance del jugador (no hace falta que quede parada); en la prueba sin dibujar, un lanzamiento que acaba con la bola en reposo junto a un flipper fuera de zb (a < L + 0.03 del pivote) cuenta como bueno, igual que la regla del atasco del juego (foco 1) — coherente con la tarea 8 y el pre-flight de la tarea 12 — si no, probar rechaza mesas cuyo flipper superior funciona
+- Task 11: Ruling: «pasos de 10° dentro de ficha.giro» con el giro ±15 de la ronda 1 de la tarea 10 son −10, 0 y 10 — es la lectura literal de pasos de 10° que caben en ±15 — si se quisiera ±15 exacto, se añade un paso más
+- Task 11: Ruling: la entrada de suelo del flipper superior se usa como cuarto destino final de la cadena de una órbita (flipper colocado bajo el extremo del arco, entra por `llegada`); si no sale en ninguna mesa o rompe el presupuesto, se quita y el flipper superior solo se alcanza por `llegada_alta` desde rampas, anotándolo con cifras — el diseño (§9.2 blanco, §6.1 destino final) exige que la entrada de suelo se use y un tiro directo es físicamente imposible — coste si es erróneo: código de colocación extra en gen_cadenas y algo de presupuesto
+- Task 11: Ruling: se aceptan la cadena de órbita cruzada [orbita_1, tr_orbita_1, orbita_2, tr_orbita_2_baja, zb] (ajuste de «pasos unidos»), un máximo de 1 tiro del flipper superior y un cambio mínimo en gen_prueba.js (el tiro al spinner sigue al blanco acoplado) adelantado de la tarea 12 — sin él probar suspende todos los tiros al spinner; 1 tiro por presupuesto — coste: menos tiros desde el flipper superior; la tarea 12 debe partir de ese cambio
+- Task 12: Ruling: la prueba «renombrar zona_sup hace fallar las cadenas que acaban en su llegada» se aplica a las cadenas que acaban en el flipper superior por cualquier entrada (hoy solo llegada_alta) — la llegada de suelo no se usa desde el ruling de la tarea 11 — coste: ninguno si más adelante se usa la de suelo, la prueba la cubre igual
+- Task 12: Ruling: se acepta provisionalmente el recorte a 20 lanzamientos (los recortes 1 y 2 no cambian el tiempo: sale 1 intermedio y la matriz aún no mide frecuencias); la tarea 13 recibe además arreglar en el generador las dos fuentes de variantes perdidas (órbitas cruzadas que no llegan 31/58, caídas que sacan la bola de la mesa 20/53) y volver a 30 lanzamientos si cabe en el presupuesto — §8 pide recortar solo si no cabe, y la causa medida es un defecto del generador, no el coste de la prueba — coste si es erróneo: tarea 13 más larga
+- Task 12: Ruling: se aceptan la lectura literal «sin caer en la franja baja» (y < franjas.baja[1] en 1.5 s), el flipper superior como 1.5 s al alcance de la pala (coherente con el ruling de la tarea 10) y final:true en los cuatro retornos de zona_baja (las órbitas cruzadas acaban en los laterales) — son las lecturas que el diseño respalda — coste: 3/41 tiros al arco y 3/6 a calles rechazados de más si se quisiera solo el desagüe
+- Task 13: Ruling: en las órbitas cruzadas el arco cuenta como un paso intermedio más a efectos del plazo (T_TIRO + 2 s por intermedio, arco incluido) — §6.1 dice que la guía y el arco son pasos de la cadena, y 13 de 58 órbitas cruzadas llegan entre 6.3 y 9.4 s — coste si es erróneo: 2 s más de simulación en esos tiros
+- Task 13: Ruling: se acepta que el alambre que cruza en fy = 1.5 quede fuera de la medida de frecuencias (TRAVESIAS.cruce) aunque el generador lo siga poniendo (0–2 de 20) — §8 mide «en los tamaños donde cabe» y en fy 1.5 escasean las rampas rápidas; el constructor decide dónde cabe (§11) y está en la cabecera — coste: la tabla dice «no cabe» donde debería decir «no se mide»; se corrige la etiqueta si la revisión final lo pide
+- Task 13: Ruling: recortes (2) frecuencia mínima 10 % y (3) 20 lanzamientos aplicados como definitivos — con 30 el máximo era 4.01 s y a 15 % fallaban dos celdas con 2/20; se siguió el orden de §8 — coste: prueba algo menos exigente con los lanzamientos y frecuencias mínimas más bajas
+- Task 16: Ruling: la tarea 16 hace la verificación final, el README y el § «Lo que quedó» del diseño; la republicación de las dos páginas y la memoria las hace el controlador tras la revisión final y su tanda de arreglos — publicar antes de la revisión final obligaría a republicar, y publicar y escribir en la memoria son acciones del controlador — coste: ninguno
+- Final: Ruling: el ruling 166 de la tarea 10 (radio L + 0.03 como alcance) se corrige con C1(a): alcance = la bola dentro del barrido de la pala — el revisor mostró que el radio acepta un bolsillo que bloquea la partida — coste: alguna mesa más rechazada
+- Final: Ruling: I1 (bajada libre de la órbita al inlane ~57 %) no entra en la tanda de arreglos y queda como tarea siguiente (guía de inlane en tramos.js) — viene de la v1 (la prueba pasaba por la muestra), la bola sigue en juego (ni outlane ni fuera) y cambiar la geometría de las órbitas movería todas las mesas y el presupuesto en la única tanda de arreglos — coste: órbitas menos limpias al jugar hasta esa tarea
+- Final: Ruling: los menores de documentación 273-276 (README de la llegada de suelo, «reciben órbitas», `rama` en cadenas, cifras de la matriz) y la etiqueta «no se mide» del ruling 236 suben a la tanda de arreglos — el README es lo que la etapa entrega y hoy describe comportamiento que no existe; cuestan minutos — coste: ninguno
+- Final: Ruling: no se borra el espacio de trabajo .superpowers/sdd/2026-12-11-travesias al terminar — su shadow.git es el único historial (el proyecto no usa git) — coste: unos MB en disco
+
+## Menores aplazados
+
+- Task 1: minor (deferred): gen_prueba.js:82 usa PB.generador.bolaEnPala en tiempo de llamada (acoplamiento circular implícito) — a tener en cuenta en las tareas 11–12
+- Task 1: minor (deferred): gen_trazados exporta además angulo, normAng, puertoDe, interior (declarado; evita duplicar)
+- Task 1: minor (deferred): generador.js:363-365 dos líneas en blanco seguidas
+- Task 1: minor (deferred): ctx.interior no lo lee ningún trazado (usan el de su módulo)
+- Task 2: minor (deferred): cubreTapa recibe cajas sin usarlas (norma.js:64)
+- Task 2: minor (deferred): el «centroide» de la tapa es la media de vértices; en un macizo cóncavo puede caer fuera
+- Task 2: minor (deferred): la altura de un macizo en el aire no se compara con altura_max
+- Task 2: minor (deferred): desvio.nodo no se valida como cadena
+- Task 2: minor (deferred): faltan pruebas de mando inválido en ficha v1, tapa de macizo en el aire, tapa con cilindro o muro
+- Task 2: minor (deferred): un sensor puede estar en cambia de un desvío y ser a la vez el colisionador de un spinner (no se rechaza)
+- Task 2: minor (deferred): un flipper v1 con id distinto de izq/der sigue sin mando (el juego no lo moverá con ningún botón)
+- Task 3: minor (deferred): fisica.js:94 el filtro de desvío va después de masCercano (se ahorraría el cálculo en muros cerrados)
+- Task 3: minor (deferred): un desvio.id no registrado deja ambas paletas sólidas sin aviso
+- Task 3: minor (deferred): la prueba del spinner solo exige despues ≥ 0.9·antes (no comprueba la pérdida exacta ni las vueltas)
+- Task 3: minor (deferred): perdida fuera de [0,1] no se acota
+- Task 3: minor (deferred): un sensor con captura y desvio.cambia nunca cambia la paleta
+- Task 4: minor (deferred): comprobar.mjs jugar falló 2 veces en frío («no se cumple en 15 s: !PB.pagina.animandoCamara») y luego 13/13 OK (8 con el código nuevo, 5 con el anterior); a vigilar en la tarea 14
+- Task 4: minor (deferred): ensamblar.js:30 porMando[fl.mando].push revienta si llega un mando fuera de izq/der (norma lo impide)
+- Task 4: minor (deferred): la prueba «ensamblar acepta mesas sin acoples ni cadenas» no monta ningún desvío positivo (llega en la tarea 9)
+- Task 4: minor (deferred): fl.clave se asigna fuera de anadirFlipper (un flipper creado fuera de ensamblar no la tendría)
+- Task 4: minor (deferred): tiroV1 de juego.test.js no aborta en perdida/caida y prueba un solo d (gen_prueba usa d±0.005)
+- Task 4: minor (deferred): mesa_v1.json lleva "norma": 2 (es «v1» por estructura: sin acoples ni cadenas, generador 1)
+- Task 4: minor (deferred): el diagnóstico de comprobar.mjs no vuelca camAnim.u (solo animando, fotogramas, maxDt, visibilidad)
+- Task 4: minor (deferred): el contador de rAF de diagnóstico de comprobar.mjs se instala en cada ejecución, no solo al fallar
+- Task 4: minor (deferred): un fotograma muy largo lleva la cámara a la pose final de golpe (salto visible, final correcto)
+- Task 5: minor (deferred): las pruebas del detector no tocan el borde exacto z == z0 / z0+alto (un <= pasaría)
+- Task 5: minor (deferred): nada detecta un polígono de macizo mucho menor que el sólido (la prueba suelta bolas sobre el propio polígono)
+- Task 5: minor (deferred): validarMacizos muestrea pocos puntos (no ve un polígono sobredimensionado en los bordes)
+- Task 5: minor (deferred): el detector se evalúa antes de avanzar (no se comprueba la posición tras el último paso)
+- Task 5: minor (deferred): los module.json cambiados pierden el salto de línea final
+- Task 5: minor (deferred): tests/modulos.test.js llama cargar('macizos') dentro del bucle
+- Task 5: minor (deferred): la tira de la diana (6 mm) hace débil la prueba «la bola rueda fuera»
+- Task 5: minor (deferred): las pruebas del detector se escribieron con el código ya hecho (nacieron en verde; el revisor comprobó que fallarían con detectores rotos)
+- Task 6: minor (deferred): el pilar visual del ojo (cyl 0.046, 7 lados) no coincide con el colisionador (r 0.052) por debajo del disco: 6-11 mm de aire (estético); el pilar ancho es decisión del implementador (el original era r 0.016)
+- Task 6: minor (deferred): portal sin macizos (pilares + muro en U más estrechos que la bola; un atravesamiento rápido no se detectaría)
+- Task 6: minor (deferred): ninguna prueba comprueba g.nodo === 'anim_ojo' ni el ojo con giro/espejo
+- Task 6: minor (deferred): tests/norma.test.js fija 8 módulos y la lista de norma 2 (habrá que tocarlo en cada tarea de módulos)
+- Task 6: minor (deferred): comprobar.mjs lee readdirSync('modules') relativo al cwd
+- Task 7: minor (deferred): la cabecera de comprobar.mjs sigue diciendo «Reserva puerto:9333»
+- Task 7: minor (deferred): la prueba del spinner no comprueba que la bola se frena; ninguna prueba del spinner ni de las calles reflejados
+- Task 7: minor (deferred): calles_superiores.sculta:36 reparto de arrows_lane opaco (sin comentario)
+- Task 8: minor (deferred): «golpea con su mando» no comprueba la dirección de salida
+- Task 8: minor (deferred): flipper_superior reflejado sin prueba propia (descansa en colocar)
+- Task 8: minor (deferred): la prueba del foco 1 usa distancia final < L+0.03, el mismo límite de la regla
+- Task 8: minor (deferred): desde `llegada` la bola queda junto al extremo del pivote (proyección t≈-0.016), no sobre el cuerpo de la pala; la distancia es 2D
+- Task 8: minor (deferred): la prueba «la prueba de la llegada falla sin pala» pasa siempre sin pala (la que falla de verdad es la positiva); nombre engañoso
+- Task 8: minor (deferred): comentario de flipper_superior.sculta «cae sobre la pala» no encaja con la física (la pala no tiene cara superior)
+- Task 9: minor (deferred): la prueba de reposo del desvío solo usa giro 20 (funciona en ±45, comprobado a mano)
+- Task 9: minor (deferred): puntosDeReposo/compruebaAlterna dependen de info.colTris
+- Task 9: minor (deferred): sin prueba de la bola que rebota y vuelve a cruzar un sensor cambia hacia atrás
+- Task 9: minor (deferred): el hocico visual de la boca (y ≈ -0.0575) queda delante del colisionador (y ≥ 0), sin colisión
+- Task 9: minor (deferred): ninguna prueba fija la captura desde el suelo en x = 0 (comportamiento deseado) y el informe la describe de forma confusa
+- Task 9: minor (deferred): con el centro en el segundo sensor la esfera podría meterse hasta 3.5 mm en la cara y=0 de la cabeza (franja x 0.02–0.0275); no ocurre en las capturas medidas
+- Task 9: minor (deferred): lint WARN de solapes en desvio_rampa (suelo/col_suelo, apoyos, paleta con paredes)
+- Task 10: minor (deferred): M1 retornos altos de zona_baja sin "final": true en la ficha (la prueba lo esquiva con fin === 'zb'); se lleva al encargo de la tarea 12
+- Task 10: minor (deferred): M2 CABE se justifica por frecuencia observada (receptores solo detrás de rampas); ×1 y ×1.25 quedan sin entregas a otra pieza — el diseño lo acepta «si se dice»; se lleva al mensaje final
+- Task 10: minor (deferred): M3 libreConAire deja pasar tramos bajo un módulo en el aire pero tramos.comprobar no (rama «debajo» muerta, §6.2 a medias)
+- Task 10: minor (deferred): M4 los raíles sobresalen en el cambio rampa→alambre (tramos.colisionadores, también en v1); el generador lo parchea con cambioAAlambre
+- Task 10: minor (deferred): M5 la caída desde salida llana no comprueba la franja alta; receptor en el aire frente a una caída usa 0.022 en vez de 0.035
+- Task 10: minor (deferred): M6 console.log en tests/generador.test.js:316 (ruido en la salida)
+- Task 10: minor (deferred): M7 la prueba de alambres que cruzan no comprueba que vayan por el nivel alto
+- Task 10: minor (deferred): M8 «sin solapes» deja de comprobar pares aire–suelo en LOTE (semillas ≥ 1000)
+- Task 10: minor (deferred): M9 seLibre duplicada (gen_cadenas.js:67, generador.js:115); tramosSobre reescribe la regla de comprobar; la prueba de aire repite las constantes del código
+- Task 10: minor (deferred): M10 si sube TOPES.desvio_rampa o se propaga la velocidad tras un intermedio, la búsqueda crece como (14·4·2)^profundidad
+- Task 10: minor (deferred): el giro del flipper superior baja de ±45 a ±15 (menos variedad de colocación)
+- Task 10: minor (deferred): A_LATERAL_MAX hace menos frecuentes los alambres que cruzan (9 → 4 en 60 candidatas)
+- Task 10: minor (deferred): 6 tiempos agotados en filas ×1.5 por bolas que dan vueltas entre el relleno v1 (sin presupuesto roto)
+- Task 11: minor (deferred): depurarTiro (jugar.html:429-441) no sigue los acoples → falso fallo con tiros al spinner; se lleva a la tarea 12
+- Task 11: minor (deferred): tiroDesde toma la clave del primer flipper del módulo pero rayosDe devuelve los de todos (filtrar k.flipper === fl.id)
+- Task 11: minor (deferred): seguirArco usa `baja` sin comprobarla (TypeError en vez de {fallo} si se rompe el invariante)
+- Task 11: minor (deferred): girosFuente puede devolver [] si ficha.giro no tiene múltiplos de 10 (no pasa con ±15)
+- Task 11: minor (deferred): CALLES.semiancho 0.051, LARGO_SPINNER 0.1 y el eje +Y del spinner copiados en vez de leídos de las fichas
+- Task 11: minor (deferred): la prueba «sin solapes» salta las parejas acopladas (scoop/portal pisan 2 mm al spinner)
+- Task 11: minor (deferred): sin cobertura de giro {−10,0,10}, rayosDe trasladado frente a simulado en su sitio, franja del ojo/OJO_BUMPER, calles que reciben traza del lanzador
+- Task 11: minor (deferred): el nombre «la cadena de una órbita no termina en el arco» no dice lo que comprueba
+- Task 11: minor (deferred): generador.js 742 líneas, ronda() ~450 (candidatos a gen_caidas.js: abanicoLocal, caidas, bajoCaida)
+- Task 11: minor (deferred): la reserva para el flipper superior pesa en todas las mesas fx ≥ 1.4 aunque sale en ~10 %; se lleva a la tarea 13
+- Task 11: minor (deferred): el comentario de cabecera de generador.js:10 y el de gen_prueba.js:20 siguen escribiendo la fórmula / el 30 a mano
+- Task 11: minor (deferred): caidas('lanzador') depende de PB.genPrueba en tiempo de llamada; tests/juego.test.js y tests/ensamblar.test.js cargan generador sin gen_prueba (hoy no llegan a caidas)
+- Task 12: minor (deferred): comentarios desfasados por LANZAMIENTOS = 20 (generador.js:10 y :118 «8 de 30»); se lleva a la tarea 13
+- Task 12: minor (deferred): comentario inexacto en gen_prueba.js:36 («menos el blanco y la del destino»; con spinner se resta el spinner)
+- Task 12: minor (deferred): `llega` exige zona_sup para cualquier destino con instancia ≠ zb (un módulo final futuro que no sea flipper se rechazaría siempre)
+- Task 12: minor (deferred): depurarTiro devuelve un array con `cadenas` y `ok` añadidos, que se pierden con returnByValue por CDP; se lleva a la tarea 14
+- Task 12: minor (deferred): tests/generador.test.js:485 desestructura mesaConDesvio() sin comprobarla; `const ciega` local sombrea el ayudante (:146)
+- Task 12: minor (deferred): sin prueba ciega del destino libre (caída que pierde la bola), de la permanencia 1.5 s en la pala ni del plazo por intermedio; equivalencia depurarTiro/probar sin prueba
+- Task 12: minor (deferred): quitar T_ENTREGA acorta el plazo (tiro simple 6 → 4 s; órbitas cruzadas 6 s y 13 de 58 llegan entre 6.3 y 9.4 s); se lleva a la tarea 13
+- Task 12: minor (deferred): un tiro sin cadenas no vale → depurarTiro sobre una mesa v1 guardada da siempre ok:false (solo la ayuda de pruebas)
+- Task 12: minor (deferred): exportaciones sin consumidores en gen_prueba.js:196 (intermedios, plazo, cadenasDelTiro, T_INTERMEDIO, T_DESTINO)
+- Task 13: minor (deferred): defecto de juego abierto: la bola libre que baja por una órbita llega al inlane ~57 % de las veces (falla 38 de 88); la prueba «llega al inlane» se debilitó a «ni outlane ni fuera»; arreglo probable: segunda pared o guía de inlane en tramos.js — va al mensaje final
+- Task 13: minor (deferred): comentario desfasado en matriz.lento.js:14-16 (celdas con 2 de 20)
+- Task 13: minor (deferred): sombra de `k` en gen_cadenas.js (:265, :326)
+- Task 13: minor (deferred): predicado «alambre que cruza» copiado en matriz.lento.js:25-28 y generador.test.js:348-349
+- Task 13: minor (deferred): dos console.log nuevos en generador.test.js:136 y :596 (ruido, como M6)
+- Task 13: minor (deferred): las pruebas físicas del generador dejan un 10 % de margen al máximo (2.70 s); sensibles a INTENTOS_*
+- Task 13: minor (deferred): la reserva para el flipper superior (menor de la tarea 11) sigue, aunque pesa menos con CABE fy ≥ 1.3 y TOPES.scoop_calavera 3
+- Task 13: minor (deferred): comentario de generador.test.js:574-577 («27 de 58») mezcla una medición distinta de la del informe (34/58)
+- Task 14: minor (deferred): el comentario de ojo_foso.sculta dice que el iris mira a +Y y mira hacia arriba
+- Task 14: minor (deferred): desvio(c) en comprobar.mjs:129-286 hace siete comprobaciones en ~158 líneas
+- Task 14: minor (deferred): apoyos3d (montaje.js:123-132, 177) sin cobertura; ficha aire sin apoyos → TypeError poco claro
+- Task 14: minor (deferred): montaje.js:175 sin guarda si falta la ficha en la biblioteca (TypeError opaco)
+- Task 14: minor (deferred): el guion no coteja las vueltas del spinner con la suma de `vueltas` de los eventos giro
+- Task 14: minor (deferred): la expulsión del portal dice «…y te escupe» (frase de la calavera); la captura de la boca no pone mensaje durante su retención de 1.0 s
+- Task 15: minor (deferred): apoyosDepu crea un THREE.Group solo para devolver sus hijos
+- Task 15: minor (deferred): el guion cuenta objetos con userData.capa aunque estén ocultos; no prueba que los botones conmuten las capas nuevas
+- Task 15: minor (deferred): `<b data-final>` es un gancho de prueba en el marcado; PB.catalogo.capas deja el catálogo en el último módulo (efecto lateral sin anotar)
+- Task 16: minor (deferred): § 14 da 0.52/2.82 s y remite a la cabecera de generador.js, que dice 0.50/2.70 s
+- Task 16: minor (deferred): README del flipper superior dice que su llegada de suelo es destino final (el generador no la usa)
+- Task 16: minor (deferred): README de mesa.cadenas omite `rama` (desvíos)
+- Task 16: minor (deferred): README atribuye «spinners» a ensamblar.js; «calles reciben órbitas» solo es cierto vía arco

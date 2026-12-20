@@ -1,0 +1,42 @@
+# Publica la web en GitHub Pages en cada push a main. La portada es el juego (jugar.html); el visor de la mesa
+# modelada a mano (index.html del proyecto) queda en visor.html. No compila Sculta: la biblioteca de módulos se
+# empaqueta con los .glb ya compilados de build/modules (tools/build_modules.py --sin-sculta).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empaquetar la biblioteca de módulos
+        run: python3 tools/build_modules.py --sin-sculta
+      - name: Montar la web
+        run: |
+          mkdir _site
+          cp jugar.html _site/index.html
+          cp jugar.html modulos.html piezas.html _site/
+          cp index.html _site/visor.html
+          cp -r src build _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v4

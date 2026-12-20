@@ -1,0 +1,97 @@
+{
+  "norma": 2,
+  "id": "lapida",
+  "clase": "decorado",
+  "estilo": "infernum",
+  "franjas": [
+    "alta",
+    "tiros"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -60,
+    60
+  ],
+  "espejable": true,
+  "altura_max": 0.05,
+  "huella": {
+    "poligono": [
+      [
+        -0.02,
+        -0.0095
+      ],
+      [
+        0.02,
+        -0.0095
+      ],
+      [
+        0.02,
+        0.0095
+      ],
+      [
+        -0.02,
+        0.0095
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [],
+  "colisionadores": [
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.016,
+          0
+        ],
+        [
+          0.016,
+          0
+        ]
+      ],
+      "grosor": 0.016,
+      "alto": 0.005,
+      "material": "madera"
+    },
+    {
+      "forma": "caja",
+      "centro": [
+        0,
+        0,
+        0.023
+      ],
+      "medidas": [
+        0.028,
+        0.008,
+        0.046
+      ],
+      "material": "madera"
+    }
+  ],
+  "activos": [],
+  "eventos": [],
+  "macizos": [
+    {
+      "poligono": [
+        [
+          -0.013,
+          -0.0035
+        ],
+        [
+          0.013,
+          -0.0035
+        ],
+        [
+          0.013,
+          0.0035
+        ],
+        [
+          -0.013,
+          0.0035
+        ]
+      ],
+      "alto": 0.03
+    }
+  ]
+}

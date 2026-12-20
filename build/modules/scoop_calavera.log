@@ -1,0 +1,19 @@
+OK [105.35ms] parts=6
+- agujero: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=9.59e-7 bbox=[-0.02,-0.02,-0.00]..[0.02,0.02,0.00] size=[0.03,0.03,0.00]
+  tags: bottom(1) side(32) top(1)
+- anillo: V=160 F=160 WT=ok NM=0 B=0 g=1 vol=9.27e-7 bbox=[-0.02,-0.02,0.00]..[0.02,0.02,0.00] size=[0.04,0.04,0.00]
+  tags: bore(40) bottom(40) side(40) top(40)
+- calavera: V=3024 F=6044 WT=ok NM=0 B=0 g=0 vol=1.19e-4 bbox=[-0.03,0.02,-0.00]..[0.03,0.09,0.07] size=[0.06,0.07,0.07]
+  tags: back(2) bottom(9) left(2) remesh(5669) right(2) side(8) surface(342) top(10)
+- calavera_dientes: V=48 F=36 WT=ok NM=0 B=0 g=0 vol=3.73e-7 bbox=[-0.01,0.02,0.01]..[0.01,0.03,0.02] size=[0.02,0.00,0.00]
+  tags: back(6) bottom(6) front(6) left(6) right(6) top(6)
+- calavera_ojos: V=312 F=336 WT=ok NM=0 B=0 g=0 vol=1.06e-6 bbox=[-0.02,0.02,0.03]..[0.02,0.03,0.04] size=[0.03,0.01,0.01]
+  tags: surface(336)
+- gomas: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=5.63e-6 bbox=[-0.03,-0.01,0.00]..[0.03,0.02,0.02] size=[0.06,0.03,0.02]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+diff: +agujero (vol=9.59e-7); +anillo (vol=9.27e-7); +calavera (vol=1.19e-4); +calavera_dientes (vol=3.73e-7); +calavera_ojos (vol=1.06e-6); +gomas (vol=5.63e-6)
+lint[WARN|FLOATING_SHELL]: calavera_dientes: 6 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: calavera_ojos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: gomas: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: agujero<->anillo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: calavera<->calavera_dientes: parts volumetrically interpenetrate (add clearance or boolean-union)

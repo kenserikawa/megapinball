@@ -1,0 +1,19 @@
+OK [2.45ms] parts=6
+- anim_compuerta: V=20 F=12 WT=ok NM=0 B=0 g=0 vol=1.58e-6 bbox=[-0.02,-0.00,0.01]..[0.02,0.00,0.04] size=[0.04,0.00,0.03]
+  tags: bottom(1) side(10) top(1)
+- anim_compuerta_sello: V=30 F=45 WT=ok NM=0 B=0 g=1 vol=4.01e-8 bbox=[-0.01,-0.00,0.02]..[0.01,-0.00,0.03] size=[0.01,0.00,0.01]
+  tags: bottom(15) hole(5) side(10) top(15)
+- eje: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=3.05e-7 bbox=[-0.02,-0.00,0.04]..[0.02,0.00,0.04] size=[0.05,0.00,0.00]
+  tags: bottom(1) side(8) top(1)
+- flechas: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=2.46e-7 bbox=[-0.01,-0.02,0.00]..[0.01,0.00,0.00] size=[0.02,0.02,0.00]
+  tags: bottom(1) side(6) top(1)
+- guias: V=24 F=16 WT=ok NM=0 B=0 g=0 vol=1.17e-5 bbox=[-0.03,-0.03,-0.00]..[0.03,0.03,0.03] size=[0.05,0.05,0.03]
+  tags: bottom(2) side(12) top(2)
+- postes: V=284 F=320 WT=ok NM=0 B=0 g=0 vol=3.44e-6 bbox=[-0.03,-0.00,0.00]..[0.03,0.00,0.04] size=[0.06,0.01,0.04]
+  tags: cap(80) profile(240)
+diff: +anim_compuerta (vol=1.58e-6); +anim_compuerta_sello (vol=4.01e-8); +eje (vol=3.05e-7); +flechas (vol=2.46e-7); +guias (vol=1.17e-5); +postes (vol=3.44e-6)
+lint[WARN|FLOATING_SHELL]: guias: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: postes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: anim_compuerta<->eje: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eje<->postes: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: guias<->postes: parts volumetrically interpenetrate (add clearance or boolean-union)

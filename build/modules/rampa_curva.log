@@ -1,0 +1,18 @@
+OK [23.93ms] parts=6
+- apoyos: V=672 F=1320 WT=ok NM=0 B=0 g=0 vol=1.88e-5 bbox=[-0.08,-0.04,0.00]..[0.03,0.08,0.08] size=[0.11,0.12,0.08]
+  tags: bottom(180) side(768) top(372)
+- col_suelo: V=70 F=37 WT=ok NM=0 B=0 g=0 vol=2.94e-5 bbox=[-0.09,-0.05,0.08]..[0.02,0.07,0.08] size=[0.11,0.12,0.00]
+  tags: bottom(1) side(35) top(1)
+- filos: V=116 F=224 WT=ok NM=0 B=0 g=0 vol=2.31e-6 bbox=[-0.09,-0.05,0.11]..[0.02,0.07,0.11] size=[0.11,0.12,0.00]
+  tags: bottom(54) side(116) top(54)
+- flechas: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=5.04e-8 bbox=[-0.02,0.02,0.08]..[-0.01,0.03,0.08] size=[0.02,0.02,0.00]
+  tags: bottom(1) side(6) top(1)
+- rampa_paredes: V=116 F=224 WT=ok NM=0 B=0 g=0 vol=3.58e-5 bbox=[-0.09,-0.05,0.08]..[0.02,0.07,0.11] size=[0.11,0.12,0.03]
+  tags: bottom(54) side(116) top(54)
+- rampa_suelo: V=70 F=37 WT=ok NM=0 B=0 g=0 vol=2.94e-5 bbox=[-0.09,-0.05,0.08]..[0.02,0.07,0.08] size=[0.11,0.12,0.00]
+  tags: bottom(1) side(35) top(1)
+diff: +apoyos (vol=1.88e-5); +col_suelo (vol=2.94e-5); +filos (vol=2.31e-6); +flechas (vol=5.04e-8); +rampa_paredes (vol=3.58e-5); +rampa_suelo (vol=2.94e-5)
+lint[WARN|FLOATING_SHELL]: apoyos: 6 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: filos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: rampa_paredes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: col_suelo<->rampa_suelo: parts volumetrically interpenetrate (add clearance or boolean-union)

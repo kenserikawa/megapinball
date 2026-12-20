@@ -1,0 +1,233 @@
+{
+  "norma": 2,
+  "id": "bloqueo_elevado",
+  "clase": "recorrido",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros",
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -60,
+    60
+  ],
+  "espejable": true,
+  "altura_max": 0.135,
+  "huella": {
+    "poligono": [
+      [
+        0.023,
+        -0.06
+      ],
+      [
+        -0.023,
+        -0.06
+      ],
+      [
+        -0.023,
+        0.053
+      ],
+      [
+        0.055,
+        0.053
+      ],
+      [
+        0.055,
+        0.007
+      ],
+      [
+        0.023,
+        0.007
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [
+    {
+      "id": "entrada",
+      "tipo": "rampa",
+      "sentido": "entrada",
+      "pos": [
+        0,
+        -0.06,
+        0.08
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "ancho": 0.038
+    },
+    {
+      "id": "salida",
+      "tipo": "rampa",
+      "sentido": "salida",
+      "pos": [
+        0.055,
+        0.03,
+        0.08
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "ancho": 0.038
+    }
+  ],
+  "colisionadores": [
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.021,
+          -0.06
+        ],
+        [
+          -0.021,
+          0.051
+        ],
+        [
+          0.055,
+          0.051
+        ]
+      ],
+      "grosor": 0.004,
+      "z0": 0.08,
+      "alto": 0.028,
+      "material": "plastico"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.021,
+          -0.06
+        ],
+        [
+          0.021,
+          0.009
+        ],
+        [
+          0.055,
+          0.009
+        ]
+      ],
+      "grosor": 0.004,
+      "z0": 0.08,
+      "alto": 0.028,
+      "material": "plastico"
+    },
+    {
+      "forma": "superficie",
+      "nodo": "col_suelo",
+      "material": "plastico"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        -0.021,
+        -0.045
+      ],
+      "radio": 0.0035,
+      "alto": 0.076,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.021,
+        -0.045
+      ],
+      "radio": 0.0035,
+      "alto": 0.076,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        -0.021,
+        0.047
+      ],
+      "radio": 0.0035,
+      "alto": 0.076,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.049,
+        0.009
+      ],
+      "radio": 0.0035,
+      "alto": 0.076,
+      "material": "metal"
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          0,
+          0.03,
+          0.0935
+        ],
+        "medidas": [
+          0.03,
+          0.03,
+          0.03
+        ]
+      },
+      "evento": "captura",
+      "captura": {
+        "retener": 1.5,
+        "puerto": "salida",
+        "velocidad": 1.2
+      }
+    }
+  ],
+  "activos": [
+    {
+      "tipo": "scoop",
+      "colisionador": 7
+    }
+  ],
+  "eventos": [
+    "captura",
+    "expulsion"
+  ],
+  "nivel": "aire",
+  "z_base": 0.08,
+  "apoyos": [
+    {
+      "centro": [
+        -0.021,
+        -0.045
+      ],
+      "radio": 0.0035
+    },
+    {
+      "centro": [
+        0.021,
+        -0.045
+      ],
+      "radio": 0.0035
+    },
+    {
+      "centro": [
+        -0.021,
+        0.047
+      ],
+      "radio": 0.0035
+    },
+    {
+      "centro": [
+        0.049,
+        0.009
+      ],
+      "radio": 0.0035
+    }
+  ]
+}

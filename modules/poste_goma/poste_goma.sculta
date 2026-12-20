@@ -1,0 +1,16 @@
+# Módulo «poste_goma»: poste de acero con anillo de goma negra y estrella de oro (INFERNUM), centrado en su base.
+# Espacio local: Z arriba, una punta de la estrella hacia +Y. Norma de módulos v2 (ver module.json).
+# Es un obstáculo: la bola choca con el cilindro de la ficha (r 0.0058, alto 0.030), que es el anillo de goma
+# (z 0.012 a 0.022); el resto es aspecto.
+
+# Estrella de n puntas: radio exterior ro, interior ri, primera punta a a0 grados (contorno antihorario).
+def star(ro, ri, n, a0) = [((ri + (ro - ri) * ((i + 1) % 2)) * cos((a0 + 180 * i / n) * pi / 180), (ri + (ro - ri) * ((i + 1) % 2)) * sin((a0 + 180 * i / n) * pi / 180)) for i in range(2 * n)]
+
+base = revolve([(0, 0), (0.008, 0), (0.008, 0.0009), (0.0072, 0.0015), (0, 0.0015)], segs=32)
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+poste = revolve([(0, 0.0014), (0.0035, 0.0014), (0.0035, 0.0355), (0.0031, 0.036), (0, 0.036)], segs=32)
+  | mat("steel", color=(0.8543, 0.8434, 0.865), metallic=1.0, roughness=0.28)
+goma = revolve([(0, 0.012), (0.0052, 0.012), (0.0056, 0.01225), (0.0058, 0.0128), (0.0058, 0.0166), (0.0055, 0.017), (0.0058, 0.0174), (0.0058, 0.0212), (0.0056, 0.02175), (0.0052, 0.022), (0, 0.022)], segs=40)
+  | mat("rubber", color=(0.1121, 0.0932, 0.0932), roughness=0.9)
+tapa = loft([(0.036, star(0.0062, 0.0029, 5, 90)), (0.0373, star(0.0062, 0.0029, 5, 90)), (0.0382, star(0.0016, 0.00075, 5, 90))], segs=10)
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)

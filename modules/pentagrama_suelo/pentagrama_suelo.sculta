@@ -1,0 +1,25 @@
+# Módulo «pentagrama_suelo»: círculo de invocación pintado en el suelo de INFERNUM (pentagrama de brasas, doble aro
+# de oro con runas y cinco luces de llama en las puntas). Casi plano: nada pasa de z 0.0015 (altura_max 0.003).
+# Espacio local: Z arriba, una punta del pentagrama hacia +Y, centrado en el origen. Norma de módulos v2 (ver module.json).
+# Las luces van a r 0.0426 para quedar dentro del octógono de la huella (apotema 0.0462).
+
+# Estrella de n puntas: radio exterior ro, interior ri, primera punta a a0 grados (contorno antihorario).
+def star(ro, ri, n, a0) = [((ri + (ro - ri) * ((i + 1) % 2)) * cos((a0 + 180 * i / n) * pi / 180), (ri + (ro - ri) * ((i + 1) % 2)) * sin((a0 + 180 * i / n) * pi / 180)) for i in range(2 * n)]
+# Polígono regular de n lados y radio r, primer vértice a a0 grados.
+def poly(r, n, a0) = [(r * cos((a0 + 360 * i / n) * pi / 180), r * sin((a0 + 360 * i / n) * pi / 180)) for i in range(n)]
+# Hueco de la punta k de un pentagrama de radio rv con líneas de medio ancho hl (vértice y dos de la base).
+def hueco(rv, hl, k) = [((rv * 0.309017 + hl + (rv - hl / 0.309017 - rv * 0.309017 - hl) * max(0, 1 - j)) * cos((90 + 72 * k) * pi / 180) - (rv - hl / 0.309017 - rv * 0.309017 - hl) * 0.3249197 * min(j, 1) * (3 - 2 * j) * sin((90 + 72 * k) * pi / 180), (rv * 0.309017 + hl + (rv - hl / 0.309017 - rv * 0.309017 - hl) * max(0, 1 - j)) * sin((90 + 72 * k) * pi / 180) + (rv - hl / 0.309017 - rv * 0.309017 - hl) * 0.3249197 * min(j, 1) * (3 - 2 * j) * cos((90 + 72 * k) * pi / 180)) for j in range(3)]
+# Runa ᛦ (algiz invertida) en el radio rr y el ángulo a (grados): el trazo largo va en radial.
+def runa(rr, a) = union([box(0.0026, 0.0004, 0.001, z0=0), box(0.0013, 0.0004, 0.001, z0=0) | rot(0, 0, 140) | move(-0.00045, 0.00035, 0), box(0.0013, 0.0004, 0.001, z0=0) | rot(0, 0, -140) | move(-0.00045, -0.00035, 0)]) | move(rr, 0, 0) | rot(0, 0, a)
+
+rv = 0.03568   # vértices del pentagrama (eje de las líneas)
+hl = 0.0005    # medio ancho de las líneas; la punta exterior queda en rv + hl / cos 72° = 0.0373
+
+fondo = cyl(0.0375, 0.0006, segs=96, z0=0)
+  | mat("coal", color=(0.1897, 0.1517, 0.1517), roughness=0.95)
+aro = union([pipe(0.040, 0.0375, 0.0012, segs=64, z0=0), pipe(0.0342, 0.0336, 0.001, segs=64, z0=0), union([runa(0.0359, 126 + 72 * k) for k in range(5)])])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+lineas = extrude2d(star(rv + hl / 0.309017, rv * 0.381966 + hl / 0.809017, 5, 90), 0, 0.0012, holes=[poly((rv * 0.309017 - hl) / 0.809017, 5, 126), hueco(rv, hl, 0), hueco(rv, hl, 1), hueco(rv, hl, 2), hueco(rv, hl, 3), hueco(rv, hl, 4)])
+  | mat("ember", color=(1.0, 0.2478, 0.0999), roughness=0.5, emissive=(1.0, 0.2209, 0.0), emissive_strength=2.5)
+luces = union([revolve([(0, 0), (0.0035, 0), (0.0035, 0.0006), (0.0027, 0.0011), (0.0014, 0.0014), (0, 0.0015)], segs=20) | move(0.0426 * cos((90 + 72 * k) * pi / 180), 0.0426 * sin((90 + 72 * k) * pi / 180), 0) for k in range(5)])
+  | mat("flame", color=(1.0, 0.7674, 0.3133), roughness=0.5, emissive=(1.0, 0.68, 0.2209), emissive_strength=4.0)

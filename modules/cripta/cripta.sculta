@@ -1,0 +1,31 @@
+# Módulo «cripta»: agujero de captura delante de un mausoleo de INFERNUM.
+# Espacio local: Z arriba, la boca mira a -Y; el agujero (r 0.016) está en el origen, con las mismas gomas, boca y
+# huella que «scoop_calavera»: el generador cambia una por otra sin tocar los tiros. El mausoleo va detrás
+# (x ±0.029, y de 0.027 a 0.085): fachada recta con la puerta de cara a -Y y un tambor redondo con cúpula, para que
+# la bola que baja no se quede quieta encima.
+
+base = union([box(0.058, 0.016, 0.004, z0=0, at=(0, 0.035, 0)), cyl(0.0285, 0.004, segs=48, z0=0, at=(0, 0.057, 0))])
+  | mat("stone_dark", color=(0.17, 0.13, 0.13), roughness=0.9)
+muros = union([box(0.044, 0.012, 0.040, z0=0.0035, at=(0, 0.044, 0)), cyl(0.0255, 0.040, segs=48, z0=0.0035, at=(0, 0.057, 0))])
+  | cut(union([box(0.018, 0.014, 0.023, z0=0.003, at=(0, 0.034, 0)), cyl(0.009, 0.014, axis=y, segs=32, at=(0, 0.034, 0.026))]))
+  | vcolor(low=(0.14, 0.10, 0.10), high=(0.46, 0.38, 0.33), axis=z)
+  | mat("stone", color=(1, 1, 1), roughness=0.85)
+columnas = union([union([cyl(0.0032, 0.034, segs=16, z0=0.0065), box(0.009, 0.009, 0.0035, z0=0.0035), box(0.009, 0.009, 0.0035, z0=0.040)]) | move(-0.019 + 0.038 * k, 0.033, 0) for k in range(2)])
+  | mat("bone", color=(0.80, 0.72, 0.58), roughness=0.6)
+tejado = union([extrude2d([(-0.029, 0), (0.029, 0), (0, 0.017)], -0.0105, 0.0105) | rot(90, 0, 0) | move(0, 0.038, 0.0455), box(0.058, 0.021, 0.003, z0=0.043, at=(0, 0.038, 0)), revolve([(0, 0), (0.0275, 0), (0.0275, 0.003), (0.0245, 0.010), (0.0170, 0.0165), (0.0070, 0.0200), (0, 0.0210)], segs=48) | move(0, 0.057, 0.043)])
+  | mat("stone_dark", color=(0.17, 0.13, 0.13), roughness=0.9)
+nervios = union([arc_tube(center=(0, 0, 0), rx=0.0262, rz=0.0202, start=0, end=180, r=0.0011) | rot(0, 0, 45 + 90 * k) | move(0, 0.057, 0.0445) for k in range(2)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+cruz = union([box(0.003, 0.003, 0.017, z0=0.0600, at=(0, 0.031, 0)), box(0.011, 0.003, 0.003, z0=0.069, at=(0, 0.031, 0))])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+anim_puerta = union([box(0.0176, 0.0015, 0.0195, z0=0.0068, at=(0, 0.0402, 0)), cyl(0.0088, 0.0015, axis=y, segs=32, at=(0, 0.0402, 0.026))])
+  | mat("portal", color=(0.35, 1.0, 0.25), emissive=(0.25, 1.0, 0.15), emissive_strength=2.5)
+  | pivot((0, 0.0402, 0.0065))
+rejas = union([union([cyl(0.0008, 0.0265, segs=8, z0=0.0060, at=[(-0.006, 0.0375, 0), (0, 0.0375, 0), (0.006, 0.0375, 0)]), box(0.0176, 0.0014, 0.0014, z0=0.018, at=(0, 0.0375, 0))])])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+agujero = cyl(0.016, 0.0012, segs=32, z0=-0.0011)
+  | mat("hole_black", color=(0.01, 0.01, 0.01), roughness=0.9)
+anillo = pipe(0.022, 0.016, 0.0013, segs=40, z0=0)
+  | mat("insert_green", color=(0.35, 1.0, 0.25), emissive=(0.25, 1.0, 0.15), emissive_strength=2.0)
+gomas = union([box(0.004, 0.032, 0.022, z0=0, at=(-0.026, 0.008, 0)), box(0.004, 0.032, 0.022, z0=0, at=(0.026, 0.008, 0))])
+  | mat("rubber_red", color=(0.85, 0.08, 0.06), roughness=0.7)

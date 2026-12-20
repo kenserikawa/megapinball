@@ -1,0 +1,18 @@
+OK [4.29ms] parts=6
+- gomas: V=32 F=64 WT=ok NM=0 B=0 g=1 vol=6.67e-6 bbox=[-0.02,-0.04,0.01]..[0.02,0.04,0.02] size=[0.04,0.08,0.01]
+  tags: back(6) bottom(20) front(6) left(6) right(6) top(20)
+- plastico: V=9 F=8 WT=ok NM=0 B=0 g=0 vol=5.51e-6 bbox=[-0.02,-0.05,0.04]..[0.02,0.06,0.04] size=[0.04,0.10,0.00]
+  tags: bevel(3) bottom(1) side(3) top(1)
+- postes: V=294 F=360 WT=ok NM=0 B=0 g=0 vol=4.01e-6 bbox=[-0.02,-0.04,0.00]..[0.02,0.04,0.03] size=[0.04,0.09,0.03]
+  tags: cap(144) profile(216)
+- postes_tapa: V=60 F=72 WT=ok NM=0 B=0 g=0 vol=1.12e-6 bbox=[-0.02,-0.04,0.03]..[0.02,0.04,0.04] size=[0.04,0.09,0.01]
+  tags: cap(36) profile(36)
+- sigilo: V=30 F=45 WT=ok NM=0 B=0 g=1 vol=1.06e-7 bbox=[-0.02,-0.02,0.04]..[0.00,-0.00,0.04] size=[0.02,0.02,0.00]
+  tags: bottom(15) hole(5) side(10) top(15)
+- sling_cuerpo: V=9 F=8 WT=ok NM=0 B=0 g=0 vol=2.52e-5 bbox=[-0.01,-0.04,0.00]..[0.01,0.03,0.03] size=[0.03,0.06,0.03]
+  tags: bevel(3) bottom(1) side(3) top(1)
+diff: +gomas (vol=6.67e-6); +plastico (vol=5.51e-6); +postes (vol=4.01e-6); +postes_tapa (vol=1.12e-6); +sigilo (vol=1.06e-7); +sling_cuerpo (vol=2.52e-5)
+lint[WARN|FLOATING_SHELL]: postes: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: postes_tapa: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: gomas<->postes: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: plastico<->postes_tapa: parts volumetrically interpenetrate (add clearance or boolean-union)

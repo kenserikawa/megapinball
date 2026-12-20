@@ -1,0 +1,655 @@
+OK [744.59ms] parts=169 insts=29
+- ag_blue: V=80 F=60 WT=ok NM=0 B=0 g=0 vol=1.73e-6 bbox=[-0.20,-0.56,0.03]..[0.20,-0.51,0.03] size=[0.41,0.05,0.00]
+  tags: back(10) bottom(10) front(10) left(10) right(10) top(10)
+- ag_gold: V=80 F=60 WT=ok NM=0 B=0 g=0 vol=1.73e-6 bbox=[-0.20,-0.56,0.03]..[0.20,-0.51,0.03] size=[0.41,0.05,0.00]
+  tags: back(10) bottom(10) front(10) left(10) right(10) top(10)
+- ag_green: V=64 F=48 WT=ok NM=0 B=0 g=0 vol=1.38e-6 bbox=[-0.19,-0.56,0.03]..[0.19,-0.51,0.03] size=[0.38,0.05,0.00]
+  tags: back(8) bottom(8) front(8) left(8) right(8) top(8)
+- ag_red: V=80 F=60 WT=ok NM=0 B=0 g=0 vol=1.73e-6 bbox=[-0.20,-0.56,0.03]..[0.20,-0.51,0.03] size=[0.41,0.05,0.00]
+  tags: back(10) bottom(10) front(10) left(10) right(10) top(10)
+- ag_violet: V=80 F=60 WT=ok NM=0 B=0 g=0 vol=1.73e-6 bbox=[-0.20,-0.56,0.03]..[0.20,-0.51,0.03] size=[0.41,0.05,0.00]
+  tags: back(10) bottom(10) front(10) left(10) right(10) top(10)
+- altar: V=48 F=92 WT=ok NM=0 B=0 g=0 vol=3.23e-5 bbox=[-0.01,0.10,-0.00]..[0.04,0.15,0.02] size=[0.06,0.04,0.02]
+  tags: back(4) bevel(48) bevel_corner(16) bottom(2) front(4) left(4) right(4) top(10)
+- angels_halo: V=512 F=512 WT=ok NM=0 B=0 g=2 vol=1.71e-7 bbox=[-0.15,-0.31,0.11]..[0.15,-0.30,0.11] size=[0.31,0.01,0.00]
+  tags: surface(512)
+- angels_head: V=444 F=480 WT=ok NM=0 B=0 g=0 vol=9.38e-7 bbox=[-0.15,-0.31,0.10]..[0.15,-0.30,0.11] size=[0.31,0.01,0.01]
+  tags: surface(480)
+- angels_robe: V=362 F=664 WT=ok NM=0 B=0 g=0 vol=3.88e-5 bbox=[-0.16,-0.32,0.04]..[0.16,-0.29,0.10] size=[0.32,0.03,0.05]
+  tags: bool:mirror(114) cap(96) cap_end(20) cap_start(24) profile(340) tube(184)
+- angels_wings: V=2428 F=4840 WT=ok NM=0 B=0 g=0 vol=1.06e-6 bbox=[-0.17,-0.30,0.08]..[0.17,-0.29,0.11] size=[0.35,0.01,0.04]
+  tags: surface(4840)
+- apron: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.00121 bbox=[-0.24,-0.58,0.00]..[0.24,-0.47,0.03] size=[0.47,0.11,0.03]
+  tags: bottom(1) side(8) top(1)
+- apron_faces: V=64 F=36 WT=ok NM=0 B=0 g=0 vol=1.84e-7 bbox=[-0.17,-0.52,0.03]..[0.17,-0.51,0.03] size=[0.34,0.01,0.00]
+  tags: bottom(2) side(32) top(2)
+- apron_halos: V=192 F=192 WT=ok NM=0 B=0 g=2 vol=2.24e-7 bbox=[-0.17,-0.52,0.03]..[0.17,-0.51,0.03] size=[0.34,0.02,0.00]
+  tags: bore(48) bottom(48) side(48) top(48)
+- apron_lead: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=7.60e-6 bbox=[-0.21,-0.56,0.03]..[0.21,-0.50,0.03] size=[0.41,0.05,0.00]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- apron_saints: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=1.08e-6 bbox=[-0.17,-0.55,0.03]..[0.17,-0.52,0.03] size=[0.35,0.03,0.00]
+  tags: bottom(2) side(8) top(2)
+- apron_text: V=736 F=552 WT=ok NM=0 B=0 g=0 vol=7.39e-7 bbox=[-0.05,-0.55,0.03]..[0.05,-0.53,0.03] size=[0.09,0.01,0.00]
+  tags: back(92) bottom(92) front(92) left(92) right(92) text(552) top(92)
+- arch_inserts: V=50 F=35 WT=ok NM=0 B=0 g=0 vol=1.21e-6 bbox=[-0.14,0.10,0.00]..[0.15,0.42,0.00] size=[0.29,0.32,0.00]
+  tags: bottom(5) side(25) top(5)
+- arrows_lane: V=24 F=16 WT=ok NM=0 B=0 g=0 vol=4.82e-7 bbox=[0.19,-0.15,0.00]..[0.22,-0.11,0.00] size=[0.03,0.04,0.00]
+  tags: bottom(2) side(12) top(2)
+- arrows_ramps: V=48 F=80 WT=ok NM=0 B=0 g=0 vol=9.63e-7 bbox=[-0.10,-0.17,0.00]..[0.10,-0.13,0.00] size=[0.20,0.04,0.00]
+  tags: bottom(16) side(48) top(16)
+- backbox: V=24 F=14 WT=ok NM=0 B=0 g=0 vol=0.043 bbox=[-0.29,0.56,0.17]..[0.33,0.69,0.72] size=[0.62,0.12,0.55]
+  tags: bevel(14) bottom(1) side(12) top(1)
+- backbox_trim: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.00263 bbox=[-0.30,0.56,0.72]..[0.34,0.70,0.75] size=[0.64,0.14,0.03]
+  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)
+- ball: V=762 F=800 WT=ok NM=0 B=0 g=0 vol=1.02e-5 bbox=[0.25,-0.53,0.00]..[0.28,-0.50,0.03] size=[0.03,0.03,0.03]
+  tags: surface(800)
+- big_skull: V=3024 F=6044 WT=ok NM=0 B=0 g=0 vol=4.03e-4 bbox=[-0.20,0.18,-0.00]..[-0.11,0.29,0.11] size=[0.09,0.10,0.11]
+  tags: back(2) bottom(9) left(2) remesh(5669) right(2) side(8) surface(342) top(10)
+- big_skull_eyes: V=312 F=336 WT=ok NM=0 B=0 g=0 vol=3.56e-6 bbox=[-0.17,0.18,0.04]..[-0.12,0.20,0.06] size=[0.05,0.02,0.02]
+  tags: surface(336)
+- big_skull_teeth: V=48 F=36 WT=ok NM=0 B=0 g=0 vol=1.26e-6 bbox=[-0.16,0.18,0.02]..[-0.12,0.20,0.02] size=[0.04,0.01,0.01]
+  tags: back(6) bottom(6) front(6) left(6) right(6) top(6)
+- bumper_bodies: V=192 F=102 WT=ok NM=0 B=0 g=0 vol=9.74e-5 bbox=[-0.07,0.21,0.01]..[0.10,0.36,0.03] size=[0.16,0.15,0.03]
+  tags: bottom(3) side(96) top(3)
+- bumper_caps: V=486 F=600 WT=ok NM=0 B=0 g=0 vol=1.30e-4 bbox=[-0.08,0.20,0.03]..[0.11,0.38,0.05] size=[0.18,0.17,0.02]
+  tags: cap(240) profile(360)
+- bumper_rings: V=384 F=384 WT=ok NM=0 B=0 g=3 vol=7.42e-6 bbox=[-0.07,0.21,0.02]..[0.10,0.37,0.02] size=[0.17,0.16,0.01]
+  tags: bore(96) bottom(96) side(96) top(96)
+- bumper_sigils: V=564 F=1188 WT=ok NM=0 B=0 g=18 vol=1.98e-6 bbox=[-0.06,0.22,0.05]..[0.09,0.36,0.05] size=[0.16,0.14,0.00]
+  tags: back(150) bottom(384) front(150) left(60) right(60) top(384)
+- bumper_skirts: V=366 F=480 WT=ok NM=0 B=0 g=0 vol=7.24e-5 bbox=[-0.08,0.20,0.00]..[0.11,0.38,0.01] size=[0.19,0.18,0.01]
+  tags: cap(240) profile(240)
+- bumper_spikes: V=216 F=336 WT=ok NM=0 B=0 g=0 vol=2.78e-6 bbox=[-0.08,0.20,0.03]..[0.11,0.38,0.04] size=[0.18,0.17,0.01]
+  tags: bottom(144) side(192)
+- cabinet: V=32 F=60 WT=ok NM=0 B=0 g=0 vol=0.255 bbox=[-0.29,-0.61,-0.30]..[0.33,0.69,0.17] size=[0.62,1.30,0.47]
+  tags: back(2) bevel(50) bottom(12) front(2) left(2) right(2) side(24) top(16)
+- cauldron: V=639 F=900 WT=ok NM=0 B=0 g=0 vol=2.92e-5 bbox=[-0.20,0.03,0.00]..[-0.14,0.09,0.05] size=[0.06,0.06,0.04]
+  tags: bottom(90) cap(146) profile(462) side(202)
+- cauldron_brew: V=80 F=42 WT=ok NM=0 B=0 g=0 vol=3.05e-6 bbox=[-0.20,0.03,0.04]..[-0.15,0.08,0.04] size=[0.05,0.05,0.00]
+  tags: bottom(1) side(40) top(1)
+- cauldron_bubbles: V=448 F=480 WT=ok NM=0 B=0 g=0 vol=6.61e-7 bbox=[-0.18,0.05,0.04]..[-0.16,0.07,0.05] size=[0.02,0.03,0.01]
+  tags: surface(480)
+- cauldron_coals: V=100 F=180 WT=ok NM=0 B=0 g=0 vol=1.44e-6 bbox=[-0.19,0.04,-0.00]..[-0.15,0.08,0.01] size=[0.04,0.04,0.01]
+  tags: surface(180)
+- coin_door: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=3.54e-4 bbox=[-0.08,-0.62,-0.24]..[0.12,-0.61,-0.09] size=[0.20,0.01,0.15]
+  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)
+- coin_slots: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=1.89e-5 bbox=[-0.03,-0.62,-0.17]..[0.08,-0.62,-0.13] size=[0.11,0.01,0.04]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- demon_body: V=792 F=1580 WT=ok NM=0 B=0 g=0 vol=5.89e-4 bbox=[-0.10,0.53,0.00]..[0.15,0.59,0.16] size=[0.24,0.06,0.16]
+  tags: back(2) bevel(70) bevel_corner(34) bottom(2) cap_end(68) front(14) left(7) right(7)
+- demon_claws: V=56 F=56 WT=ok NM=0 B=0 g=0 vol=1.28e-6 bbox=[-0.10,0.53,0.14]..[0.15,0.53,0.16] size=[0.25,0.01,0.02]
+  tags: bottom(8) side(48)
+- demon_eyes: V=356 F=384 WT=ok NM=0 B=0 g=0 vol=2.90e-6 bbox=[-0.00,0.50,0.06]..[0.05,0.52,0.08] size=[0.05,0.01,0.01]
+  tags: surface(384)
+- demon_fangs: V=45 F=45 WT=ok NM=0 B=0 g=0 vol=5.45e-7 bbox=[0.00,0.49,0.04]..[0.04,0.50,0.05] size=[0.04,0.01,0.01]
+  tags: bottom(5) side(40)
+- demon_head: V=2703 F=5402 WT=ok NM=0 B=0 g=0 vol=3.80e-4 bbox=[-0.03,0.50,0.01]..[0.08,0.59,0.12] size=[0.10,0.09,0.11]
+  tags: back(2) bevel(16) bevel_corner(4) bottom(5) left(2) remesh(4987) right(2) surface(378)
+- demon_horns: V=1056 F=1028 WT=ok NM=0 B=0 g=0 vol=2.18e-5 bbox=[-0.04,0.53,0.09]..[0.09,0.57,0.16] size=[0.13,0.03,0.07]
+  tags: cap_end(2) cap_start(2) sweep(1024)
+- demon_mouth: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=5.49e-6 bbox=[0.00,0.50,0.04]..[0.04,0.52,0.04] size=[0.04,0.02,0.01]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- dmd: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.26e-4 bbox=[-0.13,0.56,0.24]..[0.17,0.57,0.31] size=[0.30,0.01,0.07]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- embers: V=960 F=600 WT=ok NM=0 B=0 g=0 vol=2.33e-7 bbox=[-0.23,-0.46,0.00]..[0.21,0.40,0.00] size=[0.44,0.86,0.00]
+  tags: bottom(60) side(480) top(60)
+- eye_ball: V=482 F=512 WT=ok NM=0 B=0 g=0 vol=9.06e-6 bbox=[-0.01,-0.04,0.02]..[0.01,-0.02,0.05] size=[0.03,0.03,0.03]
+  tags: surface(512)
+- eye_disc: V=128 F=66 WT=ok NM=0 B=0 g=0 vol=3.39e-5 bbox=[-0.05,-0.08,0.03]..[0.05,0.02,0.03] size=[0.10,0.10,0.00]
+  tags: bottom(1) side(64) top(1)
+- eye_iris: V=129 F=254 WT=ok NM=0 B=0 g=0 vol=2.69e-7 bbox=[-0.01,-0.04,0.04]..[0.01,-0.02,0.05] size=[0.02,0.02,0.00]
+  tags: surface(224) top(30)
+- eye_pentagram: V=180 F=380 WT=ok NM=0 B=0 g=6 vol=1.29e-6 bbox=[-0.04,-0.06,0.03]..[0.04,0.01,0.03] size=[0.08,0.07,0.00]
+  tags: back(50) bottom(120) front(50) left(20) right(20) top(120)
+- eye_pillar: V=14 F=9 WT=ok NM=0 B=0 g=0 vol=4.34e-5 bbox=[-0.01,-0.05,-0.04]..[0.02,-0.01,0.03] size=[0.03,0.03,0.06]
+  tags: bottom(1) side(7) top(1)
+- eye_pupil: V=55 F=106 WT=ok NM=0 B=0 g=0 vol=2.26e-7 bbox=[-0.00,-0.03,0.03]..[0.00,-0.03,0.05] size=[0.00,0.01,0.01]
+  tags: back(5) bottom(2) front(5) left(17) right(17) surface(60)
+- eye_ring: V=638 F=796 WT=ok NM=0 B=0 g=1 vol=8.24e-6 bbox=[-0.05,-0.08,0.03]..[0.05,0.02,0.03] size=[0.11,0.11,0.01]
+  tags: back(30) bottom(32) front(30) left(32) right(32) surface(616) top(24)
+- facade: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.00112 bbox=[-0.26,0.56,0.20]..[0.30,0.57,0.70] size=[0.56,0.00,0.50]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- feet: V=192 F=104 WT=ok NM=0 B=0 g=0 vol=1.50e-4 bbox=[-0.28,-0.60,-1.04]..[0.33,0.68,-1.02] size=[0.60,1.28,0.02]
+  tags: bottom(4) side(96) top(4)
+- fire_field: V=124 F=64 WT=ok NM=0 B=0 g=0 vol=2.99e-6 bbox=[-0.09,-0.47,0.00]..[0.09,-0.42,0.00] size=[0.17,0.05,0.00]
+  tags: bottom(1) side(62) top(1)
+- flipper_buttons: V=128 F=68 WT=ok NM=0 B=0 g=0 vol=1.27e-5 bbox=[-0.30,-0.51,0.05]..[0.34,-0.49,0.07] size=[0.64,0.03,0.03]
+  tags: bottom(2) side(64) top(2)
+- flipper_left: V=156 F=308 WT=ok NM=0 B=0 g=0 vol=3.74e-5 bbox=[-0.10,-0.45,0.00]..[-0.02,-0.39,0.03] size=[0.09,0.05,0.02]
+  tags: bottom(84) side(100) top(124)
+- flipper_left_rubber: V=116 F=228 WT=ok NM=0 B=0 g=0 vol=2.42e-5 bbox=[-0.10,-0.45,0.01]..[-0.01,-0.39,0.02] size=[0.09,0.06,0.01]
+  tags: bottom(84) side(60) top(84)
+- flipper_right: V=156 F=308 WT=ok NM=0 B=0 g=0 vol=3.74e-5 bbox=[0.02,-0.45,0.00]..[0.10,-0.39,0.03] size=[0.09,0.05,0.02]
+  tags: bottom(84) side(100) top(124)
+- flipper_right_rubber: V=116 F=228 WT=ok NM=0 B=0 g=0 vol=2.42e-5 bbox=[0.01,-0.45,0.01]..[0.10,-0.39,0.02] size=[0.09,0.06,0.01]
+  tags: bottom(84) side(60) top(84)
+- flipper_upper: V=156 F=308 WT=ok NM=0 B=0 g=0 vol=2.28e-5 bbox=[0.11,-0.12,0.00]..[0.18,-0.07,0.03] size=[0.07,0.04,0.02]
+  tags: bottom(84) side(100) top(124)
+- flipper_upper_rubber: V=116 F=228 WT=ok NM=0 B=0 g=0 vol=1.38e-5 bbox=[0.11,-0.12,0.01]..[0.18,-0.07,0.02] size=[0.07,0.04,0.01]
+  tags: bottom(84) side(60) top(84)
+- gate_arch: V=212 F=230 WT=ok NM=0 B=0 g=0 vol=9.63e-6 bbox=[-0.01,0.46,0.04]..[0.06,0.48,0.09] size=[0.08,0.01,0.04]
+  tags: cap_end(1) cap_start(1) side(8) tube(220)
+- gate_bars: V=112 F=70 WT=ok NM=0 B=0 g=0 vol=1.14e-6 bbox=[0.00,0.47,0.00]..[0.05,0.47,0.04] size=[0.05,0.00,0.04]
+  tags: bottom(7) side(56) top(7)
+- gate_pillars: V=32 F=20 WT=ok NM=0 B=0 g=0 vol=1.60e-5 bbox=[-0.01,0.46,0.00]..[0.06,0.48,0.04] size=[0.08,0.01,0.04]
+  tags: back(2) bevel(8) bottom(2) front(2) left(2) right(2) top(2)
+- gate_portal: V=53 F=102 WT=ok NM=0 B=0 g=0 vol=9.09e-6 bbox=[-0.00,0.48,0.00]..[0.05,0.48,0.07] size=[0.05,0.00,0.07]
+  tags: back(2) bottom(17) front(17) left(2) right(2) side(32) top(30)
+- gate_scoop: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=8.43e-7 bbox=[0.01,0.43,0.00]..[0.04,0.46,0.00] size=[0.03,0.03,0.00]
+  tags: bottom(1) side(32) top(1)
+- gate_scoop_ring: V=160 F=160 WT=ok NM=0 B=0 g=1 vol=9.27e-7 bbox=[0.00,0.42,0.00]..[0.05,0.47,0.00] size=[0.04,0.04,0.00]
+  tags: bore(40) bottom(40) side(40) top(40)
+- gate_sigil: V=186 F=392 WT=ok NM=0 B=0 g=6 vol=7.10e-7 bbox=[0.01,0.47,0.03]..[0.04,0.48,0.06] size=[0.03,0.00,0.03]
+  tags: back(50) bottom(126) front(50) left(20) right(20) top(126)
+- glass: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.00260 bbox=[-0.26,-0.58,0.16]..[0.30,0.58,0.17] size=[0.56,1.16,0.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- gothic_screen: V=336 F=696 WT=ok NM=0 B=0 g=8 vol=3.54e-4 bbox=[-0.24,0.36,0.06]..[0.29,0.56,0.14] size=[0.53,0.20,0.08]
+  tags: bottom(148) left(16) right(16) side(400) top(116)
+- inlane_guides: V=100 F=192 WT=ok NM=0 B=0 g=0 vol=1.05e-4 bbox=[-0.21,-0.35,0.00]..[0.21,-0.19,0.04] size=[0.42,0.17,0.04]
+  tags: back(4) bottom(32) front(4) side(64) top(88)
+- lancet_frames: V=202 F=412 WT=ok NM=0 B=0 g=4 vol=5.19e-5 bbox=[-0.20,0.56,0.47]..[0.25,0.56,0.66] size=[0.46,0.01,0.19]
+  tags: cap_end(16) tube(396)
+- lancet_glass: V=22 F=36 WT=ok NM=0 B=0 g=0 vol=5.94e-5 bbox=[-0.20,0.56,0.47]..[0.25,0.56,0.65] size=[0.45,0.00,0.18]
+  tags: back(5) bottom(7) front(5) left(4) right(4) side(8) top(3)
+- lava_cracks: V=1056 F=976 WT=ok NM=0 B=0 g=0 vol=2.96e-6 bbox=[-0.17,-0.21,-0.00]..[0.17,0.13,0.00] size=[0.33,0.33,0.00]
+  tags: cap_end(8) cap_start(8) tube(960)
+- lava_orange: V=80 F=42 WT=ok NM=0 B=0 g=0 vol=4.69e-5 bbox=[-0.05,-0.08,-0.03]..[0.05,0.02,-0.03] size=[0.10,0.10,0.01]
+  tags: bottom(1) side(40) top(1)
+- lava_red: V=96 F=50 WT=ok NM=0 B=0 g=0 vol=9.53e-5 bbox=[-0.07,-0.10,-0.04]..[0.07,0.04,-0.03] size=[0.14,0.14,0.01]
+  tags: bottom(1) side(48) top(1)
+- lava_rocks: V=80 F=144 WT=ok NM=0 B=0 g=0 vol=4.61e-6 bbox=[-0.05,-0.08,-0.03]..[0.05,0.02,-0.02] size=[0.10,0.10,0.01]
+  tags: surface(144)
+- lava_yellow: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=1.47e-5 bbox=[-0.03,-0.06,-0.03]..[0.03,-0.00,-0.03] size=[0.06,0.06,0.01]
+  tags: bottom(1) side(32) top(1)
+- leg_bolts: V=48 F=52 WT=ok NM=0 B=0 g=0 vol=1.24e-4 bbox=[-0.29,-0.62,-0.30]..[0.33,-0.60,-0.21] size=[0.62,0.01,0.09]
+  tags: back(2) bevel(24) bevel_corner(16) bottom(2) front(2) left(2) right(2) top(2)
+- legs: V=64 F=40 WT=ok NM=0 B=0 g=0 vol=0.00699 bbox=[-0.28,-0.60,-1.02]..[0.33,0.69,-0.30] size=[0.61,1.29,0.72]
+  tags: back(4) bevel(16) bottom(4) front(4) left(4) right(4) top(4)
+- lens_amber: V=434 F=560 WT=ok NM=0 B=0 g=0 vol=1.24e-6 bbox=[-0.14,-0.38,0.00]..[0.14,0.41,0.00] size=[0.27,0.78,0.00]
+  tags: cap(280) profile(280)
+- lens_blue: V=372 F=480 WT=ok NM=0 B=0 g=0 vol=1.06e-6 bbox=[-0.23,-0.30,0.00]..[0.23,-0.22,0.00] size=[0.46,0.07,0.00]
+  tags: cap(240) profile(240)
+- lockdown: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=4.74e-4 bbox=[-0.29,-0.62,0.17]..[0.33,-0.57,0.19] size=[0.62,0.05,0.02]
+  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)
+- lower_blocks: V=20 F=14 WT=ok NM=0 B=0 g=0 vol=7.67e-4 bbox=[-0.21,-0.47,0.00]..[0.21,-0.35,0.04] size=[0.42,0.12,0.04]
+  tags: bottom(2) side(10) top(2)
+- lower_trim: V=160 F=312 WT=ok NM=0 B=0 g=0 vol=2.74e-6 bbox=[-0.20,-0.41,0.04]..[0.20,-0.35,0.04] size=[0.40,0.06,0.00]
+  tags: back(4) bottom(108) front(4) left(8) right(8) side(72) top(108)
+- monster_eyes: V=312 F=336 WT=ok NM=0 B=0 g=0 vol=1.72e-6 bbox=[0.12,0.20,0.06]..[0.17,0.22,0.07] size=[0.05,0.02,0.01]
+  tags: surface(336)
+- monster_head: V=1530 F=3056 WT=ok NM=0 B=0 g=0 vol=1.50e-4 bbox=[0.12,0.17,0.02]..[0.19,0.27,0.07] size=[0.07,0.11,0.05]
+  tags: remesh(3056)
+- monster_horns: V=800 F=772 WT=ok NM=0 B=0 g=0 vol=5.54e-6 bbox=[0.13,0.23,0.06]..[0.19,0.30,0.09] size=[0.06,0.07,0.03]
+  tags: cap_end(2) cap_start(2) sweep(768)
+- monster_jaw: V=48 F=62 WT=ok NM=0 B=0 g=0 vol=2.48e-5 bbox=[0.12,0.18,0.01]..[0.17,0.23,0.05] size=[0.05,0.05,0.04]
+  tags: back(1) bevel(24) bevel_corner(32) bottom(1) front(1) left(1) right(1) top(1)
+- monster_maw: V=222 F=240 WT=ok NM=0 B=0 g=0 vol=1.99e-5 bbox=[0.13,0.19,0.01]..[0.16,0.23,0.04] size=[0.03,0.03,0.03]
+  tags: surface(240)
+- monster_teeth: V=77 F=77 WT=ok NM=0 B=0 g=0 vol=6.84e-7 bbox=[0.12,0.17,-0.00]..[0.16,0.19,0.03] size=[0.04,0.02,0.04]
+  tags: bottom(11) side(66)
+- orb_base: V=238 F=384 WT=ok NM=0 B=0 g=0 vol=2.11e-5 bbox=[0.12,0.07,0.00]..[0.17,0.12,0.03] size=[0.05,0.05,0.03]
+  tags: bottom(16) cap(96) profile(200) side(72)
+- orb_core: V=222 F=240 WT=ok NM=0 B=0 g=0 vol=4.05e-6 bbox=[0.13,0.09,0.04]..[0.15,0.10,0.06] size=[0.02,0.02,0.02]
+  tags: surface(240)
+- orb_glass: V=762 F=800 WT=ok NM=0 B=0 g=0 vol=6.87e-5 bbox=[0.12,0.07,0.03]..[0.17,0.12,0.08] size=[0.05,0.05,0.05]
+  tags: surface(800)
+- orbit_guide: V=160 F=82 WT=ok NM=0 B=0 g=0 vol=1.12e-4 bbox=[0.13,0.23,0.00]..[0.25,0.50,0.04] size=[0.12,0.27,0.04]
+  tags: bottom(1) side(80) top(1)
+- outer_walls: V=142 F=280 WT=ok NM=0 B=0 g=0 vol=0.00515 bbox=[-0.26,-0.58,0.00]..[0.30,0.58,0.06] size=[0.56,1.16,0.06]
+  tags: back(2) bottom(69) front(4) left(4) right(4) side(128) top(69)
+- pentagram_eye: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=3.07e-7 bbox=[-0.01,-0.32,0.00]..[0.01,-0.30,0.00] size=[0.02,0.02,0.00]
+  tags: bottom(1) side(4) top(1)
+- pentagram_ring: V=256 F=256 WT=ok NM=0 B=0 g=1 vol=1.37e-6 bbox=[-0.04,-0.35,0.00]..[0.04,-0.27,0.00] size=[0.09,0.09,0.00]
+  tags: bore(64) bottom(64) side(64) top(64)
+- pentagram_star: V=180 F=380 WT=ok NM=0 B=0 g=6 vol=1.71e-6 bbox=[-0.04,-0.34,0.00]..[0.04,-0.27,0.00] size=[0.08,0.08,0.00]
+  tags: back(50) bottom(120) front(50) left(20) right(20) top(120)
+- pit_rocks: V=540 F=1008 WT=ok NM=0 B=0 g=0 vol=7.54e-5 bbox=[-0.10,-0.13,-0.01]..[0.09,0.06,0.01] size=[0.19,0.19,0.02]
+  tags: surface(1008)
+- pit_wall: V=192 F=192 WT=ok NM=0 B=0 g=1 vol=6.77e-5 bbox=[-0.07,-0.10,-0.04]..[0.07,0.04,0.00] size=[0.15,0.15,0.04]
+  tags: bore(48) bottom(48) side(48) top(48)
+- playfield: V=104 F=208 WT=ok NM=0 B=0 g=1 vol=0.013 bbox=[-0.26,-0.58,-0.02]..[0.30,0.58,0.00] size=[0.56,1.16,0.02]
+  tags: back(2) bottom(52) front(2) left(2) right(2) side(96) top(52)
+- plunger_knob: V=289 F=574 WT=ok NM=0 B=0 g=0 vol=1.41e-5 bbox=[0.25,-0.69,0.00]..[0.28,-0.65,0.02] size=[0.02,0.04,0.02]
+  tags: bottom(30) side(64) surface(480)
+- plunger_plate: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=8.00e-6 bbox=[0.24,-0.61,-0.01]..[0.29,-0.61,0.03] size=[0.05,0.00,0.04]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- plunger_rod: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=4.13e-6 bbox=[0.26,-0.68,0.01]..[0.27,-0.53,0.02] size=[0.01,0.15,0.01]
+  tags: bottom(1) side(16) top(1)
+- plunger_spring: V=864 F=854 WT=ok NM=0 B=0 g=0 vol=6.01e-7 bbox=[0.26,-0.61,0.00]..[0.27,-0.55,0.02] size=[0.01,0.07,0.01]
+  tags: cap_end(1) cap_start(1) tube(852)
+- plunger_tip: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=2.39e-6 bbox=[0.26,-0.54,0.00]..[0.27,-0.53,0.02] size=[0.02,0.01,0.02]
+  tags: bottom(1) side(24) top(1)
+- post_caps: V=108 F=72 WT=ok NM=0 B=0 g=0 vol=2.12e-6 bbox=[-0.21,-0.37,0.04]..[0.21,0.14,0.04] size=[0.42,0.51,0.00]
+  tags: bottom(9) side(54) top(9)
+- post_rubbers: V=480 F=480 WT=ok NM=0 B=0 g=3 vol=2.20e-6 bbox=[-0.21,-0.20,0.02]..[0.21,0.14,0.02] size=[0.43,0.34,0.01]
+  tags: surface(480)
+- posts: V=288 F=162 WT=ok NM=0 B=0 g=0 vol=2.23e-5 bbox=[-0.21,-0.37,0.00]..[0.21,0.14,0.04] size=[0.42,0.51,0.04]
+  tags: bottom(9) side(144) top(9)
+- priest: V=381 F=762 WT=ok NM=0 B=0 g=1 vol=1.81e-5 bbox=[0.00,0.12,0.02]..[0.03,0.14,0.09] size=[0.03,0.03,0.07]
+  tags: cap(70) cap_end(30) profile(130) surface(316) tube(216)
+- priest_face: V=134 F=144 WT=ok NM=0 B=0 g=0 vol=4.35e-7 bbox=[0.01,0.12,0.07]..[0.02,0.13,0.08] size=[0.01,0.01,0.01]
+  tags: surface(144)
+- priest_orb: V=178 F=192 WT=ok NM=0 B=0 g=0 vol=1.10e-6 bbox=[0.01,0.12,0.09]..[0.02,0.13,0.10] size=[0.01,0.01,0.01]
+  tags: surface(192)
+- rails: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=8.84e-4 bbox=[-0.29,-0.61,0.17]..[0.34,0.69,0.18] size=[0.63,1.30,0.01]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- ramp_arches: V=616 F=1008 WT=ok NM=0 B=0 g=0 vol=1.01e-5 bbox=[-0.11,-0.13,-0.00]..[0.11,-0.12,0.07] size=[0.23,0.01,0.07]
+  tags: bottom(44) cap_end(26) cap_start(26) side(204) top(36) tube(672)
+- ramp_supports: V=96 F=56 WT=ok NM=0 B=0 g=0 vol=9.51e-6 bbox=[-0.09,0.11,0.00]..[0.09,0.26,0.09] size=[0.18,0.15,0.09]
+  tags: bottom(4) side(48) top(4)
+- ramps: V=1552 F=1540 WT=ok NM=0 B=0 g=0 vol=2.55e-4 bbox=[-0.16,-0.13,0.00]..[0.16,0.41,0.12] size=[0.31,0.54,0.12]
+  tags: cap_end(2) cap_start(2) sweep(1536)
+- reaper_eyes: V=180 F=192 WT=ok NM=0 B=0 g=0 vol=4.04e-8 bbox=[-0.17,-0.44,0.12]..[-0.16,-0.44,0.13] size=[0.01,0.00,0.00]
+  tags: surface(192)
+- reaper_face: V=178 F=192 WT=ok NM=0 B=0 g=0 vol=1.26e-6 bbox=[-0.17,-0.44,0.12]..[-0.16,-0.43,0.13] size=[0.01,0.01,0.01]
+  tags: surface(192)
+- reaper_robe: V=476 F=912 WT=ok NM=0 B=0 g=0 vol=8.20e-5 bbox=[-0.19,-0.45,0.04]..[-0.14,-0.41,0.14] size=[0.05,0.05,0.10]
+  tags: cap(54) cap_end(10) cap_start(1) profile(199) surface(616) tube(32)
+- reaper_scythe: V=110 F=216 WT=ok NM=0 B=0 g=0 vol=1.74e-6 bbox=[-0.15,-0.44,0.04]..[-0.11,-0.44,0.16] size=[0.04,0.00,0.12]
+  tags: bottom(41) cap_end(6) cap_start(10) side(86) top(41) tube(32)
+- right_guide: V=112 F=220 WT=ok NM=0 B=0 g=0 vol=8.77e-5 bbox=[0.17,-0.06,0.00]..[0.22,0.21,0.04] size=[0.04,0.27,0.04]
+  tags: back(4) bottom(72) front(4) left(2) right(4) side(38) top(96)
+- rose_frame: V=1223 F=2682 WT=ok NM=0 B=0 g=60 vol=6.67e-5 bbox=[-0.06,0.55,0.48]..[0.11,0.57,0.64] size=[0.16,0.01,0.16]
+  tags: back(467) bottom(172) front(515) left(215) right(214) surface(969) top(130)
+- rose_glass: V=96 F=50 WT=ok NM=0 B=0 g=0 vol=4.87e-5 bbox=[-0.05,0.56,0.49]..[0.10,0.56,0.63] size=[0.14,0.00,0.14]
+  tags: bottom(1) side(48) top(1)
+- score: V=760 F=570 WT=ok NM=0 B=0 g=0 vol=8.56e-6 bbox=[-0.11,0.56,0.24]..[0.16,0.56,0.27] size=[0.27,0.00,0.03]
+  tags: back(95) bottom(95) front(95) left(95) right(95) text(570) top(95)
+- screen_glass_blue: V=28 F=48 WT=ok NM=0 B=0 g=0 vol=2.82e-6 bbox=[-0.17,0.44,0.08]..[0.25,0.50,0.12] size=[0.42,0.06,0.05]
+  tags: back(10) bottom(8) front(10) left(4) right(4) side(8) top(4)
+- screen_glass_gold: V=28 F=48 WT=ok NM=0 B=0 g=0 vol=2.82e-6 bbox=[-0.20,0.44,0.08]..[0.22,0.50,0.12] size=[0.42,0.06,0.05]
+  tags: back(10) bottom(8) front(10) left(4) right(4) side(8) top(4)
+- screen_glass_red: V=28 F=48 WT=ok NM=0 B=0 g=0 vol=2.82e-6 bbox=[-0.12,0.39,0.08]..[0.28,0.53,0.12] size=[0.40,0.14,0.05]
+  tags: back(10) bottom(8) front(10) left(4) right(4) side(8) top(4)
+- screen_glass_violet: V=28 F=48 WT=ok NM=0 B=0 g=0 vol=2.82e-6 bbox=[-0.23,0.39,0.08]..[0.17,0.53,0.12] size=[0.40,0.14,0.05]
+  tags: back(10) bottom(8) front(10) left(4) right(4) side(8) top(4)
+- screen_pinnacles: V=70 F=70 WT=ok NM=0 B=0 g=0 vol=1.40e-6 bbox=[-0.24,0.37,0.14]..[0.29,0.54,0.15] size=[0.52,0.17,0.01]
+  tags: bottom(10) side(60)
+- screen_trim: V=240 F=124 WT=ok NM=0 B=0 g=0 vol=2.81e-5 bbox=[-0.24,0.36,0.14]..[0.29,0.56,0.14] size=[0.53,0.20,0.00]
+  tags: bottom(2) side(120) top(2)
+- sg_blue: V=74 F=124 WT=ok NM=0 B=0 g=0 vol=2.81e-5 bbox=[-0.26,-0.42,0.07]..[0.30,0.43,0.15] size=[0.56,0.85,0.07]
+  tags: back(12) bottom(24) front(12) left(20) right(20) side(24) top(12)
+- sg_frames: V=2398 F=5148 WT=ok NM=0 B=0 g=110 vol=7.86e-5 bbox=[-0.26,-0.53,0.07]..[0.30,0.53,0.15] size=[0.56,1.06,0.08]
+  tags: cap_end(176) tube(4972)
+- sg_gold: V=74 F=124 WT=ok NM=0 B=0 g=0 vol=2.81e-5 bbox=[-0.26,-0.32,0.07]..[0.30,0.53,0.15] size=[0.56,0.85,0.07]
+  tags: back(12) bottom(24) front(12) left(20) right(20) side(24) top(12)
+- sg_red: V=74 F=124 WT=ok NM=0 B=0 g=0 vol=2.81e-5 bbox=[-0.26,-0.52,0.07]..[0.30,0.33,0.15] size=[0.56,0.85,0.07]
+  tags: back(12) bottom(24) front(12) left(20) right(20) side(24) top(12)
+- sg_violet: V=48 F=80 WT=ok NM=0 B=0 g=0 vol=1.87e-5 bbox=[-0.26,-0.22,0.07]..[0.30,0.23,0.15] size=[0.56,0.45,0.07]
+  tags: back(8) bottom(16) front(8) left(12) right(12) side(16) top(8)
+- shoot_again: V=20 F=12 WT=ok NM=0 B=0 g=0 vol=1.15e-7 bbox=[-0.01,-0.41,0.00]..[0.01,-0.40,0.00] size=[0.02,0.01,0.00]
+  tags: bottom(1) side(10) top(1)
+- shooter_wall: V=50 F=96 WT=ok NM=0 B=0 g=0 vol=3.99e-4 bbox=[0.24,-0.58,-0.00]..[0.25,0.22,0.05] size=[0.01,0.80,0.05]
+  tags: back(2) bottom(16) front(2) side(32) top(44)
+- side_flames: V=568 F=288 WT=ok NM=0 B=0 g=0 vol=0.00132 bbox=[-0.29,-0.58,-0.29]..[0.34,0.66,0.01] size=[0.63,1.24,0.30]
+  tags: bottom(2) side(284) top(2)
+- side_flames_core: V=488 F=248 WT=ok NM=0 B=0 g=0 vol=4.23e-4 bbox=[-0.29,-0.56,-0.28]..[0.34,0.64,-0.12] size=[0.63,1.20,0.16]
+  tags: bottom(2) side(244) top(2)
+- side_glass_back: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=2.58e-4 bbox=[-0.26,-0.56,0.06]..[0.30,0.56,0.16] size=[0.56,1.12,0.10]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- skeleton: V=776 F=1548 WT=ok NM=0 B=0 g=4 vol=9.82e-7 bbox=[0.15,-0.43,0.04]..[0.18,-0.43,0.11] size=[0.03,0.01,0.07]
+  tags: back(6) bottom(70) cap_end(40) cap_start(26) front(6) left(7) right(7) side(112)
+- skeleton_eyes: V=312 F=336 WT=ok NM=0 B=0 g=0 vol=2.00e-8 bbox=[0.16,-0.44,0.10]..[0.17,-0.44,0.10] size=[0.01,0.00,0.00]
+  tags: surface(336)
+- skeleton_skull: V=908 F=1812 WT=ok NM=0 B=0 g=0 vol=2.25e-6 bbox=[0.16,-0.44,0.09]..[0.17,-0.42,0.11] size=[0.01,0.02,0.02]
+  tags: back(2) bottom(5) left(2) remesh(1639) right(2) side(6) surface(152) top(4)
+- skull_scoop: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=7.34e-7 bbox=[-0.15,0.15,0.00]..[-0.12,0.18,0.00] size=[0.03,0.03,0.00]
+  tags: bottom(1) side(32) top(1)
+- skull_scoop_ring: V=160 F=160 WT=ok NM=0 B=0 g=1 vol=8.30e-7 bbox=[-0.16,0.15,0.00]..[-0.12,0.19,0.00] size=[0.04,0.04,0.00]
+  tags: bore(40) bottom(40) side(40) top(40)
+- sling_body: V=12 F=10 WT=ok NM=0 B=0 g=0 vol=1.80e-4 bbox=[-0.16,-0.36,0.00]..[0.16,-0.22,0.03] size=[0.33,0.14,0.03]
+  tags: bottom(2) side(6) top(2)
+- sling_plastic_trim: V=416 F=832 WT=ok NM=0 B=0 g=2 vol=3.57e-6 bbox=[-0.17,-0.38,0.04]..[0.17,-0.20,0.04] size=[0.35,0.17,0.00]
+  tags: back(20) bottom(324) front(14) left(8) right(8) side(72) top(386)
+- sling_plastics: V=12 F=10 WT=ok NM=0 B=0 g=0 vol=2.98e-5 bbox=[-0.17,-0.37,0.04]..[0.17,-0.20,0.04] size=[0.34,0.17,0.00]
+  tags: bottom(2) side(6) top(2)
+- sling_rubbers: V=418 F=836 WT=ok NM=0 B=0 g=2 vol=5.05e-5 bbox=[-0.17,-0.37,0.01]..[0.17,-0.21,0.02] size=[0.34,0.16,0.01]
+  tags: back(12) bottom(328) front(14) left(8) right(8) side(72) top(394)
+- spinner: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.62e-6 bbox=[0.18,0.03,0.02]..[0.23,0.03,0.04] size=[0.05,0.00,0.02]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- spinner_axle: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=2.04e-7 bbox=[0.18,0.03,0.04]..[0.23,0.03,0.04] size=[0.05,0.00,0.00]
+  tags: bottom(1) side(8) top(1)
+- spinner_posts: V=48 F=28 WT=ok NM=0 B=0 g=0 vol=2.43e-6 bbox=[0.18,0.03,0.00]..[0.24,0.03,0.04] size=[0.05,0.01,0.04]
+  tags: bottom(2) side(24) top(2)
+- spires: V=18 F=18 WT=ok NM=0 B=0 g=0 vol=1.90e-5 bbox=[-0.28,0.62,0.75]..[0.33,0.64,0.82] size=[0.61,0.02,0.07]
+  tags: bottom(2) side(16)
+- standups: V=30 F=21 WT=ok NM=0 B=0 g=0 vol=4.49e-6 bbox=[0.17,-0.04,-0.00]..[0.17,0.05,0.03] size=[0.00,0.09,0.03]
+  tags: bottom(3) side(15) top(3)
+- start_button: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=5.39e-6 bbox=[0.24,-0.62,0.05]..[0.26,-0.61,0.07] size=[0.02,0.01,0.02]
+  tags: bottom(1) side(32) top(1)
+- title: V=736 F=552 WT=ok NM=0 B=0 g=0 vol=4.56e-5 bbox=[-0.16,0.56,0.37]..[0.21,0.56,0.43] size=[0.37,0.01,0.05]
+  tags: back(92) bottom(92) front(92) left(92) right(92) text(552) top(92)
+- topper_horns: V=1056 F=1028 WT=ok NM=0 B=0 g=0 vol=4.67e-4 bbox=[-0.33,0.60,0.71]..[0.37,0.66,0.95] size=[0.70,0.06,0.24]
+  tags: cap_end(2) cap_start(2) sweep(1024)
+- topper_skull: V=3024 F=6044 WT=ok NM=0 B=0 g=0 vol=1.90e-4 bbox=[-0.01,0.56,0.75]..[0.06,0.64,0.83] size=[0.06,0.08,0.08]
+  tags: back(2) bottom(9) left(2) remesh(5669) right(2) side(8) surface(342) top(10)
+- topper_skull_eyes: V=312 F=336 WT=ok NM=0 B=0 g=0 vol=1.68e-6 bbox=[0.00,0.56,0.78]..[0.04,0.57,0.79] size=[0.04,0.01,0.01]
+  tags: surface(336)
+- tower_fire: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=9.41e-5 bbox=[-0.16,0.40,0.05]..[0.16,0.42,0.11] size=[0.32,0.03,0.06]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- towers: V=478 F=972 WT=ok NM=0 B=0 g=6 vol=3.66e-4 bbox=[-0.17,0.38,0.00]..[0.17,0.44,0.16] size=[0.34,0.05,0.16]
+  tags: back(16) bevel(292) bottom(96) front(16) left(28) right(28) side(740) top(48)
+- wall_trim: V=280 F=556 WT=ok NM=0 B=0 g=0 vol=4.13e-5 bbox=[-0.24,-0.58,0.06]..[0.29,0.56,0.06] size=[0.53,1.14,0.00]
+  tags: bottom(132) front(4) left(4) right(4) side(256) top(156)
+- wire_brackets: V=96 F=56 WT=ok NM=0 B=0 g=0 vol=9.98e-7 bbox=[-0.24,-0.00,0.05]..[0.24,0.19,0.10] size=[0.48,0.19,0.05]
+  tags: cap_end(4) cap_start(4) tube(48)
+- wire_left: V=4405 F=8902 WT=ok NM=0 B=0 g=24 vol=2.08e-5 bbox=[-0.24,-0.22,0.01]..[-0.14,0.42,0.12] size=[0.10,0.64,0.11]
+  tags: cap_end(114) cap_start(114) tube(8674)
+- wire_right: V=4404 F=8900 WT=ok NM=0 B=0 g=24 vol=2.08e-5 bbox=[0.14,-0.22,0.01]..[0.24,0.42,0.12] size=[0.10,0.64,0.11]
+  tags: cap_end(114) cap_start(114) tube(8672)
+instances: 29 (3 protos: candles x9, flames x11, skull_pile x9)
+diff: +ag_blue (vol=1.73e-6); +ag_gold (vol=1.73e-6); +ag_green (vol=1.38e-6); +ag_red (vol=1.73e-6); +ag_violet (vol=1.73e-6); +altar (vol=3.23e-5); +angels_halo (vol=1.71e-7); +angels_head (vol=9.38e-7); +angels_robe (vol=3.88e-5); +angels_wings (vol=1.06e-6); +apron (vol=0.00121); +apron_faces (vol=1.84e-7); +apron_halos (vol=2.24e-7); +apron_lead (vol=7.60e-6); +apron_saints (vol=1.08e-6); +apron_text (vol=7.39e-7); +arch_inserts (vol=1.21e-6); +arrows_lane (vol=4.82e-7); +arrows_ramps (vol=9.63e-7); +backbox (vol=0.043); +backbox_trim (vol=0.00263); +ball (vol=1.02e-5); +big_skull (vol=4.03e-4); +big_skull_eyes (vol=3.56e-6); +big_skull_teeth (vol=1.26e-6); +bumper_bodies (vol=9.74e-5); +bumper_caps (vol=1.30e-4); +bumper_rings (vol=7.42e-6); +bumper_sigils (vol=1.98e-6); +bumper_skirts (vol=7.24e-5); +bumper_spikes (vol=2.78e-6); +cabinet (vol=0.255); +cauldron (vol=2.92e-5); +cauldron_brew (vol=3.05e-6); +cauldron_bubbles (vol=6.61e-7); +cauldron_coals (vol=1.44e-6); +coin_door (vol=3.54e-4); +coin_slots (vol=1.89e-5); +demon_body (vol=5.89e-4); +demon_claws (vol=1.28e-6); +demon_eyes (vol=2.90e-6); +demon_fangs (vol=5.45e-7); +demon_head (vol=3.80e-4); +demon_horns (vol=2.18e-5); +demon_mouth (vol=5.49e-6); +dmd (vol=1.26e-4); +embers (vol=2.33e-7); +eye_ball (vol=9.06e-6); +eye_disc (vol=3.39e-5); +eye_iris (vol=2.69e-7); +eye_pentagram (vol=1.29e-6); +eye_pillar (vol=4.34e-5); +eye_pupil (vol=2.26e-7); +eye_ring (vol=8.24e-6); +facade (vol=0.00112); +feet (vol=1.50e-4); +fire_field (vol=2.99e-6); +flipper_buttons (vol=1.27e-5); +flipper_left (vol=3.74e-5); +flipper_left_rubber (vol=2.42e-5); +flipper_right (vol=3.74e-5); +flipper_right_rubber (vol=2.42e-5); +flipper_upper (vol=2.28e-5); +flipper_upper_rubber (vol=1.38e-5); +gate_arch (vol=9.63e-6); +gate_bars (vol=1.14e-6); +gate_pillars (vol=1.60e-5); +gate_portal (vol=9.09e-6); +gate_scoop (vol=8.43e-7); +gate_scoop_ring (vol=9.27e-7); +gate_sigil (vol=7.10e-7); +glass (vol=0.00260); +gothic_screen (vol=3.54e-4); +inlane_guides (vol=1.05e-4); +lancet_frames (vol=5.19e-5); +lancet_glass (vol=5.94e-5); +lava_cracks (vol=2.96e-6); +lava_orange (vol=4.69e-5); +lava_red (vol=9.53e-5); +lava_rocks (vol=4.61e-6); +lava_yellow (vol=1.47e-5); +leg_bolts (vol=1.24e-4); +legs (vol=0.00699); +lens_amber (vol=1.24e-6); +lens_blue (vol=1.06e-6); +lockdown (vol=4.74e-4); +lower_blocks (vol=7.67e-4); +lower_trim (vol=2.74e-6); +monster_eyes (vol=1.72e-6); +monster_head (vol=1.50e-4); +monster_horns (vol=5.54e-6); +monster_jaw (vol=2.48e-5); +monster_maw (vol=1.99e-5); +monster_teeth (vol=6.84e-7); +orb_base (vol=2.11e-5); +orb_core (vol=4.05e-6); +orb_glass (vol=6.87e-5); +orbit_guide (vol=1.12e-4); +outer_walls (vol=0.00515); +pentagram_eye (vol=3.07e-7); +pentagram_ring (vol=1.37e-6); +pentagram_star (vol=1.71e-6); +pit_rocks (vol=7.54e-5); +pit_wall (vol=6.77e-5); +playfield (vol=0.013); +plunger_knob (vol=1.41e-5); +plunger_plate (vol=8.00e-6); +plunger_rod (vol=4.13e-6); +plunger_spring (vol=6.01e-7); +plunger_tip (vol=2.39e-6); +post_caps (vol=2.12e-6); +post_rubbers (vol=2.20e-6); +posts (vol=2.23e-5); +priest (vol=1.81e-5); +priest_face (vol=4.35e-7); +priest_orb (vol=1.10e-6); +rails (vol=8.84e-4); +ramp_arches (vol=1.01e-5); +ramp_supports (vol=9.51e-6); +ramps (vol=2.55e-4); +reaper_eyes (vol=4.04e-8); +reaper_face (vol=1.26e-6); +reaper_robe (vol=8.20e-5); +reaper_scythe (vol=1.74e-6); +right_guide (vol=8.77e-5); +rose_frame (vol=6.67e-5); +rose_glass (vol=4.87e-5); +score (vol=8.56e-6); +screen_glass_blue (vol=2.82e-6); +screen_glass_gold (vol=2.82e-6); +screen_glass_red (vol=2.82e-6); +screen_glass_violet (vol=2.82e-6); +screen_pinnacles (vol=1.40e-6); +screen_trim (vol=2.81e-5); +sg_blue (vol=2.81e-5); +sg_frames (vol=7.86e-5); +sg_gold (vol=2.81e-5); +sg_red (vol=2.81e-5); +sg_violet (vol=1.87e-5); +shoot_again (vol=1.15e-7); +shooter_wall (vol=3.99e-4); +side_flames (vol=0.00132); +side_flames_core (vol=4.23e-4); +side_glass_back (vol=2.58e-4); +skeleton (vol=9.82e-7); +skeleton_eyes (vol=2.00e-8); +skeleton_skull (vol=2.25e-6); +skull_scoop (vol=7.34e-7); +skull_scoop_ring (vol=8.30e-7); +sling_body (vol=1.80e-4); +sling_plastic_trim (vol=3.57e-6); +sling_plastics (vol=2.98e-5); +sling_rubbers (vol=5.05e-5); +spinner (vol=1.62e-6); +spinner_axle (vol=2.04e-7); +spinner_posts (vol=2.43e-6); +spires (vol=1.90e-5); +standups (vol=4.49e-6); +start_button (vol=5.39e-6); +title (vol=4.56e-5); +topper_horns (vol=4.67e-4); +topper_skull (vol=1.90e-4); +topper_skull_eyes (vol=1.68e-6); +tower_fire (vol=9.41e-5); +towers (vol=3.66e-4); +wall_trim (vol=4.13e-5); +wire_brackets (vol=9.98e-7); +wire_left (vol=2.08e-5); +wire_right (vol=2.08e-5)
+WARN: part 'sling_plastic_trim' has 2 micro-sliver faces
+lint[WARN|FLOATING_SHELL]: ag_blue: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_blue: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_blue: extreme aspect ratio (340.4:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: ag_gold: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_gold: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_gold: extreme aspect ratio (340.4:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: ag_green: 8 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_green: paper-thin geometry (wall_proxy=0.0026 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_green: extreme aspect ratio (317.1:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: ag_red: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_red: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_red: extreme aspect ratio (340.4:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: ag_violet: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ag_violet: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: ag_violet: extreme aspect ratio (340.4:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: angels_halo: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: angels_halo: paper-thin geometry (wall_proxy=0.0027 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: angels_halo: extreme aspect ratio (64.7:1 > 45.0:1)
+lint[WARN|FLOATING_SHELL]: angels_head: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: angels_robe: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: angels_wings: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: angels_wings: paper-thin geometry (wall_proxy=0.0017 < 0.0050)
+lint[WARN|FLOATING_SHELL]: apron_faces: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: apron_faces: paper-thin geometry (wall_proxy=0.0029 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: apron_faces: extreme aspect ratio (280.0:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: apron_halos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: apron_halos: paper-thin geometry (wall_proxy=0.0022 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: apron_halos: extreme aspect ratio (285.8:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: apron_lead: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: apron_lead: paper-thin geometry (wall_proxy=0.0019 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: apron_lead: extreme aspect ratio (517.5:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: apron_saints: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: apron_saints: paper-thin geometry (wall_proxy=0.0031 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: apron_saints: extreme aspect ratio (288.3:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: arch_inserts: 5 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: arch_inserts: paper-thin geometry (wall_proxy=0.0027 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: arch_inserts: extreme aspect ratio (229.3:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: arrows_lane: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: arrows_ramps: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: big_skull_eyes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: big_skull_teeth: 6 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: bumper_bodies: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: bumper_caps: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: bumper_rings: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: bumper_sigils: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: bumper_skirts: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: bumper_spikes: 24 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: cauldron_bubbles: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: cauldron_coals: 5 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: coin_slots: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: demon_claws: 8 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: demon_eyes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: demon_fangs: 5 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: demon_horns: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: embers: 60 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: embers: paper-thin geometry (wall_proxy=0.0005 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: embers: extreme aspect ratio (1229.2:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: eye_ring: 7 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: feet: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: fire_field: paper-thin geometry (wall_proxy=0.0032 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: fire_field: extreme aspect ratio (283.3:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: flipper_buttons: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: gate_bars: 7 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: gate_pillars: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: glass: paper-thin geometry (wall_proxy=0.0031 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: glass: extreme aspect ratio (290.0:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: gothic_screen: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: inlane_guides: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: lancet_frames: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: lancet_glass: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: lava_cracks: 8 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: lava_cracks: paper-thin geometry (wall_proxy=0.0020 < 0.0050)
+lint[WARN|FLOATING_SHELL]: lava_rocks: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: leg_bolts: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: legs: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: lens_amber: 7 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: lens_amber: paper-thin geometry (wall_proxy=0.0014 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: lens_amber: extreme aspect ratio (435.0:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: lens_blue: 6 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: lens_blue: paper-thin geometry (wall_proxy=0.0026 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: lens_blue: extreme aspect ratio (253.9:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: lower_blocks: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: lower_trim: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: lower_trim: paper-thin geometry (wall_proxy=0.0041 < 0.0050)
+lint[WARN|FLOATING_SHELL]: monster_eyes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: monster_horns: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: monster_teeth: 11 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: pit_rocks: 18 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: post_caps: 9 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: post_caps: paper-thin geometry (wall_proxy=0.0028 < 0.0050)
+lint[WARN|FLOATING_SHELL]: post_rubbers: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: post_rubbers: paper-thin geometry (wall_proxy=0.0044 < 0.0050)
+lint[WARN|FLOATING_SHELL]: posts: 9 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: rails: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: ramp_arches: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: ramp_supports: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: ramps: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: ramps: paper-thin geometry (wall_proxy=0.0045 < 0.0050)
+lint[WARN|FLOATING_SHELL]: reaper_eyes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: screen_glass_blue: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: screen_glass_blue: paper-thin geometry (wall_proxy=0.0040 < 0.0050)
+lint[WARN|FLOATING_SHELL]: screen_glass_gold: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: screen_glass_gold: paper-thin geometry (wall_proxy=0.0040 < 0.0050)
+lint[WARN|FLOATING_SHELL]: screen_glass_red: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: screen_glass_red: paper-thin geometry (wall_proxy=0.0040 < 0.0050)
+lint[WARN|FLOATING_SHELL]: screen_glass_violet: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: screen_glass_violet: paper-thin geometry (wall_proxy=0.0040 < 0.0050)
+lint[WARN|FLOATING_SHELL]: screen_pinnacles: 10 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: screen_pinnacles: paper-thin geometry (wall_proxy=0.0029 < 0.0050)
+lint[WARN|FLOATING_SHELL]: screen_trim: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: sg_blue: 6 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: sg_blue: paper-thin geometry (wall_proxy=0.0014 < 0.0050)
+lint[WARN|FLOATING_SHELL]: sg_frames: 22 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: sg_frames: paper-thin geometry (wall_proxy=0.0015 < 0.0050)
+lint[WARN|FLOATING_SHELL]: sg_gold: 6 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: sg_gold: paper-thin geometry (wall_proxy=0.0014 < 0.0050)
+lint[WARN|FLOATING_SHELL]: sg_red: 6 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: sg_red: paper-thin geometry (wall_proxy=0.0014 < 0.0050)
+lint[WARN|FLOATING_SHELL]: sg_violet: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: sg_violet: paper-thin geometry (wall_proxy=0.0020 < 0.0050)
+lint[WARN|FLOATING_SHELL]: side_flames: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: side_flames: paper-thin geometry (wall_proxy=0.0020 < 0.0050)
+lint[WARN|FLOATING_SHELL]: side_flames_core: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: side_flames_core: paper-thin geometry (wall_proxy=0.0014 < 0.0050)
+lint[WARN|FLOATING_SHELL]: side_glass_back: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: side_glass_back: paper-thin geometry (wall_proxy=0.0009 < 0.0050)
+lint[WARN|FLOATING_SHELL]: skeleton: 5 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: skeleton_eyes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: sling_body: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: sling_plastic_trim: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: sling_plastic_trim: paper-thin geometry (wall_proxy=0.0026 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: sling_plastic_trim: extreme aspect ratio (231.3:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: sling_plastics: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: sling_rubbers: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: spinner_posts: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: spires: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: standups: 3 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: topper_horns: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: topper_skull_eyes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: tower_fire: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: towers: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: wall_trim: paper-thin geometry (wall_proxy=0.0016 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: wall_trim: extreme aspect ratio (286.0:1 > 200.0:1)
+lint[WARN|FLOATING_SHELL]: wire_brackets: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|THIN_WALL]: wire_brackets: paper-thin geometry (wall_proxy=0.0028 < 0.0050)
+lint[WARN|THIN_WALL]: wire_left: paper-thin geometry (wall_proxy=0.0022 < 0.0050)
+lint[WARN|THIN_WALL]: wire_right: paper-thin geometry (wall_proxy=0.0022 < 0.0050)
+lint[WARN|PART_INTERSECTION]: altar<->embers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: altar<->lava_cracks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: angels_robe<->angels_wings: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: apron<->lower_blocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: apron_halos<->apron_saints: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: arrows_ramps<->embers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: arrows_ramps<->lava_cracks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: backbox<->facade: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: backbox<->rails: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: backbox<->topper_horns: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: backbox_trim<->topper_horns: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: big_skull<->big_skull_teeth: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: bumper_bodies<->bumper_caps: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: bumper_bodies<->bumper_skirts: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: bumper_caps<->bumper_sigils: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: bumper_caps<->bumper_spikes: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: bumper_skirts<->embers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->coin_door: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->demon_body: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->demon_head: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->eye_pillar: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->flipper_buttons: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->lava_orange: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->lava_red: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->lava_rocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->lava_yellow: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->leg_bolts: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->pit_wall: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->plunger_plate: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->plunger_rod: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cabinet<->plunger_spring: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|GRAZING_GAP]: cabinet<->sg_frames: unintended micro-gap (min_dist=0.00030); seat flush with on()/align() or widen clearance
+lint[WARN|PART_INTERSECTION]: candles_1<->lava_cracks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: candles_4<->embers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cauldron<->cauldron_brew: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cauldron<->cauldron_coals: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cauldron<->lava_cracks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|GRAZING_GAP]: cauldron<->playfield: unintended micro-gap (min_dist=0.00005); seat flush with on()/align() or widen clearance
+lint[WARN|PART_INTERSECTION]: cauldron_brew<->cauldron_bubbles: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cauldron_coals<->lava_cracks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: cauldron_coals<->playfield: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: coin_door<->coin_slots: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_body<->demon_claws: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_body<->demon_head: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_body<->gothic_screen: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_body<->outer_walls: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_body<->screen_pinnacles: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_body<->screen_trim: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_body<->wall_trim: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_claws<->screen_trim: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_eyes<->demon_head: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_head<->demon_horns: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_head<->demon_mouth: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_head<->outer_walls: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: demon_head<->wall_trim: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: dmd<->facade: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: embers<->fire_field: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: embers<->lens_amber: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: embers<->lower_blocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: embers<->orb_base: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: embers<->sling_body: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: embers<->towers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_ball<->eye_disc: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_ball<->eye_iris: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_ball<->eye_pentagram: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_ball<->eye_pillar: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_ball<->eye_pupil: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_disc<->eye_pillar: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_disc<->eye_ring: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_iris<->eye_pupil: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_pentagram<->eye_ring: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_pillar<->lava_orange: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_pillar<->lava_red: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: eye_pillar<->lava_yellow: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: facade<->lancet_frames: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: facade<->lancet_glass: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: facade<->rose_frame: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: facade<->rose_glass: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: flames_10<->gate_arch: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: flames_9<->gate_arch: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: flipper_left<->flipper_left_rubber: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: flipper_left_rubber<->lower_blocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: flipper_right<->flipper_right_rubber: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: flipper_right_rubber<->lower_blocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: flipper_upper<->flipper_upper_rubber: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: gate_arch<->gate_pillars: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: gate_bars<->gate_scoop_ring: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: gothic_screen<->wall_trim: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: inlane_guides<->post_rubbers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: inlane_guides<->posts: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: inlane_guides<->wire_left: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: inlane_guides<->wire_right: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lancet_frames<->lancet_glass: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_cracks<->pit_rocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_cracks<->playfield: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_cracks<->ramps: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_orange<->lava_red: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_orange<->lava_rocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_orange<->lava_yellow: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_red<->lava_rocks: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_red<->lava_yellow: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lava_red<->pit_wall: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lockdown<->rails: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: lower_blocks<->skeleton: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_eyes<->monster_head: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_head<->monster_horns: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_head<->monster_jaw: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_head<->monster_maw: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_head<->monster_teeth: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_jaw<->monster_maw: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: monster_teeth<->playfield: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: orb_base<->orb_glass: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: orb_core<->orb_glass: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: pentagram_eye<->pentagram_star: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: pentagram_ring<->pentagram_star: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: pit_rocks<->pit_wall: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: pit_rocks<->playfield: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|GRAZING_GAP]: pit_wall<->playfield: unintended micro-gap (min_dist=0.00010); seat flush with on()/align() or widen clearance
+lint[WARN|PART_INTERSECTION]: plunger_knob<->plunger_rod: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: plunger_plate<->plunger_rod: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: plunger_plate<->plunger_spring: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: plunger_rod<->plunger_tip: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: post_caps<->sling_plastics: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: post_rubbers<->posts: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: post_rubbers<->right_guide: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: post_rubbers<->wire_left: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: post_rubbers<->wire_right: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: posts<->right_guide: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: posts<->sling_rubbers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: posts<->wire_left: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: posts<->wire_right: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: priest<->priest_face: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: ramp_supports<->ramps: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: ramps<->tower_fire: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: ramps<->towers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: reaper_eyes<->reaper_face: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: reaper_face<->reaper_robe: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: reaper_robe<->reaper_scythe: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: reaper_scythe<->skull_pile_3: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: right_guide<->spinner_posts: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: rose_frame<->rose_glass: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_blue<->sg_frames: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_blue<->side_glass_back: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_frames<->sg_gold: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_frames<->sg_red: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_frames<->sg_violet: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_frames<->side_glass_back: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_gold<->side_glass_back: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_red<->side_glass_back: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sg_violet<->side_glass_back: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: skull_scoop<->skull_scoop_ring: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sling_body<->sling_rubbers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sling_rubbers<->wire_left: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: sling_rubbers<->wire_right: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: spinner<->spinner_axle: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: spinner<->spinner_posts: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: spinner_axle<->spinner_posts: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: spires<->topper_horns: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: tower_fire<->towers: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: tower_fire<->wire_left: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: tower_fire<->wire_right: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: towers<->wire_left: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: towers<->wire_right: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: wall_trim<->wire_brackets: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: wire_brackets<->wire_left: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: wire_brackets<->wire_right: parts volumetrically interpenetrate (add clearance or boolean-union)

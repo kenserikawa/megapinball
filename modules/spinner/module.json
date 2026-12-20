@@ -1,0 +1,138 @@
+{
+  "norma": 2,
+  "id": "spinner",
+  "clase": "recorrido",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -45,
+    45
+  ],
+  "espejable": true,
+  "altura_max": 0.05,
+  "huella": {
+    "poligono": [
+      [
+        -0.035,
+        -0.05
+      ],
+      [
+        0.035,
+        -0.05
+      ],
+      [
+        0.035,
+        0.05
+      ],
+      [
+        -0.035,
+        0.05
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [
+    {
+      "id": "entrada",
+      "tipo": "suelo",
+      "sentido": "entrada",
+      "pos": [
+        0,
+        -0.05,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "ancho": 0.046,
+      "cono_tiro": [
+        -20,
+        20
+      ],
+      "vel_tiro": 1.6
+    },
+    {
+      "id": "salida",
+      "tipo": "suelo",
+      "sentido": "salida",
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "ancho": 0.046
+    }
+  ],
+  "colisionadores": [
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.026,
+          -0.05
+        ],
+        [
+          -0.026,
+          0.05
+        ]
+      ],
+      "grosor": 0.006,
+      "alto": 0.03,
+      "material": "metal"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.026,
+          -0.05
+        ],
+        [
+          0.026,
+          0.05
+        ]
+      ],
+      "grosor": 0.006,
+      "alto": 0.03,
+      "material": "metal"
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          0,
+          0,
+          0.0135
+        ],
+        "medidas": [
+          0.046,
+          0.012,
+          0.03
+        ]
+      },
+      "evento": "paso"
+    }
+  ],
+  "activos": [
+    {
+      "tipo": "spinner",
+      "colisionador": 2,
+      "nodo": "anim_spinner"
+    }
+  ],
+  "eventos": [
+    "paso",
+    "giro"
+  ]
+}

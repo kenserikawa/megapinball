@@ -1,0 +1,13 @@
+OK [3.49ms] parts=4
+- arco: V=230 F=282 WT=ok NM=0 B=0 g=0 vol=2.73e-6 bbox=[-0.03,-0.02,0.03]..[0.03,-0.02,0.07] size=[0.06,0.01,0.03]
+  tags: bottom(6) cap_end(1) cap_start(1) side(22) tube(252)
+- col_labio: V=18 F=11 WT=ok NM=0 B=0 g=0 vol=6.02e-5 bbox=[-0.02,-0.02,-0.00]..[0.02,0.09,0.03] size=[0.04,0.11,0.03]
+  tags: bottom(1) side(9) top(1)
+- postes: V=40 F=24 WT=ok NM=0 B=0 g=0 vol=2.30e-6 bbox=[-0.03,-0.02,0.00]..[0.03,-0.02,0.03] size=[0.06,0.01,0.03]
+  tags: bottom(2) side(20) top(2)
+- rampa: V=136 F=130 WT=ok NM=0 B=0 g=0 vol=3.35e-5 bbox=[-0.02,-0.02,-0.00]..[0.02,0.09,0.06] size=[0.04,0.11,0.06]
+  tags: cap_end(1) cap_start(1) sweep(128)
+diff: +arco (vol=2.73e-6); +col_labio (vol=6.02e-5); +postes (vol=2.30e-6); +rampa (vol=3.35e-5)
+lint[WARN|FLOATING_SHELL]: postes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: arco<->postes: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: col_labio<->rampa: parts volumetrically interpenetrate (add clearance or boolean-union)

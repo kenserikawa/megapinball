@@ -1,0 +1,19 @@
+OK [7.30ms] parts=5
+- alambres: V=80 F=144 WT=ok NM=0 B=0 g=0 vol=4.21e-6 bbox=[-0.02,-0.07,0.10]..[0.02,0.07,0.11] size=[0.03,0.14,0.02]
+  tags: cap_end(32) cap_start(32) tube(80)
+- apoyos: V=258 F=364 WT=ok NM=0 B=0 g=0 vol=7.44e-6 bbox=[-0.01,-0.04,0.00]..[0.01,0.04,0.10] size=[0.02,0.08,0.10]
+  tags: back(12) bottom(20) cap(52) front(12) left(4) profile(256) right(4) top(4)
+- aros: V=192 F=168 WT=ok NM=0 B=0 g=0 vol=9.27e-7 bbox=[-0.02,-0.05,0.10]..[0.02,0.05,0.11] size=[0.03,0.10,0.02]
+  tags: cap_end(4) cap_start(4) tube(160)
+- col_suelo: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=8.90e-6 bbox=[-0.01,-0.07,0.10]..[0.01,0.07,0.10] size=[0.02,0.14,0.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- sello: V=29 F=54 WT=ok NM=0 B=0 g=0 vol=1.04e-7 bbox=[-0.01,-0.05,0.11]..[0.01,-0.05,0.12] size=[0.01,0.00,0.01]
+  tags: back(2) bottom(18) left(2) right(2) side(20) top(10)
+diff: +alambres (vol=4.21e-6); +apoyos (vol=7.44e-6); +aros (vol=9.27e-7); +col_suelo (vol=8.90e-6); +sello (vol=1.04e-7)
+lint[WARN|FLOATING_SHELL]: alambres: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: apoyos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: aros: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: alambres<->aros: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: alambres<->col_suelo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: apoyos<->col_suelo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: aros<->col_suelo: parts volumetrically interpenetrate (add clearance or boolean-union)

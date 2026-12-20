@@ -1,0 +1,41 @@
+# Módulo «craneo_cuernos»: cráneo de demonio con cuernos sobre un zócalo de piedra, entre huesos tirados (decorado de INFERNUM,
+# unos 7 x 5 x 6 cm). Espacio local: Z arriba, el cráneo mira a -Y; la bola lo esquiva por el cilindro de r 0.0175 y alto
+# 0.048 y por dos muros bajos sobre los huesos (ver module.json). Se modela en milímetros y cada nodo se escala a metros.
+# El zócalo (r 0.0145, alto 0.012) lleva encima el cráneo (de z 0.0115 a 0.0465, cara en y -0.017) con las órbitas
+# encendidas, la nariz de carbón y los dientes; los cuernos salen de las sienes (x ±0.018) y se retuercen hacia arriba y
+# atrás hasta x ±0.033, z 0.060. Cuatro huesos asoman por debajo del zócalo.
+
+def circ(r, n=12) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n)) for i in range(n)]
+def estria(r, n=14) = [(r * (0.86 + 0.14 * (i % 2)) * cos(2 * pi * i / n), r * (0.86 + 0.14 * (i % 2)) * sin(2 * pi * i / n)) for i in range(n)]
+def hueso(x1, y1, x2, y2) = union([tube([(x1, y1, 3), (x2, y2, 3)], r=1.5), sphere(2.6, segs=12, at=[(x1 + 1.6 * (y2 - y1) / sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), y1 - 1.6 * (x2 - x1) / sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), 3), (x1 - 1.6 * (y2 - y1) / sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), y1 + 1.6 * (x2 - x1) / sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), 3), (x2 + 1.6 * (y2 - y1) / sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), y2 - 1.6 * (x2 - x1) / sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), 3), (x2 - 1.6 * (y2 - y1) / sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), y2 + 1.6 * (x2 - x1) / sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), 3)])])
+def diente(x, largo) = extrude2d([(x - 1.1, 20.9), (x + 1.1, 20.9), (x + 1.0, 20.3 - 0.6 * largo), (x, 20.3 - largo), (x - 1.0, 20.3 - 0.6 * largo)], 16.0, 17.3) | rot(90, 0, 0)
+
+_craneo = union([sphere(16, segs=40) | scale(1.0, 1.05, 0.95) | move(0, 0, 31.4), box(19, 12, 13.5, at=(0, -10.8, 24.5)) | bevel(all, 3, segs=2), sphere(4.2, segs=16, at=[(-7.6, -11.5, 25.5), (7.6, -11.5, 25.5)]), box(23, 5, 4, at=(0, -13.2, 34.8)) | bevel(all, 1.6, segs=2), box(15, 10, 6, at=(0, -11.8, 14.6)) | bevel(all, 2.2, segs=2), box(3, 8, 12, at=[(-7.2, -6.5, 19), (7.2, -6.5, 19)]) | bevel(all, 1.2, segs=1)])
+  | remesh(voxel_size=0.7)
+  | cut(sphere(4.4, segs=20, at=[(-6.2, -16.6, 31), (6.2, -16.6, 31)]))
+  | cut(extrude2d([(0, 27.4), (2.6, 23.0), (1.2, 22.0), (0, 22.8), (-1.2, 22.0), (-2.6, 23.0)], 14.6, 20) | rot(90, 0, 0))
+  | cut(box(16, 4, 3.4, at=(0, -17.6, 18.4)))
+  | decimate(0.13)
+_cuerno = sweep(estria(6.0), bezier([(12.0, 3.5, 33.5), (24.5, 2.5, 36.5), (31.5, 5.5, 46.0), (32.4, 15.2, 59.8)], segs=22), scale_end=0.05, twist=160) | mirror(x)
+
+base = revolve([(0, 0), (14.5, 0), (14.5, 2.0), (13.0, 3.0), (13.0, 10.0), (14.3, 11.0), (14.3, 12.0), (0, 12.0)], segs=28) | scale(0.001, 0.001, 0.001)
+  | vcolor(low=(0.65, 0.62, 0.62), high=(1, 1, 1), axis=z)
+  | mat("stone_dark", color=(0.2717, 0.2601, 0.2601), roughness=0.9)
+huesos = union([hueso(-24.2, 1.6, 0.2, 10.4), hueso(2.5, -15.3, -10.5, 7.3), hueso(-2.3, 1.2, 2.3, 26.8), hueso(-0.8, 13.5, 22.8, 2.5)])
+  | remesh(voxel_size=0.6)
+  | decimate(0.1)
+  | scale(0.001, 0.001, 0.001)
+  | vcolor(low=(0.62, 0.56, 0.48), high=(1, 1, 1), axis=z)
+  | mat("bone", color=(0.8095, 0.7674, 0.68), roughness=0.55)
+craneo = _craneo | scale(0.001, 0.001, 0.001)
+  | vcolor(low=(0.55, 0.48, 0.40), high=(1, 1, 1), axis=z)
+  | mat("bone", color=(0.8095, 0.7674, 0.68), roughness=0.55)
+dientes = union([diente(-6.0, 4.4), diente(-3.0, 3.2), diente(0, 3.4), diente(3.0, 3.2), diente(6.0, 4.4)]) | scale(0.001, 0.001, 0.001)
+  | mat("bone", color=(0.8095, 0.7674, 0.68), roughness=0.55)
+ojos = sphere(3.8, segs=14, rings=8, at=[(-6.2, -13.6, 31), (6.2, -13.6, 31)]) | scale(0.001, 0.001, 0.001)
+  | mat("ember", color=(1.0, 0.2478, 0.0999), roughness=0.5, emissive=(1.0, 0.2209, 0.0), emissive_strength=2.5)
+nariz = extrude2d([(0, 26.5), (2.2, 23.2), (1.0, 22.5), (0, 23.3), (-1.0, 22.5), (-2.2, 23.2)], 15.6, 16.6) | rot(90, 0, 0) | scale(0.001, 0.001, 0.001)
+  | mat("coal", color=(0.1897, 0.1517, 0.1517), roughness=0.95)
+cuernos = _cuerno | scale(0.001, 0.001, 0.001)
+  | vcolor(low=(0.55, 0.50, 0.48), high=(1, 1, 1), axis=z)
+  | mat("horn", color=(0.2478, 0.206, 0.1897), metallic=0.1, roughness=0.4)

@@ -1,0 +1,14 @@
+# Módulo «diana_suelta»: una diana sola con forma de ataúd, apoyada en un poste redondo. Mira a -Y; el ancla es el centro
+# de la base del ataúd. El poste de detrás no deja una cara plana hacia arriba, donde la bola se quedaría quieta.
+
+def ataud(w, h, y0, y1) = extrude2d([(-w * 0.30, 0), (w * 0.30, 0), (w * 0.5, h * 0.66), (w * 0.30, h), (-w * 0.30, h), (-w * 0.5, h * 0.66)], -y1, -y0) | rot(90, 0, 0)
+
+anim_diana_sola = ataud(0.028, 0.036, -0.003, 0.002) | move(0, 0, 0.001)
+  | mat("target_red", color=(1.0, 0.2, 0.08), roughness=0.3, emissive=(1.0, 0.15, 0.05), emissive_strength=0.8)
+  | pivot((0, 0, 0))
+cruz = union([box(0.0028, 0.0016, 0.022, z0=0.008, at=(0, -0.0032, 0)), box(0.0120, 0.0016, 0.0028, z0=0.0225, at=(0, -0.0032, 0))])
+  | mat("sigil", color=(1.0, 0.85, 0.3), emissive=(1.0, 0.8, 0.3), emissive_strength=3)
+poste = union([cyl(0.0075, 0.030, segs=28, z0=0, at=(0, 0.0095, 0)), sphere(0.0075, segs=24, at=(0, 0.0095, 0.030))])
+  | mat("stone", color=(0.30, 0.22, 0.20), roughness=0.85)
+aro = pipe(0.0085, 0.0070, 0.003, segs=28, z0=0.012) | move(0, 0.0095, 0)
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)

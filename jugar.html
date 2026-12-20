@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infernum — mesas generadas</title>
+<meta name="claude:search" content="Pinball de estilo Infernum con mesas generadas a partir de módulos que cumplen una norma común. Se elige el tamaño y una semilla; el generador coloca rampas, órbitas, scoops, criptas, dianas, bumpers, calderos y tirachinas, la llena de decorado y prueba la mesa con física de cuerpos rígidos. Partidas de 3 bolas con retos que se empiezan en un altar, multiplicador, frenesí, modo final con jackpots, récord y estrellas por mesa, y luces que señalan el tiro que toca, con modo de luces suaves.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Estilo de la cabecera de index.html (INFERNUM): negro sangre #120707, brasa #ff8a2a, oro viejo #e8b04a;
+   Pirata One + Alegreya Sans. Pantalla previa a la izquierda; en juego, mandos abajo. */
+:root{color-scheme:dark;--bg:#120707;--ink:#f3e7df;--dim:#c9a99c;--red:#ff3b1f;--ember:#ff8a2a;--gold:#e8b04a;--panel:rgba(30,10,8,.82);--line:rgba(255,140,90,.24)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 20%,#2a0d09 0%,var(--bg) 62%);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:fixed;top:max(16px,2vw);left:max(16px,2vw);max-width:min(430px,60vw);pointer-events:none}
+h1{margin:0;font:400 clamp(40px,5.6vw,68px)/.95 "Pirata One",serif;letter-spacing:.02em;color:var(--gold);text-shadow:0 0 22px rgba(255,59,31,.55),0 2px 0 #3a0c06;text-wrap:balance}
+.hud p{margin:.45em 0 0;color:var(--dim);font-size:16px}
+.score{position:fixed;top:max(16px,2vw);right:max(16px,2vw);min-width:190px;max-width:min(320px,44vw);padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:right;backdrop-filter:blur(6px)}
+.score b{display:block;font:700 22px/1.2 "Alegreya Sans",monospace;color:var(--ember);text-shadow:0 0 12px rgba(255,90,30,.65);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.score span{font-size:14px;color:var(--dim)}
+#msg{display:block;margin-top:4px;font-size:15px;color:var(--ink)}
+.score #puntos{font-size:34px;line-height:1.05}
+.score .linea{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0 12px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.score #multHud{color:var(--gold);font-weight:700}
+#retoHud{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+#retoHud strong{display:block;font:400 21px/1.1 "Pirata One",serif;color:var(--gold)}
+#retoHud span{display:block}
+#retoQueda{font-variant-numeric:tabular-nums;color:var(--ember)!important}
+#medidor{height:6px;margin-top:8px}
+#medidor.activo .fill{background:linear-gradient(90deg,var(--ember),#fff6dc);box-shadow:0 0 10px rgba(255,138,42,.8)}
+#medidor .fill{transition:none}
+#frenesiTxt{display:block;margin-top:2px}
+#partida[hidden],#retoHud[hidden],#recordMesa[hidden],#listaRetos[hidden],#finEstrellas[hidden]{display:none}
+#recordMesa{font-size:15px;color:var(--gold)}
+#listaRetos{margin:0;padding:0;list-style:none;display:grid;gap:1px;font-size:15px;color:var(--dim);max-height:22vh;overflow:auto}
+#listaRetos li.hecho{color:var(--gold)}
+#fin{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(380px,calc(100% - 32px));text-align:center;border-color:rgba(232,176,74,.5);box-shadow:0 0 40px rgba(255,59,31,.25)}
+#fin .grande{font:700 44px/1 "Alegreya Sans",sans-serif;color:var(--ember);text-shadow:0 0 14px rgba(255,90,30,.65);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#finTitulo:focus{outline:none}
+#finRecord{color:var(--dim)}
+#finRecord.nuevo{color:var(--gold);font-weight:700}
+#finEstrellas{margin:0;padding:0;list-style:none;color:var(--gold)}
+.panel{position:fixed;left:max(16px,2vw);bottom:max(16px,2vw);width:min(340px,calc(100% - 32px));padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(8px);display:grid;gap:12px}
+.panel h2{margin:0;font:400 30px/1 "Pirata One",serif;color:var(--gold)}
+.panel label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:15px;color:var(--dim)}
+.panel label>input[type=range],.panel label>.fila{grid-column:1/-1}
+.panel output{font-variant-numeric:tabular-nums;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ember);min-height:32px}
+input[type=text]{font:500 16px "Alegreya Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+input[type=text]:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.fila{display:flex;gap:8px;align-items:center}
+.fila>*{flex:1}
+.fila>#dado{flex:0 0 52px;font-size:20px}
+.codigo{font:700 18px/1.2 "Alegreya Sans",monospace;color:var(--ember);letter-spacing:.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.track{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .15s}
+.panel small{color:var(--dim);font-size:14px;min-height:1.5em}
+.mas{margin:0;font-size:14px;color:var(--dim)}.mas a{color:var(--gold)}
+.bar{position:fixed;left:50%;bottom:max(14px,2vw);transform:translateX(-50%);width:min(1040px,calc(100% - 24px));display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(8px)}
+.bar[hidden],.panel[hidden]{display:none}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp>span{font-size:14px;color:var(--dim);margin-right:2px}
+button{font:500 16px/1 "Alegreya Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:hover{background:rgba(255,255,255,.11)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.5;cursor:progress}
+button[aria-pressed=true]{background:rgba(255,59,31,.24);border-color:var(--red);color:#fff}
+button.primario{background:rgba(232,176,74,.2);border-color:rgba(232,176,74,.7);font-weight:700}
+.play button{min-width:64px}
+#launch{background:rgba(232,176,74,.16);border-color:rgba(232,176,74,.6)}
+#launch.armed{background:rgba(232,176,74,.4)}
+.keys{width:100%;text-align:center;font-size:14px;color:var(--dim)}
+kbd{font:700 13px "Alegreya Sans",sans-serif;padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.06)}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:var(--bg);transition:opacity .5s;padding:24px}
+#load.done{opacity:0;pointer-events:none}
+#load .track{width:min(320px,70vw)}
+#load small{color:var(--dim);max-width:560px}
+@media(max-width:600px){
+  .hud{max-width:48vw}h1{font-size:34px}.hud p{display:none}
+  .score{padding:8px 12px}.score b{font-size:17px}.score #puntos{font-size:26px}#msg{font-size:13px}#retoHud strong{font-size:18px}
+  .bar{gap:8px;padding:8px}.keys{display:none}
+  button{padding:0 10px;font-size:15px}
+  .panel{gap:8px;padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){#load,.fill{transition:none}}
+/* Modo móvil (interruptor «Móvil»): en juego solo la mesa, una línea de marcador arriba y dos zonas táctiles abajo
+   (mitad izquierda y derecha: flippers) con Lanzar en medio. Sin título, vista, teclado ni ayudas. */
+#tactil{display:none}
+body.movil.jugando .hud,body.movil .keys,body.movil.jugando #grpVista,body.movil.jugando #fl,body.movil.jugando #fr,
+body.movil.jugando .score>span:first-of-type,body.movil.jugando #codigoHud,body.movil.jugando #frenesiTxt,body.movil.jugando #retoInstr{display:none}
+body.movil.jugando .score{top:max(6px,env(safe-area-inset-top));left:8px;right:8px;max-width:none;min-width:0;padding:6px 10px;text-align:left;pointer-events:none;z-index:3}
+body.movil.jugando #partida:not([hidden]){display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+body.movil.jugando .score #puntos{font-size:24px}
+body.movil.jugando .score .linea{justify-content:flex-start;font-size:13px}
+body.movil.jugando #retoHud{width:100%;margin-top:2px;padding-top:2px;display:flex;gap:8px;align-items:baseline}
+body.movil.jugando #retoHud[hidden]{display:none}
+body.movil.jugando #retoHud strong{font-size:16px;display:inline}
+body.movil.jugando #medidor{width:100%;height:4px;margin-top:4px}
+body.movil.jugando #msg{font-size:13px;margin-top:2px;width:100%}
+body.movil.jugando #tactil{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;height:42vh;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none}
+#tactil div{display:flex;align-items:flex-end;padding:0 0 max(14px,env(safe-area-inset-bottom)) 18px;color:rgba(243,231,223,.28);font-size:14px}
+#tactil div+div{justify-content:flex-end;padding-left:0;padding-right:18px}
+#tactil div.pulsada{background:linear-gradient(0deg,rgba(255,138,42,.14),transparent)}
+body.movil.jugando .bar{z-index:4;width:auto;bottom:max(10px,env(safe-area-inset-bottom));padding:6px;gap:6px;background:rgba(30,10,8,.6)}
+body.movil.jugando #launch{min-width:96px;min-height:52px;font-weight:700}
+body.movil.jugando .bar,body.movil.jugando .play{flex-wrap:nowrap}
+body.movil .esc{display:none}
+body.movil .panel{gap:8px}
+
+</style>
+<script src="build/modules-lib.js"></script>
+<script src="src/rng.js"></script>
+<script src="src/geom.js"></script>
+<script src="src/norma.js"></script>
+<script src="src/fisica.js"></script>
+<script src="src/macizos.js"></script>
+<script src="src/marco.js"></script>
+<script src="src/tramos.js"></script>
+<script src="src/ensamblar.js"></script>
+<script src="src/gen_trazados.js"></script>
+<script src="src/gen_cadenas.js"></script>
+<script src="src/gen_prueba.js"></script>
+<script src="src/gen_adornos.js"></script>
+<script src="src/generador.js"></script>
+<script src="src/juego.js"></script>
+<script src="src/retos.js"></script>
+<script src="src/reglas.js"></script>
+<script src="src/montaje.js"></script>
+<script src="src/luces.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="stage" aria-label="Mesa de pinball generada, en 3D"></div>
+
+<header class="hud">
+  <h1>Infernum</h1>
+  <p>Mesas generadas con módulos de una misma norma y física de cuerpos rígidos. Arrastra para orbitar, rueda para acercar.</p>
+</header>
+
+<aside class="score">
+  <span>Mesa</span>
+  <b id="codigoHud">—</b>
+  <div id="partida" hidden>
+    <b id="puntos">0</b>
+    <div class="linea"><span id="recordHud"></span><span id="bolaHud"></span><span id="multHud"></span></div>
+    <div id="retoHud" hidden><strong id="retoNombre"></strong><span id="retoInstr"></span><span id="retoQueda"></span></div>
+    <div class="track" id="medidor" role="progressbar" aria-label="Medidor de frenesí" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="frenesiFill"></div></div>
+    <span id="frenesiTxt">Frenesí</span>
+  </div>
+  <span id="msg" role="status" aria-live="polite">Elige el tamaño y pulsa Jugar</span>
+</aside>
+
+<section class="panel" id="previa" aria-label="Elegir mesa">
+  <h2>Elige tu mesa</h2>
+  <label for="ancho">Ancho <output id="oAncho" for="ancho">×1,00</output>
+    <input type="range" id="ancho" min="1" max="1.5" step="0.05" value="1"></label>
+  <label for="largo">Largo <output id="oLargo" for="largo">×1,00</output>
+    <input type="range" id="largo" min="1" max="1.5" step="0.05" value="1"></label>
+  <label for="semilla">Semilla <span></span>
+    <span class="fila"><input type="text" id="semilla" inputmode="numeric" autocomplete="off" placeholder="al azar"><button id="dado" aria-label="Sortear otra semilla">🎲</button></span></label>
+  <div class="codigo" id="codigo" aria-live="polite">—</div>
+  <div id="recordMesa" hidden></div>
+  <ol id="listaRetos" aria-label="Retos de la mesa" hidden></ol>
+  <div class="track" role="progressbar" aria-label="Generando la mesa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ptrack"><div class="fill" id="pfill"></div></div>
+  <small id="ptxt"></small>
+  <div class="fila"><button id="otra">Otra mesa</button><button id="jugar" class="primario">Jugar</button></div>
+  <button id="tMovil" aria-pressed="false">Modo móvil: juego a pantalla limpia</button>
+  <p class="mas" id="mas" hidden>También: <a href="modulos.html">catálogo de módulos</a> · <a href="visor.html">la mesa modelada a mano</a> · <a href="https://github.com/kenserikawa/megapinball">código</a></p>
+  <script>if (/\.github\.io$/.test(location.hostname)) document.getElementById('mas').hidden = false; // solo en la web publicada, que trae esas páginas</script>
+</section>
+
+<section class="panel" id="fin" role="dialog" aria-labelledby="finTitulo" hidden>
+  <h2 id="finTitulo" tabindex="-1">Fin de la partida</h2>
+  <div class="grande" id="finPuntos">0</div>
+  <div id="finRecord"></div>
+  <ul id="finEstrellas" aria-label="Estrellas nuevas" hidden></ul>
+  <div class="fila"><button id="otraPartida" class="primario">Otra partida</button><button id="otraMesa">Otra mesa</button></div>
+</section>
+
+<nav class="bar" id="barra" aria-label="Controles" hidden>
+  <div class="grp" role="group" aria-label="Vista" id="grpVista">
+    <span>Vista</span>
+    <button id="tGlass" aria-pressed="false">Cristal</button>
+    <button id="tBloom" aria-pressed="true">Resplandor</button>
+    <button id="tCols" aria-pressed="false">Colisionadores</button>
+    <button id="tSuaves" aria-pressed="false">Luces suaves</button>
+  </div>
+  <div class="grp play" role="group" aria-label="Juego">
+    <button id="fl" aria-label="Flipper izquierdo">◀ Flipper</button>
+    <button id="launch">Lanzar</button>
+    <button id="fr" aria-label="Flipper derecho">Flipper ▶</button>
+  </div>
+  <button id="volver">Otra mesa<span class="esc"> (Esc)</span></button>
+  <button id="tMovil2" aria-pressed="false" aria-label="Modo móvil">Móvil</button>
+  <div class="keys">Teclado: <kbd>Z</kbd>/<kbd>←</kbd>/<kbd>⇧</kbd> flipper izquierdo · <kbd>M</kbd>/<kbd>→</kbd>/<kbd>⇧</kbd> flipper derecho · <kbd>Espacio</kbd>/<kbd>↓</kbd> lanzador (mantén y suelta) · <kbd>Esc</kbd> volver</div>
+</nav>
+
+<div id="tactil" aria-hidden="true"><div data-c="izq">◀ flipper</div><div data-c="der">flipper ▶</div></div>
+
+<div id="load" role="status">
+  <div style="font:400 44px 'Pirata One',serif;color:var(--gold)">Infernum</div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <small id="loadTxt">Cargando…</small>
+</div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const PB = window.PB = window.PB || {};
+PB.pagina = { estado: 'cargando' };
+const loadTxt = $('loadTxt'), fillCarga = $('fill');
+const parar = txt => { loadTxt.textContent = txt; PB.pagina.estado = 'error'; };
+
+if (!window.PINBALL_MODULES || !PB.generador || !PB.montaje) {
+  parar('No se encuentra la biblioteca de módulos: ejecuta python3 tools/build_modules.py');
+} else {
+  try { await arrancar(); } catch (e) { parar('No se pudo preparar la mesa: ' + (e && e.message || e)); console.error(e); }
+}
+
+async function arrancar() {
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+  const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+  const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+  const { OutputPass } = await import('three/addons/postprocessing/OutputPass.js');
+  const BIB = window.PINBALL_MODULES.modulos, M3 = PB.montaje, RAD = Math.PI / 180;
+  const T = (x, y, z = 0) => M3.aThree(THREE, [x, y, z]);
+
+  // ---------- escena (como index.html, adaptada al tamaño de la mesa)
+  const stage = $('stage');
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.9;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.append(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x120707);
+  scene.fog = new THREE.Fog(0x120707, 4, 10);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.5;
+
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 30);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.minDistance = 0.2; controls.maxDistance = 5;
+  controls.maxPolarAngle = Math.PI * 0.62;
+
+  scene.add(new THREE.HemisphereLight(0xffb08a, 0x1a0606, 0.45));
+  const key = new THREE.DirectionalLight(0xfff0e0, 1.2);
+  key.castShadow = true;
+  Object.assign(key.shadow.camera, { left: -1.2, right: 1.2, top: 1.2, bottom: -1.2, near: 0.5, far: 5 });
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
+  scene.add(key, key.target);
+  const pr = new THREE.PointLight(0xff3010, 1.5), pv = new THREE.PointLight(0x7a4dff, 1.1);
+  scene.add(pr, pv);
+  const suelo = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshStandardMaterial({ color: 0x1a0a0a, roughness: 0.85 }));
+  suelo.rotation.x = -Math.PI / 2; suelo.position.y = -1.045; suelo.receiveShadow = true;
+  scene.add(suelo);
+
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.4, 1.5);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); composer.setSize(w, h);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  // ---------- GLB de los módulos (van en base64 dentro de build/modules-lib.js)
+  const gltfs = {}, geoModulos = new Set(), cargador = new GLTFLoader();
+  const ids = Object.keys(BIB);
+  for (let i = 0; i < ids.length; i++) {
+    loadTxt.textContent = `Cargando el módulo ${ids[i]}…`;
+    fillCarga.style.width = (100 * i / ids.length) + '%';
+    const b = atob(BIB[ids[i]].glb), u = new Uint8Array(b.length);
+    for (let k = 0; k < b.length; k++) u[k] = b.charCodeAt(k);
+    const g = await cargador.parseAsync(u.buffer, '');
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      geoModulos.add(o.geometry);
+      if (o.material.transparent) o.material.depthWrite = false;
+    });
+    gltfs[ids[i]] = g.scene;
+  }
+  fillCarga.style.width = '100%';
+
+  // ---------- cámaras ajustadas a marco.medidas
+  let vistaActual = 'top';
+  function vistas(md) {
+    const L = md.largo, yc = (md.ymin + md.ymax) / 2, tan = Math.tan(camera.fov * RAD / 2);
+    const h = Math.max((L / 2 + 0.08) / tan, (md.ancho / 2 + 0.08) / (tan * camera.aspect));
+    return {
+      top: [T(md.xc, yc - 0.001, h), T(md.xc, yc, 0)],
+      player: [T(md.xc, md.ymin - 0.52 * L, 0.66 * L), T(md.xc, md.ymin + 0.30 * L, -0.06)],
+    };
+  }
+  let camAnim = null;
+  function verVista(k, instantanea) {
+    vistaActual = k;
+    const [p, t] = vistas(juego.ensamblado.marco.medidas)[k];
+    const s = k === 'player' ? Math.max(1, 1.15 / camera.aspect) : 1;
+    const a = t.clone().add(p.clone().sub(t).multiplyScalar(s));
+    if (instantanea) { camera.position.copy(a); controls.target.copy(t); controls.update(); camAnim = null; return; }
+    camAnim = { p0: camera.position.clone(), t0: controls.target.clone(), p1: a, t1: t, u: 0 };
+  }
+  function luces(md) {
+    const c = T(md.xc, (md.ymin + md.ymax) / 2);
+    key.position.copy(c).add(new THREE.Vector3(0.7, 2.3, 1.1)); key.target.position.copy(c);
+    pr.position.copy(c).add(new THREE.Vector3(-1.7, 0.1, -0.5)); pv.position.copy(c).add(new THREE.Vector3(1.7, 0, 1.5));
+  }
+
+  // ---------- estado de la página
+  let modo = 'previa', mesa = null, juego = null, esc = null, depu = null, genId = 0;
+  // la partida: plan de la mesa (retos), reglas (puntos, bolas, retos) y luces que siguen su estado
+  let plan = null, reglas = null, luz = null, desfase = 0, tReglas = 0, nuevoRecord = false, finalAlEmpezar = false, suaves = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const almacen = PB.reglas.almacenNavegador(), EN_ESPERA = { fase: 'espera' };
+  const opciones = { cristal: false, colisionadores: false };
+  const msg = $('msg');
+  const fmt = v => '×' + (+v).toFixed(2).replace('.', ',');
+  const num = n => Math.round(n).toLocaleString('es-ES');
+  const FINAL = 'Las puertas del infierno';
+  // lo que guarda el almacén de esta mesa, leído con las mismas cautelas que reglas (nulo, JSON roto, ids que ya no existen)
+  function guardadoMesa() {
+    const g = { record: 0, estrellas: [], final: false };
+    try {
+      const txt = almacen.leer(PB.reglas.clave(mesa)), o = txt && JSON.parse(txt), ids = new Set(plan.retos.map(x => x.id));
+      if (o && typeof o === 'object') {
+        if (typeof o.record === 'number' && Number.isFinite(o.record) && o.record > 0) g.record = o.record;
+        if (Array.isArray(o.estrellas)) g.estrellas = o.estrellas.filter(id => typeof id === 'string' && ids.has(id));
+        g.final = o.final === true;
+      }
+    } catch (e) { /* se muestra como mesa sin estrenar */ }
+    return g;
+  }
+  // menú: récord, estrellas (n = retos + el modo final) y la lista de retos; sin retos (mesa mínima) solo el récord
+  function pintarMenu() {
+    if (!mesa || !plan) return;
+    const g = guardadoMesa(), retos = plan.retos, n = retos.length ? retos.length + 1 : 0;
+    $('recordMesa').hidden = false;
+    $('recordMesa').textContent = 'Récord: ' + num(g.record) + (n ? ` · ★ ${g.estrellas.length + (g.final ? 1 : 0)}/${n}` : '');
+    const lista = $('listaRetos');
+    lista.replaceChildren();
+    lista.hidden = !n;
+    const fila = (hecho, nombre) => {
+      const li = document.createElement('li');
+      li.textContent = (hecho ? '★ ' : '☆ ') + nombre;
+      if (hecho) li.className = 'hecho';
+      lista.append(li);
+    };
+    for (const r of retos) fila(g.estrellas.includes(r.id), r.nombre);
+    if (n) fila(g.final, FINAL);
+  }
+
+  // marcador: solo se escribe en el DOM lo que cambia
+  const puesto = new Map();
+  function poner(id, txt) {
+    if (puesto.get(id) === txt) return;
+    puesto.set(id, txt);
+    $(id).textContent = txt;
+  }
+  function pintarMarcador(e) {
+    poner('puntos', num(e.puntos));
+    poner('recordHud', 'Récord: ' + num(Math.max(e.record, e.puntos)));
+    poner('bolaHud', `Bola ${e.bola}/${e.bolas}`);
+    poner('multHud', '×' + e.multiplicador);
+    const r = e.reto, f = e.final;
+    const bloque = r ? { n: r.nombre, i: r.instruccion, s: r.presentando ? '' : Math.ceil(r.queda) + ' s' }
+      : f ? { n: FINAL, i: `Acierta todos los tiros: ${f.acertados.length}/${new Set(plan.tiros.map(t => t.instancia)).size}`, s: f.activo ? Math.ceil(f.queda) + ' s' : '' } : null;
+    $('retoHud').hidden = !bloque;
+    if (bloque) { poner('retoNombre', bloque.n); poner('retoInstr', bloque.i); poner('retoQueda', bloque.s); }
+    const fr = e.frenesi, pc = Math.round(fr.medidor * 100);
+    $('frenesiFill').style.width = pc + '%';
+    $('medidor').classList.toggle('activo', fr.activo);
+    $('medidor').setAttribute('aria-valuenow', pc);
+    poner('frenesiTxt', fr.activo ? `¡FRENESÍ! ${Math.ceil(fr.queda)} s` : 'Frenesí');
+  }
+
+  function liberar(grupo) {
+    grupo.traverse(o => {
+      if (o.geometry && !geoModulos.has(o.geometry)) o.geometry.dispose();
+      if (o.material && o.material.map) o.material.map.dispose();
+    });
+  }
+  function depuracionMesa() {
+    const ens = juego.ensamblado, g = new THREE.Group();
+    g.add(M3.depuracion(THREE, ens.marco.colisionadores, [], null, 0));
+    for (const c of Object.values(ens.colocados)) g.add(M3.depuracion(THREE, c.colisionadores, c.puertos, c.huella, c.margen, c.macizos));
+    for (const t of mesa.tramos || []) g.add(M3.depuracion(THREE, PB.tramos.colisionadores(t), [], null, 0));
+    return g;
+  }
+  function ponerDepuracion() {
+    if (depu) { scene.remove(depu); liberar(depu); depu = null; }
+    if (opciones.colisionadores && juego) { depu = depuracionMesa(); scene.add(depu); }
+  }
+  function montar(m) {
+    if (luz) { luz.liberar(); luz = null; }
+    if (esc) { scene.remove(esc.grupo); liberar(esc.grupo); }
+    mesa = m;
+    juego = PB.juego.crear(m, BIB, { partida: true });
+    juego.alEvento(alEvento);
+    plan = PB.retos.preparar(m, BIB);
+    reglas = PB.reglas.crear({ mesa: m, plan, almacen });
+    reglas.alEvento(alEventoReglas);
+    esc = M3.escena(THREE, m, juego.ensamblado, gltfs, BIB);
+    luz = PB.luces.crear(THREE, { esc, disposicion: PB.luces.disposicion(m, juego.ensamblado, plan), plan, suaves });
+    giros.clear();
+    desfase = 0; tReglas = 0;
+    $('fin').hidden = true;
+    pintarMenu();
+    esc.cristal.visible = opciones.cristal;
+    scene.add(esc.grupo);
+    ponerDepuracion();
+    luces(juego.ensamblado.marco.medidas);
+    verVista(modo === 'juego' ? 'player' : 'top', true);
+    $('codigo').textContent = m.codigo + (m.minima ? ' (mínima)' : '');
+    $('codigoHud').textContent = m.codigo;
+    $('semilla').value = String(m.semilla);
+  }
+
+  function progreso(f, txt) {
+    $('pfill').style.width = (100 * f).toFixed(0) + '%';
+    $('ptrack').setAttribute('aria-valuenow', (100 * f).toFixed(0));
+    $('ptxt').textContent = txt || '';
+  }
+  async function regenerar() {
+    const id = ++genId;
+    const fx = +$('ancho').value, fy = +$('largo').value;
+    const txt = $('semilla').value.trim();
+    const semilla = txt === '' ? String(1 + Math.floor(Math.random() * 999999)) : txt;
+    $('semilla').value = semilla;
+    $('jugar').disabled = true;
+    progreso(0, 'Generando…');
+    const m = await PB.generador.generar({ fx, fy, semilla, biblioteca: BIB, alProgreso: (f, t) => { if (id === genId) progreso(f, t); } });
+    if (id !== genId) return null;
+    montar(m);
+    progreso(1, m.minima ? 'No salió ninguna mesa con tiros: esta es la mínima' : `Probada: ${m.tiros.length} tiros, ${m.instancias.length - 1} módulos`);
+    $('jugar').disabled = false;
+    return m;
+  }
+
+  // ---------- eventos del juego: a las reglas (puntos) y a las luces; aquí, avisos, destellos y animaciones.
+  // Las tapas de los bumpers (anim_cap) las anima luces.js (ciclo y destello al golpe): aquí no se destellan.
+  const NOMBRES = { rampa_entrada: 'Rampa', orbita_entrada: 'Órbita', diana: 'Diana', diana_suelta: 'Diana', bumper: '¡Bumper!', bumper_caldero: '¡Caldero!', sling_lateral: '¡Tirachinas!' };
+  const BRASA = new THREE.Color(0xff8a2a), destellos = new Map();
+  const giros = new Map();   // chapa de spinner → { desde, hasta, u }: vueltas que le quedan por dar
+  const T_GIRO = 0.6, VEL_PALETA = 10;   // s que tarda un spinner en dar sus vueltas; rad/s de la paleta del desvío
+  const moduloDe = id => (mesa.instancias.find(i => i.id === id) || {}).modulo;
+  function destellar(instancia, nodo) {
+    const n = esc && esc.animados[instancia] && esc.animados[instancia][nodo];
+    if (n) for (const e of esc.materiales.get(n) || []) destellos.set(e, 0.3);
+  }
+  // giro: la chapa da ev.vueltas vueltas más en T_GIRO s, en el sentido en que va la bola (+Y local: por donde sale)
+  function girar(ev) {
+    const o = esc && esc.spinners[ev.instancia + ':' + ev.nodo];
+    if (!o) return;
+    const g = (mesa.instancias.find(i => i.id === ev.instancia).giro || 0) * RAD, v = juego.mundo.bola.v;
+    const sentido = -Math.sin(g) * v[0] + Math.cos(g) * v[1] < 0 ? -1 : 1, antes = giros.get(o);
+    giros.set(o, { desde: o.rotation.x, hasta: (antes ? antes.hasta : o.rotation.x) + sentido * ev.vueltas * 2 * Math.PI, u: 0 });
+  }
+  function alEvento(ev) {
+    if (luz) luz.evento(ev);
+    const mod = moduloDe(ev.instancia), rodillo = mod === 'calles_superiores' && /^rodillo_(\d+)$/.exec(ev.nodo || '');
+    if (ev.tipo === 'golpe') {
+      if (ev.nodo !== 'anim_cap') destellar(ev.instancia, ev.nodo);
+      if (NOMBRES[mod]) msg.textContent = NOMBRES[mod];
+    } else if (ev.tipo === 'paso' && rodillo) { destellar(ev.instancia, 'anim_' + ev.nodo); msg.textContent = 'Calle ' + (+rodillo[1] + 1); }
+    else if (ev.tipo === 'paso' && NOMBRES[mod] && mod !== 'diana') msg.textContent = NOMBRES[mod];
+    else if (ev.tipo === 'giro') { girar(ev); msg.textContent = `¡Spinner! ×${ev.vueltas}`; }
+    else if (ev.tipo === 'cambio') msg.textContent = 'Desvío';
+    else if (ev.tipo === 'captura') { if (mod === 'portal') msg.textContent = 'Portal'; else if (mod === 'scoop_calavera') msg.textContent = 'La calavera te atrapa…'; else if (mod === 'cripta') { destellar(ev.instancia, 'anim_puerta'); msg.textContent = 'La cripta te traga…'; } else if (mod === 'bloqueo_elevado') msg.textContent = 'Bola retenida en lo alto…'; }
+    else if (ev.tipo === 'expulsion') msg.textContent = mod === 'boca_monstruo' ? '¡El monstruo te escupe!' : '…y te escupe';
+    else if (ev.tipo === 'caida' || ev.tipo === 'perdida') msg.textContent = 'Bola perdida';
+    else if (ev.tipo === 'atasco') msg.textContent = 'Bola atascada: vuelve al lanzador';
+    else if (ev.tipo === 'reposicion') msg.textContent = 'Mantén Lanzar (o Espacio) y suelta';
+    // al final: los avisos de las reglas (reto hecho, multiplicador…) mandan sobre los de la física. `desfase` es 0 salvo
+    // en depurarTiro, que crea un juego nuevo por intento (su t empieza en 0) y así no hace retroceder el tiempo de las reglas
+    if (reglas) reglas.eventos([desfase ? Object.assign({}, ev, { t: ev.t + desfase }) : ev]);
+  }
+  // eventos de las reglas: avisos, fin de partida y luces
+  const AVISOS = {
+    reto_inicio: e => `Reto: ${e.nombre}`,
+    reto_hecho: e => `¡Reto completado! +${num(e.puntos)}`,
+    reto_fallo: () => 'Reto fallido',
+    frenesi: e => (e.activo ? '¡FRENESÍ!' : null),
+    multiplicador: e => `Multiplicador ×${e.valor}`,
+    bola_extra: () => '¡Bola extra!',
+    bola_salvada: () => 'Bola salvada',
+    bola_perdida: () => 'Bola perdida',
+    record: () => '¡Nuevo récord!',
+    altar_final: () => '¡Las puertas del infierno esperan! Vuelve al altar',
+    final_inicio: () => '¡Las puertas del infierno!',
+    jackpot: e => `Jackpot +${num(e.puntos)}`,
+    super_jackpot: () => '¡SÚPER JACKPOT!',
+    cerrojo: e => `¡Bola presa! +${num(e.puntos)}`,
+  };
+  function alEventoReglas(evR) {
+    tReglas = Math.max(tReglas, evR.t || 0);
+    if (luz) luz.evento(evR);
+    const aviso = AVISOS[evR.tipo] && AVISOS[evR.tipo](evR);
+    if (aviso) msg.textContent = aviso;
+    if (evR.tipo === 'record') nuevoRecord = true;
+    if (evR.tipo === 'fin_partida') { juego.terminar(); mostrarFin(); }
+  }
+  // fin de partida: puntos, récord (destacado si es nuevo) y las estrellas ganadas en esta partida
+  function mostrarFin() {
+    const e = reglas.estado, nombres = new Map(plan.retos.map(r => [r.id, r.nombre]));
+    soltarTodo();
+    poner('puntos', num(e.puntos));
+    $('finPuntos').textContent = num(e.puntos);
+    const rec = $('finRecord');
+    rec.textContent = 'Récord: ' + num(e.record) + (nuevoRecord ? ' · ¡Nuevo!' : '');
+    rec.classList.toggle('nuevo', nuevoRecord);
+    const estrellas = e.nuevasEstrellas.map(id => nombres.get(id) || id);
+    if (e.estrellaFinal && !finalAlEmpezar) estrellas.push(FINAL);   // la del modo final no va en nuevasEstrellas
+    const ul = $('finEstrellas');
+    ul.replaceChildren(...estrellas.map(n => Object.assign(document.createElement('li'), { textContent: '★ ' + n })));
+    ul.hidden = !estrellas.length;
+    $('fin').hidden = false;
+    // el foco va al título, no a «Otra partida»: un Espacio de costumbre (lanzar) no empieza otra sin ver el resultado
+    $('finTitulo').focus();
+  }
+
+  // ---------- modos
+  function jugar() {
+    if (!juego) return;
+    // partida nueva: si la bola no espera en el lanzador (partida acabada o a medias), vuelve a él
+    if (juego.estado !== 'lanzador') { soltarTodo(); juego.reiniciar(); }
+    empezarPartida();
+    modo = 'juego';
+    $('previa').hidden = true; $('barra').hidden = false; $('partida').hidden = false;
+    document.body.classList.add('jugando');
+    msg.textContent = 'Mantén Lanzar (o Espacio) y suelta para sacar la bola';
+    verVista('player');
+  }
+  function empezarPartida() {
+    reglas.empezar();
+    nuevoRecord = false; finalAlEmpezar = reglas.estado.estrellaFinal;
+    $('fin').hidden = true;
+  }
+  // «Otra partida»: la misma mesa. Se sueltan los mandos (reiniciar no suelta un lanzador sujeto) antes de reponer la bola
+  function otraPartida() {
+    soltarTodo();
+    juego.reiniciar();
+    empezarPartida();
+    msg.textContent = 'Mantén Lanzar (o Espacio) y suelta para sacar la bola';
+  }
+  function volver() {
+    modo = 'previa';
+    soltarTodo();
+    $('fin').hidden = true; $('partida').hidden = true;
+    pintarMenu();
+    $('previa').hidden = false; $('barra').hidden = true;
+    document.body.classList.remove('jugando');
+    msg.textContent = 'Elige el tamaño y pulsa Jugar';
+    verVista('top');
+  }
+
+  // ---------- mandos
+  for (const [id, out] of [['ancho', 'oAncho'], ['largo', 'oLargo']]) {
+    const r = $(id);
+    r.addEventListener('input', () => { $(out).textContent = fmt(r.value); });
+    r.addEventListener('change', () => regenerar());
+  }
+  $('semilla').addEventListener('change', () => regenerar());
+  $('dado').onclick = () => { $('semilla').value = ''; regenerar(); };
+  $('otra').onclick = () => { $('semilla').value = ''; regenerar(); };
+  $('jugar').onclick = jugar;
+  $('volver').onclick = volver;
+  $('otraPartida').onclick = otraPartida;
+  $('otraMesa').onclick = volver;
+  const conmutar = (id, fn) => { const b = $(id); b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); fn(on); }; };
+  conmutar('tGlass', on => { opciones.cristal = on; if (esc) esc.cristal.visible = on; });
+  conmutar('tBloom', on => { bloom.enabled = on; });
+  conmutar('tCols', on => { opciones.colisionadores = on; ponerDepuracion(); });
+  $('tSuaves').setAttribute('aria-pressed', suaves);   // por defecto, si el sistema pide menos movimiento
+  conmutar('tSuaves', on => { suaves = on; if (luz) luz.suaves(on); });   // las mesas siguientes nacen ya con este valor
+  // cada pulsación de un flipper llega también a las reglas (rota las calles encendidas)
+  function pulsar(c) {
+    juego.pulsar(c, true);
+    if (c !== 'lanzar') reglas.mando(c);
+  }
+  const TECLAS = { KeyZ: 'izq', ArrowLeft: 'izq', ShiftLeft: 'izq', KeyM: 'der', ArrowRight: 'der', ShiftRight: 'der', Space: 'lanzar', ArrowDown: 'lanzar' };
+  addEventListener('keydown', e => {
+    if (modo !== 'juego') return;
+    if (e.code === 'Escape') { volver(); return; }
+    if (!$('fin').hidden) return;   // en la pantalla de fin, Espacio y flechas son de los botones
+    const c = TECLAS[e.code];
+    if (!c) return;
+    e.preventDefault();
+    if (!e.repeat) { pulsar(c); if (c === 'lanzar') $('launch').classList.add('armed'); }
+  });
+  addEventListener('keyup', e => {
+    const c = TECLAS[e.code];
+    if (!c || modo !== 'juego') return;
+    juego.pulsar(c, false);
+    if (c === 'lanzar') $('launch').classList.remove('armed');
+  });
+  // al perder el foco (otra ventana, otra pestaña) no llega el keyup: se sueltan todos los mandos
+  function soltarTodo() {
+    if (!juego) return;
+    for (const c of ['izq', 'der', 'lanzar']) juego.pulsar(c, false);
+    $('launch').classList.remove('armed');
+  }
+  addEventListener('blur', soltarTodo);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) soltarTodo(); });
+  // Modo móvil: se recuerda en este navegador; la primera vez, encendido si la pantalla es táctil.
+  const CLAVE_MOVIL = 'infernum:movil';
+  let movil = matchMedia('(pointer: coarse)').matches;
+  try { const v = localStorage.getItem(CLAVE_MOVIL); if (v !== null) movil = v === '1'; } catch (e) { /* sin almacén */ }
+  function ponerMovil(on) {
+    movil = on;
+    document.body.classList.toggle('movil', on);
+    for (const id of ['tMovil', 'tMovil2']) $(id).setAttribute('aria-pressed', on);
+    try { localStorage.setItem(CLAVE_MOVIL, on ? '1' : '0'); } catch (e) { /* se juega igual */ }
+    if (modo === 'juego' && juego) verVista('player');
+  }
+  for (const id of ['tMovil', 'tMovil2']) $(id).onclick = () => ponerMovil(!movil);
+  ponerMovil(movil);
+  // zonas táctiles: cada dedo, su flipper, mientras esté apoyado
+  for (const z of $('tactil').children) {
+    const c = z.dataset.c, dedos = new Set();
+    z.addEventListener('pointerdown', e => { e.preventDefault(); try { z.setPointerCapture(e.pointerId); } catch (x) { /* puntero ya suelto */ } if (!dedos.size && modo === 'juego') pulsar(c); dedos.add(e.pointerId); z.classList.add('pulsada'); });
+    const fin = e => { if (!dedos.delete(e.pointerId) || dedos.size) return; z.classList.remove('pulsada'); if (juego) juego.pulsar(c, false); };
+    z.addEventListener('pointerup', fin); z.addEventListener('pointercancel', fin);
+  }
+  for (const [id, c] of [['fl', 'izq'], ['fr', 'der'], ['launch', 'lanzar']]) {
+    const b = $(id);
+    b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); pulsar(c); if (c === 'lanzar') b.classList.add('armed'); });
+    const fin = () => { juego.pulsar(c, false); if (c === 'lanzar') b.classList.remove('armed'); };
+    b.addEventListener('pointerup', fin); b.addEventListener('pointercancel', fin);
+  }
+
+  // ---------- bucle
+  let ultimo = performance.now();
+  const aux = new THREE.Vector3(), ARRIBA = new THREE.Vector3(0, 1, 0), mira = new THREE.Quaternion();
+  function fotograma(t) {
+    requestAnimationFrame(fotograma);
+    const dtReal = Math.max((t - ultimo) / 1000, 0), dt = Math.min(dtReal, 0.05); ultimo = t;
+    if (juego && modo === 'juego') {
+      juego.avanzar(dt); reglas.avanzar(juego.mundo.t + desfase);
+      tReglas = Math.max(tReglas, juego.mundo.t + desfase);
+      pintarMarcador(reglas.estado);
+    }
+    // en la pantalla previa, las luces de una mesa en espera; con la bola en el lanzador, casi en reposo
+    if (luz) luz.actualizar(dtReal, modo === 'juego' ? reglas.estado : EN_ESPERA, juego.estado);
+    if (esc && juego) {
+      const b = juego.mundo.bola;
+      esc.bola.visible = b.activa;
+      esc.bola.position.copy(M3.aThree(THREE, b.p));
+      for (const f of Object.values(juego.ensamblado.flippers)) if (esc.flippers[f.clave]) esc.flippers[f.clave].rotation.y = (f.angulo - f.reposo) * RAD;
+      esc.embolo.position.z = 0.035 * juego.tension;
+      // la paleta de cada desvío va hacia el ángulo de su posición (la física la cambia con «cambio»)
+      for (const [id, p] of Object.entries(esc.paletas)) {
+        const d = juego.mundo.desvios[id];
+        if (!d) continue;
+        const o = p.objeto, falta = p[d.posicion] - o.rotation.y, paso = VEL_PALETA * dtReal;
+        o.rotation.y = Math.abs(falta) <= paso ? p[d.posicion] : o.rotation.y + Math.sign(falta) * paso;
+      }
+      // el ojo inclina el iris (arriba del nodo) hacia la bola sin mirar por debajo del horizonte, como el de
+      // index.html; se calcula en el espacio del módulo, así vale también reflejado
+      if (b.activa) for (const o of esc.ojos) {
+        o.parent.worldToLocal(esc.grupo.localToWorld(aux.copy(esc.bola.position))).sub(o.position);
+        aux.y = Math.max(aux.y, 0.35 * aux.length());
+        o.quaternion.slerp(mira.setFromUnitVectors(ARRIBA, aux.normalize()), 1 - Math.pow(0.002, dtReal));
+      }
+    }
+    for (const [o, g] of giros) {
+      g.u = Math.min(1, g.u + dtReal / T_GIRO);
+      o.rotation.x = g.desde + (g.hasta - g.desde) * (1 - (1 - g.u) * (1 - g.u));
+      if (g.u >= 1) giros.delete(o);
+    }
+    for (const [e, r] of destellos) {
+      const k = Math.max(0, r - dt), f = k / 0.3;
+      if (e.mt.emissive) { e.mt.emissive.copy(e.emisivo || BRASA).lerp(BRASA, f); e.mt.emissiveIntensity = e.intensidad + 3 * f; }
+      if (k <= 0) destellos.delete(e); else destellos.set(e, k);
+    }
+    if (camAnim) {
+      // tiempo real, no el recortado de la física: con fotogramas lentos (renderizado por software) la cámara tarda 0,8 s igualmente
+      camAnim.u = Math.min(1, camAnim.u + dtReal / 0.8);
+      const s = camAnim.u * camAnim.u * (3 - 2 * camAnim.u);
+      camera.position.lerpVectors(camAnim.p0, camAnim.p1, s); controls.target.lerpVectors(camAnim.t0, camAnim.t1, s);
+      if (camAnim.u >= 1) camAnim = null;
+    }
+    controls.update();
+    if (bloom.enabled) composer.render(); else renderer.render(scene, camera);
+  }
+
+  // ---------- para las pruebas
+  // depurarTiro(k): repite el tiro k de generador.probar con el mismo criterio (PB.genPrueba.tiro: sigue
+  // cada cadena del tiro, en disparos seguidos si pasa por un desvío), cada intento en un juego nuevo de la
+  // misma mesa. Devuelve los eventos del último intento de cada disparo, con `cadenas: [{ rama, ok }]` y `ok`.
+  // Sus eventos pasan por alEvento: llegan también a las reglas y a las luces.
+  function depurarTiro(k) {
+    if (!mesa.tiros[k]) return Promise.reject(new Error('la mesa no tiene el tiro ' + k));
+    const preparar = () => {
+      desfase = tReglas;   // cada intento es un juego nuevo con t = 0: las reglas siguen su propio tiempo, que solo crece
+      juego = PB.juego.crear(mesa, BIB);
+      juego.alEvento(alEvento);
+      juego.mundo.quitarBola();
+      for (const fl of Object.values(juego.ensamblado.flippers)) fl.pulsar(false);
+      for (let i = 0; i < 20; i++) juego.avanzar(0.01);
+      const j = juego;
+      return { e: j.ensamblado, avanzar: dt => j.avanzar(dt) };
+    };
+    const r = PB.genPrueba.tiro(mesa, k, preparar, true);
+    return Promise.resolve(Object.assign(r.eventos, { cadenas: r.cadenas, ok: r.ok }));
+  }
+  // defineProperties (no Object.assign, que copiaría el valor de los getters en este momento)
+  Object.defineProperties(PB.pagina, Object.getOwnPropertyDescriptors({
+    generar: async ({ fx, fy, semilla }) => {
+      if (fx !== undefined) { $('ancho').value = fx; $('oAncho').textContent = fmt($('ancho').value); }
+      if (fy !== undefined) { $('largo').value = fy; $('oLargo').textContent = fmt($('largo').value); }
+      $('semilla').value = semilla === undefined || semilla === null ? '' : String(semilla);
+      return regenerar();
+    },
+    jugar, volver, otraPartida, depurarTiro,
+    get mesa() { return mesa; },
+    get escena() { return esc; },
+    get depuracion() { return depu; },
+    get animandoCamara() { return !!camAnim; },
+    get camara() { return { pos: camera.position.toArray(), objetivo: controls.target.toArray(), vista: vistaActual }; },
+    get juego() { return juego; },
+    get reglas() { return reglas; },
+    get plan() { return plan; },
+    get luces() { return luz; },
+  }));
+
+  requestAnimationFrame(fotograma);
+  loadTxt.textContent = 'Generando la primera mesa…';
+  $('semilla').value = '';
+  await regenerar();
+  $('load').classList.add('done');
+  PB.pagina.estado = 'lista';
+}
+</script>
+</body>
+</html>

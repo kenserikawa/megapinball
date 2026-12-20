@@ -1,0 +1,311 @@
+# ============================================================================
+#  NEBULA DRIFT  -  mesa de pinball de temática espacial modelada con Sculta
+#  Ejes: Z arriba, +Y = fondo de la mesa, -Y = lado del jugador. Unidades: m.
+#  La superficie del playfield está en z = 0. Zona de juego principal centrada
+#  en x = 0; el carril del lanzador queda a la derecha (x 0.246 .. 0.284).
+# ============================================================================
+
+# ---------------------------------------------------------------- helpers ---
+# Muro recto de extremos redondeados entre dos puntos del plano.
+def seg(x1, y1, x2, y2, t=0.008, h=0.04, z=0) = union([box(sqrt((x2-x1)*(x2-x1) + (y2-y1)*(y2-y1)), t, h, z0=z) | rot(0, 0, atan2(y2-y1, x2-x1) * 180 / pi) | move((x1+x2)/2, (y1+y2)/2, 0), cyl(t/2, h, segs=16, at=(x1, y1, 0), z0=z), cyl(t/2, h, segs=16, at=(x2, y2, 0), z0=z)])
+
+# Polígono de sector anular (arco con grosor) para muros curvos.
+def sector(cx, cy, ro, ri, a0, a1, n) = [(cx + (ri + (ro - ri) * clamp(n - i, 0, 1)) * cos((a0 + (a1 - a0) * min(i, 2 * n - 1 - i) / (n - 1)) * pi / 180), cy + (ri + (ro - ri) * clamp(n - i, 0, 1)) * sin((a0 + (a1 - a0) * min(i, 2 * n - 1 - i) / (n - 1)) * pi / 180)) for i in range(2 * n)]
+
+# Estrella de n puntas (polígono 2D) centrada en (cx, cy).
+def star(cx, cy, ro, ri, n) = [(cx + (ro + (ri - ro) * (i % 2)) * cos((90 + 180 * i / n) * pi / 180), cy + (ro + (ri - ro) * (i % 2)) * sin((90 + 180 * i / n) * pi / 180)) for i in range(2 * n)]
+
+# Flipper apuntando a +X con el pivote en el origen (r0 pivote, r1 punta).
+def flip(L, r0, r1, za, zb) = union([cyl(r0, zb - za, segs=32, z0=za), cyl(r1, zb - za, segs=24, at=(L, 0, 0), z0=za), extrude2d([(0, -r0), (L, -r1), (L, r1), (0, r0)], za, zb)])
+
+# Mancha orgánica (nebulosa): radio modulado por armónicos.
+def blob(cx, cy, R, p, n=56) = [(cx + R * (1 + 0.22 * sin(6 * pi * i / n + p) + 0.12 * sin(10 * pi * i / n + 2 * p)) * cos(2 * pi * i / n), cy + 1.25 * R * (1 + 0.22 * sin(6 * pi * i / n + p) + 0.12 * sin(10 * pi * i / n + 2 * p)) * sin(2 * pi * i / n)) for i in range(n)]
+
+# Flecha (chevron) de inserto luminoso apuntando a +Y.
+def chevron(x, y, s=1.0, z=0.0012) = extrude2d([(x, y + 0.018 * s), (x - 0.014 * s, y), (x - 0.008 * s, y), (x, y + 0.010 * s), (x + 0.008 * s, y), (x + 0.014 * s, y)], 0, z)
+
+# ------------------------------------------------------------- cabinet ------
+cabinet = box(0.62, 1.30, 0.40, at=(0.024, 0.04, 0), z0=-0.30)
+  | bevel(vertical, 0.012, segs=2)
+  | cut(box(0.56, 1.16, 0.6, at=(0.024, 0, 0), z0=-0.02))
+  | mat("cabinet_black", color=(0.10, 0.06, 0.16), metallic=0.25, roughness=0.45)
+
+side_art = [box(0.004, 1.10, 0.06, at=(-0.287, 0.04, 0), z0=-0.12), box(0.004, 1.10, 0.06, at=(0.335, 0.04, 0), z0=-0.12)]
+  | mat("side_magenta", color=(0.95, 0.18, 0.62), metallic=0.3, roughness=0.35, emissive=(0.95, 0.18, 0.62), emissive_strength=0.4)
+
+side_art2 = [box(0.004, 0.90, 0.018, at=(-0.287, 0.0, 0), z0=-0.165), box(0.004, 0.90, 0.018, at=(0.335, 0.0, 0), z0=-0.165)]
+  | mat("side_cyan", color=(0.15, 0.85, 1.0), metallic=0.3, roughness=0.35, emissive=(0.15, 0.85, 1.0), emissive_strength=0.4)
+
+rails = [box(0.034, 1.30, 0.010, at=(-0.273, 0.04, 0), z0=0.10), box(0.034, 1.30, 0.010, at=(0.321, 0.04, 0), z0=0.10)]
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+lockdown = box(0.62, 0.05, 0.016, at=(0.024, -0.595, 0), z0=0.10)
+  | bevel(all, 0.004)
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+legs = box(0.05, 0.05, 0.72, z0=-1.02, at=[(-0.255, -0.58, 0), (0.303, -0.58, 0), (-0.255, 0.66, 0), (0.303, 0.66, 0)])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+feet = cyl(0.022, 0.025, segs=24, z0=-1.045, at=[(-0.255, -0.58, 0), (0.303, -0.58, 0), (-0.255, 0.66, 0), (0.303, 0.66, 0)])
+  | mat("rubber_black", color=(0.05, 0.05, 0.06), roughness=0.8)
+
+coin_door = box(0.20, 0.012, 0.15, at=(0.024, -0.613, 0), z0=-0.24)
+  | bevel(all, 0.003)
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+coin_slots = box(0.035, 0.006, 0.045, at=[(-0.015, -0.620, 0), (0.063, -0.620, 0)], z0=-0.17)
+  | mat("coin_glow", color=(1.0, 0.45, 0.1), emissive=(1.0, 0.45, 0.1), emissive_strength=2.0)
+
+start_button = cyl(0.012, 0.012, axis=y, at=(0.25, -0.616, 0.055))
+  | mat("start_green", color=(0.3, 1.0, 0.45), emissive=(0.3, 1.0, 0.45), emissive_strength=2.0)
+
+flipper_buttons = cyl(0.013, 0.012, axis=x, at=[(-0.290, -0.50, 0.05), (0.338, -0.50, 0.05)])
+  | mat("button_red", color=(1.0, 0.15, 0.2), emissive=(1.0, 0.15, 0.2), emissive_strength=1.2)
+
+# ------------------------------------------------------------ backbox -------
+backbox = box(0.62, 0.125, 0.55, at=(0.024, 0.6275, 0), z0=0.10)
+  | bevel(vertical, 0.01, segs=2)
+  | mat("cabinet_black", color=(0.10, 0.06, 0.16), metallic=0.25, roughness=0.45)
+
+backbox_trim = box(0.64, 0.14, 0.03, at=(0.024, 0.6275, 0), z0=0.65)
+  | bevel(all, 0.006)
+  | mat("side_magenta", color=(0.95, 0.18, 0.62), metallic=0.3, roughness=0.35, emissive=(0.95, 0.18, 0.62), emissive_strength=0.4)
+
+translite = box(0.56, 0.004, 0.40, at=(0.024, 0.5635, 0), z0=0.215)
+  | mat("translite", color=(0.05, 0.05, 0.22), roughness=0.3, emissive=(0.10, 0.08, 0.40), emissive_strength=0.8)
+
+translite_nebula = extrude2d(blob(0, 0, 0.10, 1.3), 0, 0.002) | rot(90, 0, 0) | move(-0.09, 0.5615, 0.33)
+  | mat("nebula_glow", color=(0.65, 0.20, 0.85), alpha=0.75, emissive=(0.65, 0.20, 0.85), emissive_strength=0.9)
+
+title = [text3d("NEBULA", height=0.07, depth=0.006) | rot(90, 0, 0) | move(0.024, 0.561, 0.51), text3d("DRIFT", height=0.07, depth=0.006) | rot(90, 0, 0) | move(0.024, 0.561, 0.42)]
+  | mat("title_gold", color=(1.0, 0.80, 0.20), metallic=0.4, roughness=0.3, emissive=(1.0, 0.70, 0.15), emissive_strength=2.5)
+
+translite_planet = cyl(0.055, 0.004, axis=y, segs=48, at=(0.215, 0.5595, 0.30))
+  | mat("planet_orange", color=(1.0, 0.50, 0.15), roughness=0.5, emissive=(1.0, 0.45, 0.10), emissive_strength=1.2)
+
+translite_ring = torus(0.085, 0.004, segs=64, rings=8) | rot(90, 0, 0) | scale(1.0, 1.0, 0.35) | rot(0, -18, 0) | move(0.215, 0.558, 0.30)
+  | mat("ring_cyan", color=(0.4, 0.95, 1.0), emissive=(0.4, 0.95, 1.0), emissive_strength=1.5)
+
+translite_stars = cyl(0.003, 0.003, axis=y, segs=8, at=[(0.024 - 0.26 + rand(i, 11) * 0.52, 0.5605, 0.23 + rand(i, 12) * 0.37) for i in range(40)])
+  | mat("star_white", color=(1.0, 1.0, 1.0), emissive=(1.0, 1.0, 1.0), emissive_strength=3.0)
+
+dmd = box(0.30, 0.006, 0.07, at=(0.024, 0.562, 0), z0=0.125)
+  | mat("dmd_glass", color=(0.03, 0.02, 0.02), roughness=0.2)
+
+score = text3d("04 815 160", height=0.032, depth=0.003) | rot(90, 0, 0) | move(0.024, 0.5585, 0.16)
+  | mat("dmd_orange", color=(1.0, 0.45, 0.08), emissive=(1.0, 0.45, 0.08), emissive_strength=3.0)
+
+# ---------------------------------------------------------- playfield -------
+playfield = box(0.56, 1.16, 0.02, at=(0.024, 0, 0), z0=-0.02)
+  | mat("playfield_indigo", color=(0.09, 0.08, 0.27), roughness=0.38)
+
+# Contorno exterior: muros laterales + arco superior (centro (0.024, 0.30), r 0.26).
+_hole = [box(0.52, 0.90, 0.30, at=(0.024, -0.15, 0), z0=-0.10), cyl(0.26, 0.30, segs=128, at=(0.024, 0.30, 0), z0=-0.10)]
+outer_walls = box(0.56, 1.16, 0.05, at=(0.024, 0, 0), z0=0)
+  | cut(_hole)
+  | mat("wall_black", color=(0.06, 0.04, 0.10), roughness=0.5)
+
+wall_trim = union([box(0.528, 0.88, 0.004, at=(0.024, -0.14, 0), z0=0.05), cyl(0.264, 0.004, segs=128, at=(0.024, 0.30, 0), z0=0.05)])
+  | cut(_hole)
+  | mat("trim_red", color=(0.95, 0.12, 0.18), roughness=0.4, emissive=(0.95, 0.12, 0.18), emissive_strength=0.5)
+
+# Separador del carril del lanzador y guía curva de la órbita superior.
+shooter_wall = seg(0.241, -0.575, 0.241, 0.215, t=0.010, h=0.05)
+  | mat("wall_black", color=(0.06, 0.04, 0.10), roughness=0.5)
+
+orbit_guide = extrude2d(sector(0.024, 0.30, 0.226, 0.218, -18, 62, 40), 0, 0.045)
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+# Guías de los carriles de retorno (inlanes) y bloques inferiores.
+inlane_guides = [seg(-0.204, -0.19, -0.204, -0.348, t=0.008, h=0.04), seg(0.204, -0.19, 0.204, -0.348, t=0.008, h=0.04)]
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+lower_blocks = extrude2d([(-0.208, -0.352), (-0.200, -0.352), (-0.104, -0.408), (-0.104, -0.47), (-0.208, -0.47)], 0, 0.04) | mirror(x)
+  | mat("wall_black", color=(0.06, 0.04, 0.10), roughness=0.5)
+
+lower_trim = [seg(-0.200, -0.352, -0.104, -0.408, t=0.004, h=0.003, z=0.040), seg(0.200, -0.352, 0.104, -0.408, t=0.004, h=0.003, z=0.040)]
+  | mat("trim_red", color=(0.95, 0.12, 0.18), roughness=0.4, emissive=(0.95, 0.12, 0.18), emissive_strength=0.5)
+
+# ----------------------------------------------------------- flippers -------
+# Cada flipper es una pieza con pivote en su eje: el visor los anima girando
+# el nodo glTF. Reposo: izquierdo -28°, derecho 208° (simétrico), superior 205°.
+def flipper_set(L, r0, r1, zb) = union([flip(L, r0, r1, 0.003, zb), cyl(0.0055, 0.004, segs=20, z0=zb - 0.0005)])
+def flipper_rub(L, r0, r1, zb) = flip(L, r0 + 0.002, r1 + 0.002, 0.008, zb - 0.005)
+
+flipper_left = flipper_set(0.075, 0.0125, 0.0068, 0.024) | rot(0, 0, -28) | move(-0.090, -0.405, 0)
+  | mat("flipper_white", color=(0.96, 0.95, 0.92), roughness=0.3) | pivot((-0.090, -0.405, 0))
+flipper_left_rubber = flipper_rub(0.075, 0.0125, 0.0068, 0.024) | rot(0, 0, -28) | move(-0.090, -0.405, 0)
+  | mat("rubber_red", color=(0.90, 0.10, 0.16), roughness=0.7) | pivot((-0.090, -0.405, 0))
+flipper_right = flipper_set(0.075, 0.0125, 0.0068, 0.024) | rot(0, 0, 208) | move(0.090, -0.405, 0)
+  | mat("flipper_white", color=(0.96, 0.95, 0.92), roughness=0.3) | pivot((0.090, -0.405, 0))
+flipper_right_rubber = flipper_rub(0.075, 0.0125, 0.0068, 0.024) | rot(0, 0, 208) | move(0.090, -0.405, 0)
+  | mat("rubber_red", color=(0.90, 0.10, 0.16), roughness=0.7) | pivot((0.090, -0.405, 0))
+flipper_upper = flipper_set(0.058, 0.0105, 0.006, 0.022) | rot(0, 0, 205) | move(0.170, -0.085, 0)
+  | mat("flipper_white", color=(0.96, 0.95, 0.92), roughness=0.3) | pivot((0.170, -0.085, 0))
+flipper_upper_rubber = flipper_rub(0.058, 0.0105, 0.006, 0.022) | rot(0, 0, 205) | move(0.170, -0.085, 0)
+  | mat("rubber_red", color=(0.90, 0.10, 0.16), roughness=0.7) | pivot((0.170, -0.085, 0))
+
+# ---------------------------------------------------------- slingshots ------
+sling_body = extrude2d([(-0.163, -0.218), (-0.163, -0.333), (-0.114, -0.360)], 0, 0.032) | mirror(x)
+  | mat("sling_white", color=(0.92, 0.92, 0.96), roughness=0.4)
+
+sling_rubbers = [seg(-0.168, -0.212, -0.168, -0.338, t=0.006, h=0.012, z=0.010), seg(-0.168, -0.338, -0.108, -0.367, t=0.006, h=0.012, z=0.010), seg(-0.108, -0.367, -0.168, -0.212, t=0.006, h=0.012, z=0.010)] | mirror(x)
+  | mat("rubber_white", color=(0.97, 0.97, 0.97), roughness=0.75)
+
+sling_plastics = extrude2d([(-0.172, -0.205), (-0.172, -0.343), (-0.100, -0.374)], 0.040, 0.043) | mirror(x)
+  | mat("plastic_cyan", color=(0.25, 0.85, 1.0), alpha=0.6, roughness=0.15, emissive=(0.15, 0.6, 0.9), emissive_strength=0.35)
+
+# Postes metálicos con gomas (esquinas de slings, puntas de carriles, etc.).
+posts = cyl(0.0045, 0.040, segs=16, z0=0, at=[(-0.168, -0.212, 0), (-0.168, -0.338, 0), (-0.108, -0.367, 0), (0.168, -0.212, 0), (0.168, -0.338, 0), (0.108, -0.367, 0), (-0.204, -0.19, 0), (0.204, -0.19, 0), (-0.080, 0.465, 0), (-0.020, 0.465, 0), (0.040, 0.465, 0), (0.100, 0.465, 0), (0.178, 0.135, 0)])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+post_rubbers = torus(0.0062, 0.0026, segs=20, rings=8, at=[(-0.204, -0.19, 0.018), (0.204, -0.19, 0.018), (-0.080, 0.465, 0.018), (-0.020, 0.465, 0.018), (0.040, 0.465, 0.018), (0.100, 0.465, 0.018), (0.178, 0.135, 0.018)])
+  | mat("rubber_white", color=(0.97, 0.97, 0.97), roughness=0.75)
+
+# -------------------------------------------------------- pop bumpers -------
+_bp = [(-0.065, 0.245, 0), (0.075, 0.250, 0), (0.005, 0.165, 0)]
+bumper_skirts = revolve([(0, 0), (0.034, 0), (0.034, 0.003), (0.024, 0.008), (0, 0.008)], segs=40, at=_bp)
+  | mat("skirt_white", color=(0.95, 0.95, 1.0), alpha=0.85, roughness=0.25)
+bumper_bodies = cyl(0.020, 0.026, segs=32, z0=0.006, at=_bp)
+  | mat("bumper_body", color=(0.92, 0.92, 0.95), roughness=0.35)
+bumper_rings = pipe(0.0235, 0.0205, 0.006, z0=0.016, at=_bp)
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+bumper_caps = revolve([(0, 0.031), (0.031, 0.031), (0.031, 0.039), (0.026, 0.045), (0.012, 0.049), (0, 0.050)], segs=40, at=_bp)
+  | mat("cap_red", color=(1.0, 0.18, 0.22), alpha=0.9, roughness=0.2, emissive=(1.0, 0.12, 0.18), emissive_strength=1.5)
+bumper_stars = [extrude2d(star(-0.065, 0.245, 0.016, 0.007, 6), 0.049, 0.0515), extrude2d(star(0.075, 0.250, 0.016, 0.007, 6), 0.049, 0.0515), extrude2d(star(0.005, 0.165, 0.016, 0.007, 6), 0.049, 0.0515)]
+  | mat("star_blue", color=(0.15, 0.35, 1.0), emissive=(0.20, 0.45, 1.0), emissive_strength=2.0)
+
+# ------------------------------------------------- carriles superiores ------
+top_lane_guides = [seg(-0.080, 0.400, -0.080, 0.465, t=0.006, h=0.03), seg(-0.020, 0.400, -0.020, 0.465, t=0.006, h=0.03), seg(0.040, 0.400, 0.040, 0.465, t=0.006, h=0.03), seg(0.100, 0.400, 0.100, 0.465, t=0.006, h=0.03)]
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+top_lane_lights = cyl(0.008, 0.0016, segs=24, z0=0, at=[(-0.050, 0.425, 0), (0.010, 0.425, 0), (0.070, 0.425, 0)])
+  | mat("insert_lime", color=(0.55, 1.0, 0.25), emissive=(0.55, 1.0, 0.25), emissive_strength=2.0)
+
+# --------------------------------------------------- rampa izquierda --------
+_ramp_path = nurbs([(-0.125, -0.075, 0.0), (-0.125, 0.05, 0.022), (-0.125, 0.16, 0.055), (-0.125, 0.240, 0.066), (-0.215, 0.240, 0.066), (-0.215, 0.16, 0.062), (-0.215, 0.0, 0.052), (-0.215, -0.10, 0.042)], segs=96)
+ramp = sweep([(-0.022, 0), (0.022, 0), (0.022, -0.020), (0.019, -0.020), (0.019, -0.003), (-0.019, -0.003), (-0.019, -0.020), (-0.022, -0.020)], _ramp_path)
+  | mat("ramp_amber", color=(1.0, 0.58, 0.15), alpha=0.72, roughness=0.12, emissive=(0.8, 0.35, 0.05), emissive_strength=0.6)
+
+ramp_supports = cyl(0.0035, 0.06, segs=12, z0=0, at=[(-0.125, 0.17, 0), (-0.215, 0.17, 0), (-0.170, 0.205, 0), (-0.215, 0.02, 0)])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+ramp_wires = [tube(bezier([(-0.224, -0.10, 0.046), (-0.222, -0.16, 0.040), (-0.190, -0.17, 0.012), (-0.192, -0.215, 0.008)], segs=24), r=0.0016), tube(bezier([(-0.206, -0.10, 0.046), (-0.204, -0.15, 0.040), (-0.176, -0.17, 0.012), (-0.178, -0.215, 0.008)], segs=24), r=0.0016)]
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+ramp_sign = extrude2d(star(-0.125, -0.085, 0.012, 0.005, 5), 0.0, 0.0012)
+  | mat("insert_magenta", color=(1.0, 0.25, 0.70), emissive=(1.0, 0.25, 0.70), emissive_strength=2.0)
+
+# -------------------------------- carril derecho, spinner y cohete ---------
+right_guide = [seg(0.178, -0.055, 0.178, 0.135, t=0.008, h=0.04), seg(0.178, 0.135, 0.212, 0.205, t=0.008, h=0.04)]
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+spinner_posts = cyl(0.003, 0.045, segs=12, z0=0, at=[(0.184, 0.03, 0), (0.232, 0.03, 0)])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+spinner = box(0.046, 0.0016, 0.022, at=(0.208, 0.03, 0), z0=0.020)
+  | mat("spinner_gold", color=(1.0, 0.82, 0.30), metallic=0.9, roughness=0.2) | pivot((0.208, 0.03, 0.042))
+spinner_axle = cyl(0.0012, 0.05, axis=x, segs=8, at=(0.208, 0.03, 0.042))
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+standups = box(0.004, 0.018, 0.024, z0=0, at=[(0.172, -0.010, 0), (0.172, 0.030, 0), (0.172, 0.070, 0)])
+  | mat("target_orange", color=(1.0, 0.55, 0.10), roughness=0.3, emissive=(1.0, 0.45, 0.05), emissive_strength=0.6)
+
+# Cohete de juguete montado sobre la guía derecha, apuntando al fondo.
+_rk_body = cyl(0.011, 0.070, segs=32, z0=0)
+_rk_nose = cone(0.011, 0.0, 0.035, segs=32, z0=0.070)
+_rk_nozzle = cone(0.006, 0.0095, 0.012, segs=24, z0=-0.0115)
+rocket_body = union([_rk_body, _rk_nose]) | rot(-90, 0, 0) | move(0.207, -0.030, 0.068)
+  | mat("rocket_white", color=(0.95, 0.95, 0.97), metallic=0.2, roughness=0.3)
+rocket_fins = union([extrude2d([(0.009, 0.0), (0.026, -0.012), (0.026, 0.004), (0.009, 0.030)], -0.0015, 0.0015) | rot(90, 0, 0) | radial(4, r=0), cone(0.0112, 0.0112, 0.004, segs=32, z0=0.050), cone(0.0112, 0.0112, 0.003, segs=32, z0=0.060)]) | rot(0, 0, 45) | rot(-90, 0, 0) | move(0.207, -0.030, 0.068)
+  | mat("rocket_red", color=(0.95, 0.15, 0.20), metallic=0.2, roughness=0.35)
+rocket_window = cyl(0.0055, 0.004, axis=z, segs=24, at=(0.207, 0.010, 0.0775))
+  | mat("window_blue", color=(0.25, 0.75, 1.0), metallic=0.5, roughness=0.1, emissive=(0.2, 0.6, 1.0), emissive_strength=1.5)
+rocket_nozzle = _rk_nozzle | rot(-90, 0, 0) | move(0.207, -0.030, 0.068)
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+rocket_flame = cone(0.0075, 0.0, 0.03, segs=24) | rot(90, 0, 0) | move(0.207, -0.0415, 0.068)
+  | mat("flame", color=(1.0, 0.55, 0.1), alpha=0.85, emissive=(1.0, 0.45, 0.05), emissive_strength=3.0)
+rocket_mounts = cyl(0.0025, 0.03, segs=10, z0=0.040, at=[(0.207, -0.010, 0), (0.207, 0.045, 0)])
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+# ------------------------------------------------ dianas abatibles ----------
+drop_base = box(0.11, 0.014, 0.004, at=(0.005, 0.090, 0), z0=0)
+  | mat("wall_black", color=(0.06, 0.04, 0.10), roughness=0.5)
+drop_targets = box(0.026, 0.006, 0.032, z0=0, at=[(-0.027, 0.088, 0), (0.005, 0.088, 0), (0.037, 0.088, 0)])
+  | bevel(top_rim, 0.002)
+  | mat("target_yellow", color=(1.0, 0.88, 0.10), roughness=0.3, emissive=(1.0, 0.75, 0.05), emissive_strength=0.5)
+
+# ------------------------------------------------- saucer y planeta ---------
+saucer = torus(0.016, 0.0032, segs=32, rings=10, at=(0.120, 0.335, 0.0015))
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+saucer_hole = cyl(0.0145, 0.0012, segs=32, at=(0.120, 0.335, 0), z0=0)
+  | mat("hole_black", color=(0.01, 0.01, 0.01), roughness=0.9)
+saucer_glow = pipe(0.026, 0.020, 0.0012, segs=48, at=(0.120, 0.335, 0), z0=0)
+  | mat("insert_cyan", color=(0.2, 0.9, 1.0), emissive=(0.2, 0.9, 1.0), emissive_strength=2.0)
+
+planet = sphere(0.028, segs=40, at=(-0.140, 0.365, 0.095))
+  | mat("planet_orange", color=(1.0, 0.50, 0.15), roughness=0.5, emissive=(1.0, 0.45, 0.10), emissive_strength=0.5)
+planet_ring = torus(0.046, 0.0035, segs=64, rings=8) | scale(1.0, 1.0, 0.6) | rot(22, -12, 0) | move(-0.140, 0.365, 0.095)
+  | mat("ring_cyan", color=(0.4, 0.95, 1.0), emissive=(0.4, 0.95, 1.0), emissive_strength=1.5)
+planet_post = cyl(0.004, 0.07, segs=12, at=(-0.140, 0.365, 0), z0=0)
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+
+# -------------------------------------------- arte del playfield ------------
+nebula = [extrude2d(blob(-0.10, 0.12, 0.085, 0.4), 0.0001, 0.0004), extrude2d(blob(0.12, -0.02, 0.075, 2.1), 0.0001, 0.0004), extrude2d(blob(-0.05, -0.29, 0.080, 4.0), 0.0001, 0.0004), extrude2d(blob(0.03, 0.37, 0.080, 5.3), 0.0001, 0.0004)]
+  | mat("nebula_violet", color=(0.40, 0.14, 0.62), alpha=0.45, roughness=0.5, emissive=(0.30, 0.08, 0.50), emissive_strength=0.4)
+nebula_core = [extrude2d(blob(-0.09, 0.10, 0.040, 1.7), 0.0004, 0.0007), extrude2d(blob(0.13, -0.01, 0.034, 3.3), 0.0004, 0.0007), extrude2d(blob(-0.06, -0.28, 0.038, 0.9), 0.0004, 0.0007), extrude2d(blob(0.04, 0.36, 0.036, 2.6), 0.0004, 0.0007)]
+  | mat("nebula_pink", color=(0.85, 0.30, 0.75), alpha=0.40, roughness=0.5, emissive=(0.85, 0.25, 0.70), emissive_strength=0.5)
+
+stars_field = cyl(0.0017, 0.0007, segs=8, z0=0, at=[(-0.23 + rand(i, 3) * 0.46, -0.46 + rand(i, 4) * 0.98, 0) for i in range(70)])
+  | mat("star_white", color=(1.0, 1.0, 1.0), emissive=(1.0, 1.0, 1.0), emissive_strength=3.0)
+
+# Galaxia central: discos concéntricos y brazos en espiral de insertos.
+galaxy_outer = cyl(0.088, 0.0008, segs=64, at=(0, -0.12, 0), z0=0)
+  | mat("galaxy_deep", color=(0.22, 0.04, 0.22), roughness=0.4, emissive=(0.30, 0.04, 0.30), emissive_strength=0.6)
+galaxy_mid = cyl(0.058, 0.0011, segs=64, at=(0, -0.12, 0), z0=0)
+  | mat("galaxy_magenta", color=(0.85, 0.20, 0.65), emissive=(0.85, 0.18, 0.62), emissive_strength=1.2)
+galaxy_core = cyl(0.026, 0.0014, segs=48, at=(0, -0.12, 0), z0=0)
+  | mat("galaxy_core", color=(1.0, 0.90, 0.95), emissive=(1.0, 0.85, 0.92), emissive_strength=3.0)
+galaxy_arms = cyl(0.0045, 0.0019, segs=20, z0=0, at=[((0.030 + (i % 5) * 0.0115) * cos((floor(i / 5) * 120 + (i % 5) * 34) * pi / 180), -0.12 + (0.030 + (i % 5) * 0.0115) * sin((floor(i / 5) * 120 + (i % 5) * 34) * pi / 180), 0) for i in range(15)])
+  | mat("insert_amber", color=(1.0, 0.65, 0.12), emissive=(1.0, 0.60, 0.10), emissive_strength=2.0)
+galaxy_chevrons = [extrude2d([(0.094, -0.007), (0.108, 0.0), (0.094, 0.007), (0.098, 0.0)], 0, 0.0016) | rot(0, 0, i * 30) for i in range(12)] | move(0, -0.12, 0)
+  | mat("insert_cyan", color=(0.2, 0.9, 1.0), emissive=(0.2, 0.9, 1.0), emissive_strength=2.0)
+
+# Flechas de carriles y estrellas de bonus.
+arrows_magenta = [chevron(-0.125, -0.150), chevron(-0.125, -0.125)]
+  | mat("insert_magenta", color=(1.0, 0.25, 0.70), emissive=(1.0, 0.25, 0.70), emissive_strength=2.0)
+arrows_lime = [chevron(0.207, -0.150), chevron(0.207, -0.125)]
+  | mat("insert_lime", color=(0.55, 1.0, 0.25), emissive=(0.55, 1.0, 0.25), emissive_strength=2.0)
+arrows_amber = [chevron(0.005, 0.020), chevron(0.005, 0.045)]
+  | mat("insert_amber", color=(1.0, 0.65, 0.12), emissive=(1.0, 0.60, 0.10), emissive_strength=2.0)
+bonus_stars = [extrude2d(star(-0.050, -0.300, 0.010, 0.004, 5), 0, 0.0012), extrude2d(star(0.000, -0.315, 0.010, 0.004, 5), 0, 0.0012), extrude2d(star(0.050, -0.300, 0.010, 0.004, 5), 0, 0.0012)]
+  | mat("insert_cyan", color=(0.2, 0.9, 1.0), emissive=(0.2, 0.9, 1.0), emissive_strength=2.0)
+inlane_lights = cyl(0.006, 0.0012, segs=20, z0=0, at=[(-0.186, -0.26, 0), (0.186, -0.26, 0), (-0.222, -0.29, 0), (0.222, -0.29, 0)])
+  | mat("insert_red", color=(1.0, 0.20, 0.25), emissive=(1.0, 0.20, 0.25), emissive_strength=2.0)
+shoot_again = extrude2d(star(0.0, -0.405, 0.008, 0.0035, 5), 0, 0.0012)
+  | mat("insert_amber", color=(1.0, 0.65, 0.12), emissive=(1.0, 0.60, 0.10), emissive_strength=2.0)
+
+# ----------------------------------------------- apron y lanzador -----------
+apron = extrude2d([(-0.236, -0.578), (0.236, -0.578), (0.236, -0.468), (0.075, -0.478), (0.032, -0.498), (-0.032, -0.498), (-0.075, -0.478), (-0.236, -0.468)], 0, 0.026)
+  | mat("apron_magenta", color=(0.55, 0.12, 0.48), metallic=0.35, roughness=0.35)
+apron_text = text3d("NEBULA DRIFT", height=0.014, depth=0.0015) | move(0, -0.540, 0.026)
+  | mat("title_gold", color=(1.0, 0.80, 0.20), metallic=0.4, roughness=0.3, emissive=(1.0, 0.70, 0.15), emissive_strength=2.5)
+apron_cards = box(0.085, 0.048, 0.0012, z0=0.026, at=[(-0.163, -0.530, 0), (0.163, -0.530, 0)])
+  | mat("card_white", color=(0.93, 0.92, 0.86), roughness=0.7)
+
+ball = sphere(0.0135, segs=40, at=(0.265, -0.515, 0.0135))
+  | mat("ball_chrome", color=(0.95, 0.95, 0.97), metallic=1.0, roughness=0.04) | pivot("center")
+
+plunger_tip = cyl(0.008, 0.012, axis=y, segs=24, at=(0.265, -0.536, 0.012))
+  | mat("rubber_black", color=(0.05, 0.05, 0.06), roughness=0.8)
+plunger_spring = tube([(0.265 + 0.0065 * cos(i * pi / 6), -0.546 - i * 0.0009, 0.012 + 0.0065 * sin(i * pi / 6)) for i in range(72)], r=0.0009)
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+plunger_rod = cyl(0.003, 0.15, axis=y, segs=16, at=(0.265, -0.605, 0.012))
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+plunger_plate = box(0.05, 0.004, 0.04, at=(0.265, -0.611, 0.012))
+  | mat("chrome", color=(0.86, 0.87, 0.90), metallic=1.0, roughness=0.12)
+plunger_knob = union([cyl(0.011, 0.03, axis=y, segs=32, at=(0.265, -0.665, 0.012)), sphere(0.011, segs=32, at=(0.265, -0.680, 0.012))])
+  | mat("knob_cyan", color=(0.15, 0.80, 0.95), alpha=0.85, roughness=0.15, emissive=(0.1, 0.5, 0.7), emissive_strength=0.8)
+
+# -------------------------------------------------------------- vidrio ------
+glass = box(0.56, 1.16, 0.004, at=(0.024, 0, 0), z0=0.094)
+  | mat("glass", color=(0.85, 0.92, 1.0), alpha=0.10, roughness=0.02, metallic=0.0)

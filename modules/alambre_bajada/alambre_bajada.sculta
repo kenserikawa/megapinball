@@ -1,0 +1,25 @@
+# Módulo «alambre_bajada»: alambre recto en el aire que baja 0.04 en 0.14 (pendiente 0.2857): entra hacia +Y por
+# (0, -0.07) a z 0.1 y sale por (0, 0.07) a z 0.06. z_base 0.0556 es el punto más bajo de la cinta de rodadura.
+# Espacio local: Z arriba, metros, z absoluta (z = 0 es el suelo de la mesa); norma de módulos v2 (ver module.json).
+# Raíles de acero (r 0.0016) como PB.tramos.RAILES: dos de suelo en x = ±0.009 y dos altos en x = ±0.0155, 0.012 más arriba.
+# Cuatro aros en U de alambre redondo; postes de hierro con travesaño bajo el segundo y el cuarto aro. Dos flechas de brasa.
+# col_suelo es la cinta inclinada de 3 mm por la que rueda la bola (de z 0.0986 a 0.0586 por arriba).
+
+def aro(zc) = tube([(-0.0155, 0, zc + 0.0122), (-0.0155, 0, zc + 0.0005), (-0.0125, 0, zc - 0.0025), (0.0125, 0, zc - 0.0025), (0.0155, 0, zc + 0.0005), (0.0155, 0, zc + 0.0122)], r=0.0012, segs=8)
+def poste(t) = union([revolve([(0, 0), (0.006, 0), (0.006, 0.0012), (0.0034, 0.0035), (0.0034, t - 0.007), (0.0043, t - 0.006), (0.0034, t - 0.005), (0.0034, t + 0.0006), (0, t + 0.0006)], segs=16), box(0.016, 0.0032, 0.0031, z0=t - 0.0005)])
+
+alambres = union([
+  tube([(-0.009, -0.07, 0.1), (-0.009, 0.07, 0.06)], r=0.0016, segs=10),
+  tube([(0.009, -0.07, 0.1), (0.009, 0.07, 0.06)], r=0.0016, segs=10),
+  tube([(-0.0155, -0.07, 0.112), (-0.0155, 0.07, 0.072)], r=0.0016, segs=10),
+  tube([(0.0155, -0.07, 0.112), (0.0155, 0.07, 0.072)], r=0.0016, segs=10)])
+  | mat("steel", color=(0.854, 0.843, 0.865), metallic=1.0, roughness=0.28)
+aros = union([aro(0.09333) | move(0, -0.04667, 0), aro(0.08667) | move(0, -0.02333, 0), aro(0.07333) | move(0, 0.02333, 0), aro(0.06667) | move(0, 0.04667, 0)])
+  | mat("steel", color=(0.854, 0.843, 0.865), metallic=1.0, roughness=0.28)
+apoyos = union([poste(0.08207) | move(0, -0.02333, 0), poste(0.06207) | move(0, 0.04667, 0)])
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+flechas = union([extrude2d([(0, -0.0235), (-0.006, -0.03), (-0.006, -0.033), (0, -0.026), (0.006, -0.033), (0.006, -0.03)], 0.107, 0.1078), extrude2d([(0, 0.0165), (-0.006, 0.01), (-0.006, 0.007), (0, 0.014), (0.006, 0.007), (0.006, 0.01)], 0.0956, 0.0964)])
+  | mat("ember", color=(1.0, 0.248, 0.1), emissive=(1.0, 0.221, 0.0), emissive_strength=2.5)
+# cinta inclinada: perfil (y, z) extruido en x de -0.0106 a 0.0106; rot(90, 0, 90) lleva (u, v, w) a (x, y, z) = (w, u, v)
+col_suelo = extrude2d([(-0.07, 0.0956), (0.07, 0.0556), (0.07, 0.0586), (-0.07, 0.0986)], -0.0106, 0.0106) | rot(90, 0, 90)
+  | mat("steel", color=(0.854, 0.843, 0.865), metallic=1.0, roughness=0.28)

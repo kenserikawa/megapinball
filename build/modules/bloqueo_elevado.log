@@ -1,0 +1,26 @@
+OK [20.07ms] parts=9
+- apoyos: V=448 F=880 WT=ok NM=0 B=0 g=0 vol=1.25e-5 bbox=[-0.03,-0.05,0.00]..[0.06,0.05,0.08] size=[0.08,0.10,0.08]
+  tags: bottom(120) side(512) top(248)
+- col_suelo: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=2.67e-5 bbox=[-0.02,-0.06,0.08]..[0.06,0.05,0.08] size=[0.08,0.11,0.00]
+  tags: bottom(1) side(6) top(1)
+- cuna: V=363 F=766 WT=ok NM=0 B=0 g=11 vol=5.62e-7 bbox=[-0.01,0.02,0.08]..[0.01,0.04,0.08] size=[0.02,0.02,0.00]
+  tags: back(50) bore(121) bottom(268) front(30) side(96) top(201)
+- filos: V=24 F=40 WT=ok NM=0 B=0 g=0 vol=2.10e-6 bbox=[-0.02,-0.06,0.11]..[0.06,0.05,0.11] size=[0.08,0.11,0.00]
+  tags: bottom(8) side(24) top(8)
+- flechas: V=24 F=16 WT=ok NM=0 B=0 g=0 vol=1.01e-7 bbox=[-0.01,-0.03,0.08]..[0.05,0.04,0.08] size=[0.06,0.07,0.00]
+  tags: bottom(2) side(12) top(2)
+- gema: V=18 F=24 WT=ok NM=0 B=0 g=0 vol=1.51e-7 bbox=[-0.00,0.03,0.13]..[0.00,0.03,0.13] size=[0.01,0.01,0.01]
+  tags: cap(16) profile(8)
+- jaula: V=186 F=384 WT=ok NM=0 B=0 g=4 vol=1.68e-6 bbox=[-0.02,0.01,0.11]..[0.02,0.05,0.13] size=[0.04,0.04,0.02]
+  tags: back(19) bottom(98) front(17) hole(40) side(136) top(74)
+- rampa_paredes: V=24 F=40 WT=ok NM=0 B=0 g=0 vol=3.25e-5 bbox=[-0.02,-0.06,0.08]..[0.06,0.05,0.11] size=[0.08,0.11,0.03]
+  tags: bottom(8) side(24) top(8)
+- rampa_suelo: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=2.67e-5 bbox=[-0.02,-0.06,0.08]..[0.06,0.05,0.08] size=[0.08,0.11,0.00]
+  tags: bottom(1) side(6) top(1)
+diff: +apoyos (vol=1.25e-5); +col_suelo (vol=2.67e-5); +cuna (vol=5.62e-7); +filos (vol=2.10e-6); +flechas (vol=1.01e-7); +gema (vol=1.51e-7); +jaula (vol=1.68e-6); +rampa_paredes (vol=3.25e-5); +rampa_suelo (vol=2.67e-5)
+lint[WARN|FLOATING_SHELL]: apoyos: 4 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: filos: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: flechas: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: rampa_paredes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: col_suelo<->rampa_suelo: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: gema<->jaula: parts volumetrically interpenetrate (add clearance or boolean-union)

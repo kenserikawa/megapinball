@@ -1,0 +1,16 @@
+OK [6.50ms] parts=5
+- anim_flipper_lat: V=156 F=308 WT=ok NM=0 B=0 g=0 vol=2.28e-5 bbox=[0.00,-0.03,0.00]..[0.07,0.01,0.03] size=[0.07,0.04,0.02]
+  tags: bottom(84) side(100) top(124)
+- anim_flipper_lat_goma: V=116 F=228 WT=ok NM=0 B=0 g=0 vol=1.38e-5 bbox=[0.00,-0.04,0.01]..[0.07,0.01,0.02] size=[0.07,0.05,0.01]
+  tags: bottom(84) side(60) top(84)
+- goma: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=2.72e-6 bbox=[0.04,0.06,0.00]..[0.05,0.07,0.04] size=[0.01,0.01,0.04]
+  tags: bottom(1) side(24) top(1)
+- guia: V=24 F=16 WT=ok NM=0 B=0 g=0 vol=1.89e-5 bbox=[0.00,0.02,0.00]..[0.05,0.11,0.04] size=[0.05,0.09,0.04]
+  tags: back(1) bottom(2) front(1) left(1) right(1) side(8) top(2)
+- poste: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=1.96e-6 bbox=[0.04,0.11,0.00]..[0.05,0.12,0.04] size=[0.01,0.01,0.04]
+  tags: bottom(1) side(16) top(1)
+diff: +anim_flipper_lat (vol=2.28e-5); +anim_flipper_lat_goma (vol=1.38e-5); +goma (vol=2.72e-6); +guia (vol=1.89e-5); +poste (vol=1.96e-6)
+lint[WARN|FLOATING_SHELL]: guia: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: anim_flipper_lat<->anim_flipper_lat_goma: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: goma<->guia: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: guia<->poste: parts volumetrically interpenetrate (add clearance or boolean-union)

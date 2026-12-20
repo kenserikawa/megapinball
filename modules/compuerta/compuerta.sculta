@@ -1,0 +1,26 @@
+# Módulo «compuerta» (clase recorrido): compuerta de un solo sentido entre dos guías de acero.
+# Espacio local: Z arriba, metros; la bola entra hacia +Y por y = -0.025 y sale por y = 0.025 (ver module.json).
+# Guías: muros de acero x = ±0.024 (grosor 0.004, alto 0.03) de y = -0.025 a 0.025, con los extremos achaflanados.
+# Dos postes de latón en (±0.024, 0) sostienen el eje (z 0.0395, de x = -0.024 a 0.024) y acaban en un pináculo.
+# La compuerta (anim_compuerta, colisionador 2: muro y = 0, x ±0.021, paso hacia +Y) cuelga del eje de z 0.0365 a
+# 0.0125, con una pestaña central que sube hasta él; mide x ±0.0202 (no ±0.021) para no atravesar los postes al
+# girar. anim_compuerta y su sello (estrella de oro en la cara -Y) tienen el pivote en el eje, (0, 0, 0.0395): la
+# página los gira alrededor de X. Chevron de brasa en el suelo, delante de la compuerta.
+
+def star(cx, cy, ro, ri) = [(cx + (ro + (ri - ro) * (i % 2)) * cos((90 + 36 * i) * pi / 180), cy + (ro + (ri - ro) * (i % 2)) * sin((90 + 36 * i) * pi / 180)) for i in range(10)]
+def penta(cx, cy, r) = [(cx + r * cos((270 + 72 * i) * pi / 180), cy + r * sin((270 + 72 * i) * pi / 180)) for i in range(5)]
+def guia(x) = extrude2d([(-0.025, 0), (0.025, 0), (0.025, 0.024), (0.019, 0.03), (-0.019, 0.03), (-0.025, 0.024)], x - 0.002, x + 0.002) | rot(90, 0, 90)
+def poste(x) = revolve([(0, 0), (0.0045, 0), (0.0045, 0.0015), (0.0035, 0.0025), (0.0035, 0.037), (0.0042, 0.038), (0.0042, 0.041), (0.0028, 0.042), (0, 0.0445)], segs=20) | move(x, 0, 0)
+
+guias = union([guia(-0.024), guia(0.024)])
+  | mat("steel", color=(0.854, 0.843, 0.865), metallic=1.0, roughness=0.28)
+postes = union([poste(-0.024), poste(0.024)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+eje = cyl(0.0015, 0.048, axis=x, segs=8, at=(0, 0, 0.0395))
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45)
+flechas = extrude2d([(-0.008, -0.02), (0, -0.011), (0.008, -0.02), (0.008, -0.009), (0, 0), (-0.008, -0.009)], 0, 0.0014)
+  | mat("ember", color=(1.0, 0.248, 0.1), roughness=0.5, emissive=(1.0, 0.221, 0.0), emissive_strength=2.5)
+anim_compuerta = extrude2d([(-0.0172, 0.0125), (0.0172, 0.0125), (0.0202, 0.0155), (0.0202, 0.0365), (0.006, 0.0365), (0.006, 0.039), (-0.006, 0.039), (-0.006, 0.0365), (-0.0202, 0.0365), (-0.0202, 0.0155)], -0.0008, 0.0008) | rot(90, 0, 0)
+  | mat("iron", color=(0.16, 0.14, 0.14), metallic=0.85, roughness=0.45) | pivot((0, 0, 0.0395))
+anim_compuerta_sello = extrude2d(star(0, 0.026, 0.006, 0.0025), 0.0008, 0.0018, holes=[penta(0, 0.026, 0.0013)]) | rot(90, 0, 0)
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6) | pivot((0, 0, 0.0395))

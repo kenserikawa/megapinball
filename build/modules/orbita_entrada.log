@@ -1,0 +1,16 @@
+OK [1.20ms] parts=5
+- flechas: V=24 F=16 WT=ok NM=0 B=0 g=0 vol=4.82e-7 bbox=[-0.01,-0.03,0.00]..[0.01,0.01,0.00] size=[0.03,0.04,0.00]
+  tags: bottom(2) side(12) top(2)
+- guia: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.12e-5 bbox=[0.02,-0.04,0.00]..[0.02,0.04,0.04] size=[0.00,0.07,0.04]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- poste: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=1.50e-6 bbox=[0.02,-0.04,0.00]..[0.02,-0.03,0.04] size=[0.01,0.01,0.04]
+  tags: bottom(1) side(16) top(1)
+- poste_goma: V=160 F=160 WT=ok NM=0 B=0 g=1 vol=7.87e-8 bbox=[0.01,-0.04,0.02]..[0.03,-0.03,0.02] size=[0.01,0.01,0.00]
+  tags: surface(160)
+- poste_tapa: V=12 F=8 WT=ok NM=0 B=0 g=0 vol=1.58e-7 bbox=[0.02,-0.04,0.04]..[0.02,-0.03,0.04] size=[0.01,0.01,0.00]
+  tags: bottom(1) side(6) top(1)
+diff: +flechas (vol=4.82e-7); +guia (vol=1.12e-5); +poste (vol=1.50e-6); +poste_goma (vol=7.87e-8); +poste_tapa (vol=1.58e-7)
+lint[WARN|FLOATING_SHELL]: flechas: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: guia<->poste: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: guia<->poste_goma: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: poste<->poste_goma: parts volumetrically interpenetrate (add clearance or boolean-union)

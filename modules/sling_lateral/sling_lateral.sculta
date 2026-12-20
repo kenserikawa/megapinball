@@ -1,0 +1,26 @@
+# Módulo «sling_lateral» (clase obstaculo): slingshot triangular suelto, para los tiros y la zona alta.
+# Espacio local: Z arriba, metros; anclaje en el origen de la huella (ver module.json). Postes en A (-0.018, 0.04),
+# B (-0.018, -0.04) y C (0.016, -0.028): los cilindros de la ficha (r 0.0035, alto 0.034). Las gomas van centradas
+# sobre los muros de goma (grosor 0.004), a z 0.0115–0.0205 (la bola, R 0.0135, toca a z 0.0135): el pateador es C→A
+# (activo sling) y el resto del anillo es A→B→C; los extremos de cada tramo quedan dentro de los postes.
+# Cuerpo de hierro rojo 3 mm por dentro de los muros, hasta z 0.03; plástico rojo (4 mm por fuera de los ejes de los
+# postes) a z 0.036–0.0385, atravesado por las tuercas de los postes, y un sigilo de oro en el centroide.
+
+def star(cx, cy, ro, ri) = [(cx + (ro + (ri - ro) * (i % 2)) * cos((90 + 36 * i) * pi / 180), cy + (ro + (ri - ro) * (i % 2)) * sin((90 + 36 * i) * pi / 180)) for i in range(10)]
+def penta(cx, cy, r) = [(cx + r * cos((270 + 72 * i) * pi / 180), cy + r * sin((270 + 72 * i) * pi / 180)) for i in range(5)]
+def tramo(x1, y1, x2, y2, t, z0, h) = box(sqrt((x2-x1)*(x2-x1) + (y2-y1)*(y2-y1)), t, h, z0=z0) | rot(0, 0, atan2(y2-y1, x2-x1) * 180 / pi) | move((x1+x2)/2, (y1+y2)/2, 0)
+def poste(x, y) = revolve([(0, 0), (0.0045, 0), (0.0045, 0.0012), (0.0035, 0.0022), (0.0035, 0.034), (0, 0.034)], segs=24) | move(x, y, 0)
+def tuerca(x, y) = revolve([(0, 0.034), (0.0052, 0.034), (0.0052, 0.0388), (0.0036, 0.0395), (0, 0.0395)], segs=6) | move(x, y, 0)
+
+sling_cuerpo = extrude2d([(-0.015, -0.0358), (0.0118, -0.0263), (-0.015, 0.0273)], 0, 0.03) | bevel(top_rim, 0.0015)
+  | mat("sling_body", color=(0.35, 0.05, 0.04), metallic=0.4, roughness=0.35)
+gomas = union([tramo(0.016, -0.028, -0.018, 0.04, 0.004, 0.0115, 0.009), tramo(-0.018, 0.04, -0.018, -0.04, 0.004, 0.0115, 0.009), tramo(-0.018, -0.04, 0.016, -0.028, 0.004, 0.0115, 0.009)])
+  | mat("rubber", color=(0.112, 0.093, 0.093), roughness=0.9)
+postes = union([poste(-0.018, 0.04), poste(-0.018, -0.04), poste(0.016, -0.028)])
+  | mat("brass", color=(0.80, 0.58, 0.25), metallic=1.0, roughness=0.35)
+postes_tapa = union([tuerca(-0.018, 0.04), tuerca(-0.018, -0.04), tuerca(0.016, -0.028)])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)
+plastico = extrude2d([(-0.022, -0.0457), (0.0216, -0.0303), (-0.022, 0.0569)], 0.036, 0.0385) | bevel(top_rim, 0.0008)
+  | mat("plastic_red", color=(1.0, 0.15, 0.08), alpha=0.8, roughness=0.2, emissive=(1.0, 0.12, 0.05), emissive_strength=0.8)
+sigilo = extrude2d(star(-0.00667, -0.00933, 0.009, 0.00375), 0.0385, 0.0397, holes=[penta(-0.00667, -0.00933, 0.0021)])
+  | mat("gold", color=(1.0, 0.76, 0.30), metallic=1.0, roughness=0.25, emissive=(0.9, 0.55, 0.15), emissive_strength=0.6)

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebula Drift</title>
+<meta name="claude:search" content="Visor 3D interactivo de Nebula Drift, una mesa de pinball de temática espacial modelada con el motor Sculta. Se orbita la cámara, se cambia entre vista de jugador, cenital y vitrina, se quita el cristal, se accionan los flippers y se lanza una bola guiada que recorre órbita, bumpers, rampa y carril del spinner. Estética nocturna de recreativa con luces de neón, galaxia central, rampa ámbar y cohete de juguete.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;600&display=swap">
+<style>
+/* VOICE: recreativa de noche, festiva pero precisa
+   IDEA: la máquina sola en una sala a oscuras, con su tarjeta de instrucciones al lado
+   PICTURE: la mesa 3D a sangre, con resplandor en insertos, bumpers y rótulo
+   COLOUR and TYPE: espacio #0b0920 dominante, magenta #ff3fa4 de apoyo, oro #ffcf3a de acento; Audiowide + Exo 2
+   LAYOUT: lienzo completo; rótulo arriba a la izquierda, marcador arriba a la derecha, mandos abajo */
+:root{color-scheme:dark;--bg:#0b0920;--ink:#ece9ff;--dim:#a9a3d6;--mag:#ff3fa4;--cyan:#3fe0ff;--gold:#ffcf3a;--panel:rgba(16,12,44,.78);--line:rgba(160,150,255,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 20%,#1a1442 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 "Exo 2",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:fixed;top:max(16px,2vw);left:max(16px,2vw);max-width:min(420px,60vw);pointer-events:none}
+h1{margin:0;font:400 clamp(30px,4.4vw,50px)/1.05 Audiowide,"Exo 2",sans-serif;color:var(--gold);text-shadow:0 0 18px rgba(255,207,58,.45);text-wrap:balance}
+.hud p{margin:.4em 0 0;color:var(--dim);font-size:15px}
+.score{position:fixed;top:max(16px,2vw);right:max(16px,2vw);min-width:180px;padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:right;backdrop-filter:blur(6px)}
+.score b{display:block;font:600 32px/1.1 "Exo 2",monospace;color:#ff8a2a;text-shadow:0 0 10px rgba(255,138,42,.6);font-variant-numeric:tabular-nums}
+.score span{font-size:13px;color:var(--dim)}
+#msg{display:block;max-width:240px;margin-top:4px;font-size:14px;color:var(--ink)}
+.bar{position:fixed;left:50%;bottom:max(14px,2vw);transform:translateX(-50%);width:min(980px,calc(100% - 24px));display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(8px)}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp>span{font-size:13px;color:var(--dim);margin-right:2px}
+button{font:600 15px/1 "Exo 2",sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:hover{background:rgba(255,255,255,.12)}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button[aria-pressed=true]{background:rgba(255,63,164,.22);border-color:var(--mag);color:#fff}
+.play button{min-width:64px}
+#launch{background:rgba(255,207,58,.16);border-color:rgba(255,207,58,.6)}
+#launch.armed{background:rgba(255,207,58,.38)}
+.keys{width:100%;text-align:center;font-size:13px;color:var(--dim)}
+kbd{font:600 12px "Exo 2",sans-serif;padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.06)}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:var(--bg);transition:opacity .5s}
+#load.done{opacity:0;pointer-events:none}
+#load .track{width:min(320px,70vw);height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+#load .fill{height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--gold))}
+#load small{color:var(--dim)}
+@media(max-width:600px){
+  .hud{max-width:48vw}h1{font-size:24px}.hud p{display:none}
+  .score{max-width:46vw}
+  .score{min-width:0;padding:8px 12px}.score b{font-size:22px}#msg{max-width:150px;font-size:13px}
+  .bar{gap:8px;padding:8px}.keys{display:none}
+  button{padding:0 10px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="stage" aria-label="Mesa de pinball Nebula Drift en 3D"></div>
+
+<header class="hud">
+  <h1>Nebula Drift</h1>
+  <p>Mesa de pinball espacial modelada con Sculta: 94 piezas estancas, exportadas a glTF. Arrastra para orbitar, rueda para acercar.</p>
+</header>
+
+<aside class="score" aria-live="polite">
+  <span>Puntos</span>
+  <b id="pts">0</b>
+  <span id="msg">Mantén Lanzar (o Espacio) y suelta para sacar la bola</span>
+</aside>
+
+<nav class="bar" aria-label="Controles">
+  <div class="grp" role="group" aria-label="Cámara">
+    <span>Cámara</span>
+    <button data-cam="player" aria-pressed="true">Jugador</button>
+    <button data-cam="top" aria-pressed="false">Cenital</button>
+    <button data-cam="show" aria-pressed="false">Vitrina</button>
+  </div>
+  <div class="grp" role="group" aria-label="Vista">
+    <span>Vista</span>
+    <button id="tGlass" aria-pressed="false">Cristal</button>
+    <button id="tBloom" aria-pressed="true">Resplandor</button>
+    <button id="tSpin" aria-pressed="false">Giro</button>
+  </div>
+  <div class="grp play" role="group" aria-label="Juego">
+    <button id="fl" aria-label="Flipper izquierdo">◀ Flipper</button>
+    <button id="launch">Lanzar</button>
+    <button id="fr" aria-label="Flipper derecho">Flipper ▶</button>
+  </div>
+  <div class="keys">Teclado: <kbd>Z</kbd>/<kbd>←</kbd> flipper izquierdo · <kbd>M</kbd>/<kbd>→</kbd> flipper derecho · <kbd>Espacio</kbd>/<kbd>↓</kbd> lanzador (mantén y suelta)</div>
+</nav>
+
+<div id="load" role="status">
+  <div style="font:400 28px Audiowide,sans-serif;color:var(--gold)">Nebula Drift</div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <small id="loadTxt">Cargando el modelo…</small>
+</div>
+
+<script type="module">
+{
+const $ = id => document.getElementById(id);
+const loadTxt = $('loadTxt'), fill = $('fill');
+const fail = e => { loadTxt.textContent = 'No se pudo cargar la mesa: ' + (e && e.message || e); console.error(e); };
+try {
+const THREE = await import('three');
+const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+const { OutputPass } = await import('three/addons/postprocessing/OutputPass.js');
+
+// Coordenadas de mesa (Sculta, Z arriba, +Y fondo) -> three.js (Y arriba).
+const BR = 0.0135;
+const T = (x, y, z = BR) => new THREE.Vector3(x, z, -y);
+
+// ---------- escena
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0920);
+scene.fog = new THREE.Fog(0x0b0920, 4, 10);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 30);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 0.25; controls.maxDistance = 5;
+controls.maxPolarAngle = Math.PI * 0.62;
+controls.autoRotateSpeed = 0.8;
+
+scene.add(new THREE.HemisphereLight(0x8a90ff, 0x120a20, 0.5));
+const key = new THREE.DirectionalLight(0xffffff, 1.25);
+key.position.set(0.7, 2.3, 1.1);
+key.castShadow = true;
+Object.assign(key.shadow.camera, { left: -1, right: 1, top: 1, bottom: -1, near: 0.5, far: 5 });
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.01;
+scene.add(key);
+const pm = new THREE.PointLight(0xff3fa4, 1.4); pm.position.set(-1.7, 0.1, -0.9); scene.add(pm);
+const pc = new THREE.PointLight(0x3fe0ff, 1.2); pc.position.set(1.7, 0.0, 1.1); scene.add(pc);
+
+const floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshStandardMaterial({ color: 0x150f2c, roughness: 0.85 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -1.045; floor.receiveShadow = true;
+scene.add(floor);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.4, 1.45);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+// ---------- carga del GLB (fetch con progreso; con file:// usa build/pinball-data.js)
+async function fetchGLB() {
+  const r = await fetch('build/pinball.glb');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    parts.push(value); got += value.length;
+    loadTxt.textContent = `Cargando el modelo… ${(got / 1048576).toFixed(1)} MB` + (total ? ` de ${(total / 1048576).toFixed(1)} MB` : '');
+    if (total) fill.style.width = (100 * got / total) + '%';
+  }
+  const buf = new Uint8Array(got); let o = 0;
+  for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf.buffer;
+}
+async function inlineGLB() {
+  await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'build/pinball-data.js'; s.onload = ok; s.onerror = () => ko(new Error('falta build/pinball-data.js: ejecuta ./build.sh')); document.head.append(s); });
+  const b = atob(window.PINBALL_GLB_B64), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  fill.style.width = '100%';
+  return u.buffer;
+}
+let data;
+try { data = await fetchGLB(); } catch { data = await inlineGLB(); }
+const gltf = await new Promise((ok, ko) => new GLTFLoader().parse(data, '', ok, ko));
+const root = gltf.scene;
+scene.add(root);
+
+const mats = new Map();
+root.traverse(o => {
+  if (!o.isMesh) return;
+  const m = o.material;
+  mats.set(m.name, m);
+  o.castShadow = !m.transparent; o.receiveShadow = true;
+  if (m.transparent) m.depthWrite = false;
+});
+const N = n => root.getObjectByName(n);
+const glass = N('glass');
+Object.assign(mats.get('glass'), { roughness: 0.05, opacity: 0.06, envMapIntensity: 0.3 });
+glass.visible = false;
+for (const n of ['chrome', 'ball_chrome']) Object.assign(mats.get(n), { roughness: n === 'chrome' ? 0.35 : 0.12 });
+// Cromo satinado para las superficies grandes (raíles, barra, patas): evita destellos que dispararían el bloom.
+const satin = mats.get('chrome').clone(); Object.assign(satin, { roughness: 0.6, metalness: 0.85 });
+for (const n of ['rails', 'lockdown', 'legs', 'coin_door']) N(n).traverse(o => { if (o.isMesh) o.material = satin; });
+
+// Brillo animable: guardamos la intensidad base de cada material emisivo.
+const glow = [...mats].filter(([, m]) => m.emissive && m.emissive.getHex() !== 0);
+const base = new Map(glow.map(([k, m]) => [k, m.emissiveIntensity * 1.5]));
+const flash = new Map();
+const pulse = (name, amount = 4, time = 0.35) => flash.set(name, { amount, t: time, d: time });
+
+// ---------- cámara
+const VIEWS = {
+  player: [T(0.024, -1.30, 0.95), T(0.024, -0.10, -0.10)],
+  top: [T(0.024, -0.071, 2.25), T(0.024, -0.07, 0.0)],
+  show: [T(1.9, -1.75, 0.95), T(0.024, 0.02, -0.36)],
+};
+let camAnim = null;
+function goView(k, instant) {
+  const [p, t] = VIEWS[k], s = Math.max(1, 1.15 / camera.aspect);
+  const to = t.clone().add(p.clone().sub(t).multiplyScalar(s));
+  document.querySelectorAll('[data-cam]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cam === k));
+  if (instant) { camera.position.copy(to); controls.target.copy(t); controls.update(); return; }
+  camAnim = { p0: camera.position.clone(), t0: controls.target.clone(), p1: to, t1: t, u: 0 };
+}
+goView('player', true);
+document.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => goView(b.dataset.cam));
+
+const toggle = (id, fn) => { const b = $(id); b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); fn(on); }; };
+toggle('tGlass', on => glass.visible = on);
+toggle('tBloom', on => bloom.enabled = on);
+toggle('tSpin', on => controls.autoRotate = on);
+
+// ---------- flippers, spinner y lanzador
+const FL = (n, dir) => ({ nodes: [N(n), N(n + '_rubber')], dir, a: 0, on: false, was: false });
+const flip = { left: FL('flipper_left', 1), right: FL('flipper_right', -1), upper: FL('flipper_upper', -1) };
+const spinner = N('spinner');
+let spinV = 0;
+const plunger = ['plunger_knob', 'plunger_rod', 'plunger_tip', 'plunger_spring'].map(N);
+const ball = N('ball'), BALL0 = ball.position.clone();
+let pull = 0, pulling = false;
+
+// ---------- bola guiada (sin física: recorridos predefinidos sobre la geometría)
+const P = pts => pts.map(p => T(...p));
+const ORBIT = [[0.263, 0.342], [0.234, 0.4215], [0.180, 0.486], [0.107, 0.528], [0.024, 0.543], [0.012, 0.50], [0.010, 0.43], [0.008, 0.37], [0.012, 0.30], [0.035, 0.212], [0.115, 0.175], [0.150, 0.10], [0.152, 0.03], [0.12, -0.04], [0.07, -0.13], [0.02, -0.26]];
+const CATCH = { left: [[-0.03, -0.33], [-0.062, -0.396]], right: [[0.05, -0.33], [0.062, -0.396]] };
+const ROLL = { left: [[-0.062, -0.396], [-0.045, -0.405], [-0.030, -0.416]], right: [[0.062, -0.396], [0.045, -0.405], [0.030, -0.416]] };
+const DRAIN = s => [[s * 0.03, -0.416], [s * 0.012, -0.44], [0, -0.47], [0, -0.50, -0.02]];
+// Rampa: B-spline cúbica abierta con los mismos puntos de control que nurbs() en pinball.sculta.
+const RAMP_CP = [[-0.125, -0.075, 0.0], [-0.125, 0.05, 0.022], [-0.125, 0.16, 0.055], [-0.125, 0.240, 0.066], [-0.215, 0.240, 0.066], [-0.215, 0.16, 0.062], [-0.215, 0.0, 0.052], [-0.215, -0.10, 0.042]];
+function bspline(cp, n) {
+  const k = [0, 0, 0, 0, 0.2, 0.4, 0.6, 0.8, 1, 1, 1, 1], out = [];
+  for (let s = 0; s <= n; s++) {
+    const u = Math.min(s / n, 0.999999);
+    let i = 3; while (u >= k[i + 1]) i++;
+    const d = [0, 1, 2, 3].map(j => cp[i - 3 + j].slice());
+    for (let r = 1; r <= 3; r++) for (let j = 3; j >= r; j--) {
+      const a = (u - k[i - 3 + j]) / (k[i + 1 + j - r] - k[i - 3 + j]);
+      for (let c = 0; c < 3; c++) d[j][c] = (1 - a) * d[j - 1][c] + a * d[j][c];
+    }
+    out.push([d[3][0], d[3][1], d[3][2] + 0.003 + BR]);
+  }
+  return out;
+}
+const RAMP = [[-0.10, -0.25], [-0.122, -0.14], ...bspline(RAMP_CP, 40), [-0.213, -0.155, 0.052], [-0.183, -0.172, 0.026], [-0.186, -0.22], [-0.186, -0.30], [-0.186, -0.347], [-0.15, -0.3675], [-0.115, -0.388], [-0.062, -0.396]];
+const RIGHT_LANE = [[0.10, -0.25], [0.15, -0.14], [0.207, -0.07], [0.207, 0.03], [0.207, 0.12], [0.222, 0.19], [0.236, 0.235], [0.252, 0.28]];
+const LAUNCH = [[0.265, -0.515], [0.265, -0.2], [0.265, 0.15], [0.265, 0.236]];
+
+const B = { mode: 'ready', path: null, u: 0, speed: 0, side: 'left', next: null };
+function run(pts, speed, next) {
+  B.path = new THREE.CatmullRomCurve3(P(pts), false, 'centripetal');
+  B.u = 0; B.speed = speed / B.path.getLength(); B.next = next; B.mode = 'move';
+}
+const tail = side => [...ORBIT, ...CATCH[side]];
+const toFlipper = side => () => { B.side = side; B.mode = 'roll'; B.u = 0; B.path = new THREE.CatmullRomCurve3(P(ROLL[side])); say(`Bola en el flipper ${side === 'left' ? 'izquierdo' : 'derecho'}: ¡dispara!`); };
+const randSide = () => Math.random() < 0.5 ? 'left' : 'right';
+function shoot(side) {
+  const here = [ball.position.x, -ball.position.z];
+  if (side === 'left') { run([here, ...RAMP], 1.1, toFlipper('left')); say('¡Rampa!'); }
+  else { const s = randSide(); run([here, ...RIGHT_LANE, ...tail(s)], 1.2, toFlipper(s)); say('Carril del spinner'); }
+}
+function drain() {
+  run(DRAIN(B.side === 'left' ? -1 : 1), 0.5, () => { B.mode = 'gone'; ball.visible = false; say('Bola perdida'); setTimeout(reset, 1200); });
+}
+function reset() { ball.position.copy(BALL0); ball.visible = true; B.mode = 'ready'; say('Mantén Lanzar (o Espacio) y suelta para sacar la bola'); }
+
+// Zonas que puntúan e iluminan cuando la bola pasa cerca (coordenadas de mesa).
+const ZONES = [
+  { x: -0.065, y: 0.245, r: 0.07, pts: 1000, fx: () => pulse('cap_red', 5) },
+  { x: 0.075, y: 0.25, r: 0.07, pts: 1000, fx: () => pulse('cap_red', 5) },
+  { x: 0.005, y: 0.165, r: 0.07, pts: 1000, fx: () => pulse('cap_red', 5) },
+  { x: 0.010, y: 0.425, r: 0.03, pts: 500, fx: () => pulse('insert_lime', 4, 0.8) },
+  { x: 0.152, y: 0.03, r: 0.03, pts: 250, fx: () => pulse('target_orange', 6) },
+  { x: 0.207, y: 0.03, r: 0.025, pts: 100, fx: () => { spinV = 40; } },
+  { x: -0.17, y: 0.24, r: 0.05, pts: 5000, fx: () => { pulse('ramp_amber', 5, 1); pulse('title_gold', 2, 1); } },
+];
+const hit = new Map();
+let score = 0;
+const say = t => $('msg').textContent = t;
+const addPts = n => { score += n; $('pts').textContent = score.toLocaleString('es-ES'); };
+
+// ---------- entrada
+const press = (k, on) => {
+  if (k === 'L') flip.left.on = on;
+  if (k === 'R') flip.right.on = flip.upper.on = on;
+  if (k === 'P') {
+    if (on && B.mode === 'ready') { pulling = true; $('launch').classList.add('armed'); }
+    if (!on && pulling) {
+      pulling = false; $('launch').classList.remove('armed');
+      const power = Math.max(pull / 0.035, 0.35), s = randSide();
+      spinV = 25;
+      run([[0.265, -0.515 - pull], ...LAUNCH.slice(1), ...tail(s)], 0.6 + power * 0.9, toFlipper(s));
+      say('¡En juego!');
+    }
+  }
+};
+const KEYS = { KeyZ: 'L', ArrowLeft: 'L', ShiftLeft: 'L', KeyM: 'R', ArrowRight: 'R', ShiftRight: 'R', Space: 'P', ArrowDown: 'P' };
+addEventListener('keydown', e => { const k = KEYS[e.code]; if (!k) return; e.preventDefault(); if (!e.repeat) press(k, true); });
+addEventListener('keyup', e => { const k = KEYS[e.code]; if (!k) return; e.preventDefault(); press(k, false); });
+const hold = (id, k) => {
+  const b = $(id);
+  b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); press(k, true); });
+  for (const ev of ['pointerup', 'pointercancel']) b.addEventListener(ev, () => press(k, false));
+};
+hold('fl', 'L'); hold('fr', 'R'); hold('launch', 'P');
+
+// ---------- bucle
+const clock = new THREE.Clock();
+const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+let time = 0;
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05); time += dt;
+
+  if (camAnim) {
+    camAnim.u = Math.min(1, camAnim.u + dt / 0.9);
+    const e = ease(camAnim.u);
+    camera.position.lerpVectors(camAnim.p0, camAnim.p1, e);
+    controls.target.lerpVectors(camAnim.t0, camAnim.t1, e);
+    if (camAnim.u >= 1) camAnim = null;
+  }
+  controls.update();
+
+  for (const f of Object.values(flip)) {
+    const goal = f.on ? 0.95 : 0, k = 1 - Math.pow(f.on ? 1e-12 : 1e-5, dt);
+    f.a += (goal - f.a) * k;
+    for (const n of f.nodes) n.rotation.y = f.dir * f.a;
+  }
+  spinV *= Math.pow(0.35, dt); spinner.rotation.x += spinV * dt;
+
+  // lanzador
+  pull = pulling ? Math.min(0.035, pull + dt * 0.05) : Math.max(0, pull - dt * 0.6);
+  plunger.forEach((n, i) => n.position.z = pull * (i === 3 ? 0.5 : 1));
+  if (B.mode === 'ready') ball.position.z = BALL0.z + pull;
+
+  // bola
+  if (B.mode === 'move') {
+    B.u = Math.min(1, B.u + B.speed * dt);
+    ball.position.copy(B.path.getPointAt(B.u));
+    if (B.u >= 1) B.next();
+  } else if (B.mode === 'roll') {
+    const f = flip[B.side];
+    if (f.on && !f.was) shoot(B.side);
+    else if (!f.on) {
+      B.u = Math.min(1, B.u + dt / 1.6);
+      ball.position.copy(B.path.getPointAt(B.u));
+      if (B.u >= 1) drain();
+    }
+  }
+  for (const f of Object.values(flip)) f.was = f.on;
+
+  if (B.mode === 'move' || B.mode === 'roll') {
+    const bx = ball.position.x, by = -ball.position.z;
+    ZONES.forEach((z, i) => {
+      const near = Math.hypot(bx - z.x, by - z.y) < z.r;
+      if (near && !hit.get(i)) { addPts(z.pts); z.fx(); }
+      hit.set(i, near);
+    });
+  }
+
+  // luces: persecución suave de insertos + destellos
+  let j = 0;
+  for (const [name, m] of glow) {
+    let v = base.get(name);
+    if (name.startsWith('insert_') || name === 'star_blue' || name === 'galaxy_core') v *= 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(time * 3 - j * 0.9));
+    const fx = flash.get(name);
+    if (fx) { v += fx.amount * (fx.t / fx.d); fx.t -= dt; if (fx.t <= 0) flash.delete(name); }
+    m.emissiveIntensity = v; j++;
+  }
+
+  composer.render();
+  requestAnimationFrame(tick);
+}
+$('load').classList.add('done');
+tick();
+} catch (e) { fail(e); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+OK [4.02ms] parts=4
+- cruz: V=48 F=26 WT=ok NM=0 B=0 g=0 vol=8.25e-8 bbox=[-0.01,-0.00,0.01]..[0.01,-0.00,0.04] size=[0.01,0.00,0.02]
+  tags: bottom(1) side(24) top(1)
+- grietas: V=36 F=22 WT=ok NM=0 B=0 g=0 vol=2.23e-9 bbox=[-0.01,-0.00,0.03]..[0.01,-0.00,0.04] size=[0.02,0.00,0.01]
+  tags: bottom(2) side(18) top(2)
+- losa: V=126 F=248 WT=ok NM=0 B=0 g=0 vol=8.20e-6 bbox=[-0.01,-0.00,0.01]..[0.01,0.00,0.05] size=[0.03,0.01,0.04]
+  tags: bottom(70) side(130) top(48)
+- zocalo: V=12 F=10 WT=ok NM=0 B=0 g=0 vol=2.85e-6 bbox=[-0.02,-0.01,0.00]..[0.02,0.01,0.01] size=[0.04,0.02,0.01]
+  tags: bevel(4) bottom(1) side(4) top(1)
+diff: +cruz (vol=8.25e-8); +grietas (vol=2.23e-9); +losa (vol=8.20e-6); +zocalo (vol=2.85e-6)
+lint[WARN|FLOATING_SHELL]: grietas: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: cruz<->losa: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: grietas<->losa: parts volumetrically interpenetrate (add clearance or boolean-union)

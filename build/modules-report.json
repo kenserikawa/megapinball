@@ -1,0 +1,138 @@
+{
+  "alambre_bajada": {
+    "errores": [],
+    "partes": 5
+  },
+  "alambre_curva": {
+    "errores": [],
+    "partes": 4
+  },
+  "bloqueo_elevado": {
+    "errores": [],
+    "partes": 9
+  },
+  "boca_monstruo": {
+    "errores": [],
+    "partes": 6
+  },
+  "brasero": {
+    "errores": [],
+    "partes": 6
+  },
+  "bumper": {
+    "errores": [],
+    "partes": 6
+  },
+  "bumper_caldero": {
+    "errores": [],
+    "partes": 6
+  },
+  "calles_superiores": {
+    "errores": [],
+    "partes": 8
+  },
+  "candelabro": {
+    "errores": [],
+    "partes": 7
+  },
+  "compuerta": {
+    "errores": [],
+    "partes": 6
+  },
+  "craneo_cuernos": {
+    "errores": [],
+    "partes": 7
+  },
+  "cripta": {
+    "errores": [],
+    "partes": 11
+  },
+  "desvio_rampa": {
+    "errores": [],
+    "partes": 5
+  },
+  "diana": {
+    "errores": [],
+    "partes": 5
+  },
+  "diana_suelta": {
+    "errores": [],
+    "partes": 4
+  },
+  "flipper_lateral": {
+    "errores": [],
+    "partes": 5
+  },
+  "flipper_superior": {
+    "errores": [],
+    "partes": 5
+  },
+  "lapida": {
+    "errores": [],
+    "partes": 4
+  },
+  "obelisco": {
+    "errores": [],
+    "partes": 4
+  },
+  "ojo_foso": {
+    "errores": [],
+    "partes": 5
+  },
+  "orbita_entrada": {
+    "errores": [],
+    "partes": 5
+  },
+  "pentagrama_suelo": {
+    "errores": [],
+    "partes": 4
+  },
+  "portal": {
+    "errores": [],
+    "partes": 8
+  },
+  "poste_goma": {
+    "errores": [],
+    "partes": 4
+  },
+  "puente_alambre": {
+    "errores": [],
+    "partes": 5
+  },
+  "rampa_curva": {
+    "errores": [],
+    "partes": 6
+  },
+  "rampa_entrada": {
+    "errores": [],
+    "partes": 4
+  },
+  "rampa_horquilla": {
+    "errores": [],
+    "partes": 6
+  },
+  "rampa_recta": {
+    "errores": [],
+    "partes": 6
+  },
+  "rampa_s": {
+    "errores": [],
+    "partes": 6
+  },
+  "scoop_calavera": {
+    "errores": [],
+    "partes": 6
+  },
+  "sling_lateral": {
+    "errores": [],
+    "partes": 6
+  },
+  "spinner": {
+    "errores": [],
+    "partes": 4
+  },
+  "zona_baja": {
+    "errores": [],
+    "partes": 30
+  }
+}

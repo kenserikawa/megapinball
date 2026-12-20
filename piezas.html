@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de piezas</title>
+<meta name="claude:search" content="Catálogo visual de todas las piezas de una mesa de pinball modelada con Sculta. Cada pieza aparece como miniatura 3D agrupada por familia; al elegir una se ve aislada o en su sitio dentro de la mesa, con alambre, caja, cuadrícula de escala, medidas, triángulos, materiales y avisos del lint. Se busca por nombre o material y se recorre con las flechas. Estilo de despiece de manual de servicio: papel blanco, tinta negra y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a modeller checking every part, precise and quiet
+   IDEA the illustrated parts catalogue at the back of a pinball service manual
+   PICTURE the chosen part in 3D, large, with its spec tag beneath; a thumbnail of every part beside it
+   COLOUR paper white, ink black header band, signal red for the selection and for faults
+   TYPE Barlow Condensed 600 for names and titles + Barlow for text
+   LAYOUT laptop: viewer over spec on the left, catalogue scrolling on the right; phone: title, sticky viewer, spec, catalogue */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141414,#ececec);--dim:light-dark(#5a5a5a,#a2a3a8);--line:light-dark(#dcdcdc,#2c2d31);--well:light-dark(#efefed,#1b1c20);--band:light-dark(#141414,#1f2024);--red:light-dark(#c8102e,#ff5566);--sel:light-dark(#fff0f2,#2b1619)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header{background:var(--band);color:#f3f3f3;padding:12px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+h1{margin:0;font:600 clamp(28px,3vw,36px)/1.05 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+.meta{margin:3px 0 0;color:#bdbdbd;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(min-width:1180px){.tools{flex-wrap:nowrap}.tools>*{flex:none}}
+input,select,button{font:500 16px/1 Barlow,system-ui,sans-serif;min-height:44px;border-radius:8px}
+header input,header select,.hb{background:#2a2b2e;color:#f3f3f3;border:1px solid #4a4b50;padding:0 12px}
+header input{width:min(230px,100%)}
+.hb{cursor:pointer}
+.hb:hover{background:#36373b}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,34vw,500px);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage cat" "spec cat";min-height:0}
+.stage{grid-area:stage;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--well);min-height:280px;overflow:hidden}
+.view{position:relative;min-height:0}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 4px}
+.vbar>*{flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{flex:none;border:0;border-radius:0;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.tg,.seg button{background:var(--bg);color:var(--ink);padding:0 12px;cursor:pointer;white-space:nowrap}
+.tg{border:1px solid var(--line)}
+.tg:hover,.seg button:hover{background:var(--well)}
+[aria-pressed=true].tg,.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.scale{position:absolute;left:14px;bottom:10px;margin:0;font-size:14px;color:var(--dim);pointer-events:none}
+.status{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;color:var(--dim);background:var(--well);z-index:3}
+.status[hidden]{display:none}
+.spec{grid-area:spec;border-top:1px solid var(--line);padding:14px max(16px,1.6vw) 16px;max-height:44vh;overflow:auto;container-type:inline-size}
+.sin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 28px}
+#more{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 28px}
+@container (min-width:780px){.sin{grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1.25fr)}#more{grid-column:auto;display:block}}
+@container (max-width:480px){.sin,#more{grid-template-columns:minmax(0,1fr)}}
+h2{margin:0;font:600 clamp(26px,2.6vw,34px)/1.05 "Barlow Condensed",Barlow,sans-serif;overflow-wrap:anywhere}
+.sub{margin:4px 0 10px;color:var(--dim);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.sq{width:44px;padding:0;font-size:20px}
+.figs{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;font-size:15px;align-content:start}
+dt{color:var(--dim)}
+dd{margin:0;font-variant-numeric:tabular-nums}
+dd small{display:block;color:var(--dim);font-size:13px}
+.nw{white-space:nowrap}
+.k{margin:0 0 4px;font-weight:600;font-size:14px;color:var(--dim)}
+.blk{margin:0 0 12px}
+.bad{color:var(--red);font-style:normal;font-weight:600}
+.mat{display:inline-flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0 12px 0 8px;cursor:pointer;text-align:left}
+.mat:hover{background:var(--well)}
+.sw{flex:none;width:20px;height:20px;border-radius:4px;border:1px solid var(--line)}
+.mat small{color:var(--dim);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 0}
+.chip{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--red)}
+.lint{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.lint b{font-weight:600}
+.lint span{color:var(--dim)}
+.note{margin:0;color:var(--dim);font-size:14px}
+.cat{grid-area:cat;overflow:auto;border-left:1px solid var(--line);padding:0 14px 28px}
+.cathead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 2px}
+.cathead p{margin:0;color:var(--dim);font-size:14px}
+.fam{position:sticky;top:0;z-index:1;background:var(--bg);margin:0 0 8px;padding:14px 0 6px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:baseline;font:600 18px/1.1 "Barlow Condensed",Barlow,sans-serif;overflow-wrap:anywhere}
+.fam span{color:var(--dim);font:500 13px Barlow,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.card{display:grid;gap:2px;align-content:start;padding:6px 6px 8px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer;scroll-margin:56px 0 12px}
+.card:hover{border-color:var(--dim)}
+.card[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:var(--sel)}
+.card canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--well);border-radius:5px;margin-bottom:3px}
+.card b{font:600 15px/1.15 "Barlow Condensed",Barlow,sans-serif;overflow-wrap:anywhere}
+.card small{font-size:13px;line-height:1.3;color:var(--dim)}
+.empty{color:var(--dim);padding:24px 0}
+body.drop::after{content:"Suelta aquí un .glb (y, si quieres, su eval.log)";position:fixed;inset:12px;display:grid;place-content:center;border:3px dashed var(--red);border-radius:16px;background:color-mix(in srgb,var(--bg) 88%,transparent);font:600 26px "Barlow Condensed",sans-serif;color:var(--ink);z-index:9}
+@media(max-width:899px){
+  html,body{height:auto}
+  body{display:block}
+  main{display:block}
+  .stage{position:sticky;top:0;z-index:4;height:46svh;min-height:240px;border-bottom:1px solid var(--line)}
+  .spec{max-height:none;border-top:0}
+  .cat{overflow:visible;border-left:0;border-top:1px solid var(--line);padding:0 max(16px,2vw) 28px}
+  .fam{position:static}
+  .card{scroll-margin:calc(46svh + 12px) 0 12px}
+}
+@media(max-width:600px){
+  .stage{height:42svh}
+  .vbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 8px 4px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{scroll-margin:calc(42svh + 12px) 0 12px}
+  header input{width:100%}
+  .tools{width:100%}
+  .tools select{flex:1}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Catálogo de piezas</h1>
+    <p class="meta" id="meta">Cargando el modelo de la mesa…</p>
+  </div>
+  <div class="tools" role="search">
+    <input id="q" type="search" placeholder="Buscar pieza o material" aria-label="Buscar pieza o material" autocomplete="off" spellcheck="false">
+    <select id="flt" aria-label="Filtro" title="Filtrar piezas"></select>
+    <select id="sort" aria-label="Orden">
+      <option value="fam">Por familia</option>
+      <option value="name">Por nombre</option>
+      <option value="tris">Más triángulos</option>
+      <option value="size">Más grandes</option>
+    </select>
+    <button id="open" class="hb" type="button">Abrir GLB…</button>
+    <input id="file" type="file" accept=".glb,.log,.txt" multiple hidden>
+  </div>
+</header>
+
+<main>
+  <section class="stage" aria-label="Vista 3D de la pieza elegida">
+    <div class="vbar">
+      <div class="seg" role="group" aria-label="Modo de vista">
+        <button type="button" data-mode="solo" aria-pressed="true">Aislada</button>
+        <button type="button" data-mode="mesa" aria-pressed="false">En la mesa</button>
+      </div>
+      <div class="seg" role="group" aria-label="Ayudas">
+        <button type="button" data-opt="wire" aria-pressed="false">Alambre</button>
+        <button type="button" data-opt="box" aria-pressed="false">Caja</button>
+        <button type="button" data-opt="grid" aria-pressed="true">Cuadrícula</button>
+        <button type="button" data-opt="spin" aria-pressed="false">Giro</button>
+      </div>
+      <button type="button" class="tg" id="fit">Encuadrar</button>
+    </div>
+    <div class="view" id="stage"><p class="scale" id="scale"></p></div>
+    <div class="status" id="status"><span>Cargando el visor…</span></div>
+  </section>
+
+  <section class="spec" aria-label="Ficha de la pieza">
+    <div class="sin">
+      <div>
+        <h2 id="pName" aria-live="polite">—</h2>
+        <p class="sub" id="pSub"></p>
+        <div class="nav">
+          <button type="button" class="tg sq" id="prev" aria-label="Pieza anterior" title="Anterior (←)">←</button>
+          <button type="button" class="tg sq" id="next" aria-label="Pieza siguiente" title="Siguiente (→)">→</button>
+          <button type="button" class="tg" id="copy">Copiar nombre</button>
+        </div>
+      </div>
+      <dl class="figs" id="figs"></dl>
+      <div id="more"></div>
+    </div>
+  </section>
+
+  <section class="cat" aria-label="Todas las piezas">
+    <div class="cathead"><p id="count"></p><button type="button" class="tg" id="clear" hidden>Quitar filtros</button></div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script type="module">
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const nf = (v, d = 1) => v.toLocaleString('es-ES', { maximumFractionDigits: d });
+const mm = m => nf(m * 1000, m < 0.1 ? 1 : 0);
+const mmS = m => (m < -0.00005 ? '−' : '') + nf(Math.abs(m) * 1000, 1);
+const kilo = n => n < 1000 ? String(n) : nf(n / 1000, 1) + ' k';
+const statusEl = $('status');
+const say = t => { statusEl.hidden = !t; statusEl.firstElementChild.textContent = t || ''; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+try {
+const THREE = await import('three');
+const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+const V = () => new THREE.Vector3();
+
+// ---------- escena: visor grande y un segundo renderizador para las miniaturas
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.setClearColor(0, 0);
+stage.prepend(renderer.domElement);
+const TW = 288, TH = 216;
+const thumbR = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+thumbR.setSize(TW, TH, false);
+thumbR.toneMapping = THREE.ACESFilmicToneMapping;
+thumbR.setClearColor(0, 0);
+const scene = new THREE.Scene();
+const envMain = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const envThumb = new THREE.PMREMGenerator(thumbR).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environment = envMain;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x404048, 0.5));
+const key = new THREE.DirectionalLight(0xffffff, 1.5);
+key.position.set(0.6, 1.2, 0.9);
+scene.add(key);
+
+const cam = new THREE.PerspectiveCamera(32, 1, 0.001, 50);
+const tcam = new THREE.PerspectiveCamera(30, TW / TH, 0.001, 50);
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true;
+controls.autoRotateSpeed = 1.4;
+const RED = 0xe0243a;
+const ghost = new THREE.MeshStandardMaterial({ color: 0x8c8c8c, roughness: 1, transparent: true, opacity: 0.13, depthWrite: false });
+const wireMat = new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.55 });
+
+// ---------- estado
+let P = [], byName = new Map(), shown = [], queue = [], root = null, lint = null, cur = null, source = '';
+let mode = 'solo', dirty = true, anim = null, grid = null, boxH = null, wire = null;
+const opt = { wire: false, box: false, grid: true, spin: false };
+const cache = new Map();
+const hasPivot = p => !!p.x && p.x.pivot && p.x.pivot !== 'origin';
+const FILTERS = {
+  all: ['Todas', () => true],
+  lint: ['Con avisos', p => !!lint?.get(p.name)],
+  cross: ['Se cruzan', p => !!lint?.get(p.name)?.some(w => w.other)],
+  pivot: ['Con pivote', hasPivot],
+  inst: ['Instancias', p => !!p.inst],
+  open: ['No estancas', p => p.x?.watertight === false],
+};
+const LINT = { FLOATING_SHELL: 'Cáscaras sueltas', THIN_WALL: 'Pared muy fina', EXTREME_ASPECT: 'Proporción extrema', PART_INTERSECTION: 'Se cruza con', GRAZING_GAP: 'Microhueco con', DEGENERATE_FACES: 'Caras degeneradas' };
+
+// ---------- carga: build/pinball.glb por fetch o, con file://, build/pinball-data.js
+async function fetchBuf(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    say(`Cargando el modelo… ${nf(got / 1048576)} MB` + (total ? ` de ${nf(total / 1048576)} MB` : ''));
+  }
+  const u = new Uint8Array(got);
+  let o = 0;
+  for (const p of parts) { u.set(p, o); o += p.length; }
+  return u;
+}
+const isGLB = u => u.length > 12 && u[0] === 0x67 && u[1] === 0x6c && u[2] === 0x54 && u[3] === 0x46;
+const script = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('falta ' + src + ': ejecuta ./build.sh')); document.head.append(s); });
+async function defaultGLB() {
+  try { const u = await fetchBuf('build/pinball.glb'); if (isGLB(u)) return u.buffer; } catch {}
+  say('Cargando el modelo…');
+  await script('build/pinball-data.js');
+  const b = atob(window.PINBALL_GLB_B64), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u.buffer;
+}
+async function defaultLint() {
+  try { const r = await fetch('build/eval.log'); if (r.ok) { const t = await r.text(); if (/parts=\d+/.test(t.slice(0, 200))) return t; } } catch {}
+  try { await script('build/eval-data.js'); return window.PINBALL_EVAL_LOG || null; } catch { return null; }
+}
+function parseLint(txt) {
+  if (!txt) return null;
+  const L = new Map(), add = (n, w) => (L.get(n) || L.set(n, []).get(n)).push(w);
+  for (const line of txt.split('\n')) {
+    const m = line.match(/^lint\[(\w+)\|(\w+)\]: ([\w.]+)(?:<->([\w.]+))?: (.*)$/);
+    if (!m) continue;
+    const [, , code, a, b, msg] = m;
+    if (b) { add(a, { code, other: b, msg }); add(b, { code, other: a, msg }); } else add(a, { code, msg });
+  }
+  return L;
+}
+
+// ---------- análisis de malla (vértices soldados, estanqueidad, cáscaras, volumen)
+function analyze(g) {
+  const pos = g.attributes.position, idx = g.index, n = idx ? idx.count : pos.count;
+  const ids = new Map(), w = new Uint32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) {
+    const k = pos.getX(i) + ',' + pos.getY(i) + ',' + pos.getZ(i);
+    let id = ids.get(k);
+    if (id === undefined) { id = ids.size; ids.set(k, id); }
+    w[i] = id;
+  }
+  const N = ids.size, up = new Int32Array(N).map((_, i) => i);
+  const find = i => { while (up[i] !== i) { up[i] = up[up[i]]; i = up[i]; } return i; };
+  const E = new Map(), a = V(), b = V(), c = V(), t = V();
+  let vol = 0;
+  for (let f = 0; f < n; f += 3) {
+    const i0 = idx ? idx.getX(f) : f, i1 = idx ? idx.getX(f + 1) : f + 1, i2 = idx ? idx.getX(f + 2) : f + 2;
+    a.fromBufferAttribute(pos, i0); b.fromBufferAttribute(pos, i1); c.fromBufferAttribute(pos, i2);
+    vol += a.dot(t.crossVectors(b, c)) / 6;
+    const v = [w[i0], w[i1], w[i2]];
+    for (let e = 0; e < 3; e++) {
+      const p = v[e], q = v[(e + 1) % 3], k = p < q ? p * N + q : q * N + p;
+      E.set(k, (E.get(k) || 0) + 1);
+      up[find(p)] = find(q);
+    }
+  }
+  let open = 0, nm = 0;
+  for (const c2 of E.values()) { if (c2 === 1) open++; else if (c2 > 2) nm++; }
+  const roots = new Set();
+  for (let i = 0; i < N; i++) roots.add(find(i));
+  return { verts: N, tris: n / 3, vol: Math.abs(vol), open, nm, comps: roots.size, wt: open === 0 && nm === 0 };
+}
+const stats = p => cache.get(p.geo) || cache.set(p.geo, analyze(p.geo)).get(p.geo);
+
+// ---------- modelo -> piezas, familias y tarjetas
+function useModel(gltf) {
+  if (root) {
+    scene.remove(root);
+    root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  }
+  for (const h of [grid, boxH]) if (h) { h.removeFromParent(); h.geometry.dispose(); }
+  grid = boxH = wire = cur = null;
+  cache.clear();
+  root = gltf.scene;
+  scene.add(root);
+  root.updateMatrixWorld(true);
+  P = [];
+  const mats = new Set();
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const box = new THREE.Box3().setFromObject(o, true), s = box.getSize(V());
+    const g = o.geometry, x = o.userData.sculta || null;
+    P.push({ name: o.name, obj: o, mat: o.material, geo: g, x, box, dim: Math.max(s.x, s.y, s.z), tris: x?.tris ?? (g.index ? g.index.count : g.attributes.position.count) / 3 });
+    mats.add(o.material);
+  });
+  for (const m of mats) {
+    if (m.transmission > 0) { m.transmission = 0; m.transparent = true; m.opacity = 0.45; }
+    if (m.transparent) { m.opacity = Math.max(m.opacity, 0.32); m.depthWrite = false; }
+  }
+  byName = new Map(P.map(p => [p.name, p]));
+  const sameGeo = new Map();
+  for (const p of P) (sameGeo.get(p.geo) || sameGeo.set(p.geo, []).get(p.geo)).push(p);
+  for (const p of P) { const s = sameGeo.get(p.geo); p.inst = s.length > 1 ? s : null; }
+  // Familia: el prefijo (hasta un "_") que comparte con otras piezas; si no comparte ninguno, "suelta".
+  const tok = new Map();
+  for (const p of P) { const t = p.name.split('_')[0]; (tok.get(t) || tok.set(t, []).get(t)).push(p); }
+  for (const arr of tok.values()) {
+    const parts = arr.map(p => p.name.split('_'));
+    let k = 1;
+    while (arr.length > 1 && parts.every(s => s.length > k && s[k] === parts[0][k])) k++;
+    for (const p of arr) p.fam = arr.length > 1 ? parts[0].slice(0, k).join('_') : null;
+  }
+  for (const p of P) {
+    const b = document.createElement('button'), c = document.createElement('canvas'), nm = document.createElement('b'), sm = document.createElement('small');
+    b.type = 'button'; b.className = 'card'; b.setAttribute('aria-pressed', 'false');
+    c.width = TW; c.height = TH;
+    nm.textContent = p.name;
+    sm.textContent = `${kilo(p.tris)} tri` + (p.inst ? ' · instancia' : '');
+    if (p.x?.watertight === false) { const e = document.createElement('em'); e.className = 'bad'; e.textContent = ' · no estanca'; sm.append(e); }
+    b.append(c, nm, sm);
+    b.onclick = () => select(p, 'click');
+    b._p = p; p.card = b; p.ctx = c.getContext('2d'); p.seen = false;
+    seenIO.observe(b);
+  }
+  queue = P.slice();
+  const totT = P.reduce((s, p) => s + p.tris, 0);
+  $('meta').textContent = `${P.length} piezas · ${sameGeo.size} mallas · ${mats.size} materiales · ${kilo(totT)} triángulos · ${source}`;
+}
+const seenIO = new IntersectionObserver(es => { for (const e of es) e.target._p.seen = e.isIntersecting; });
+
+function setLint(txt) {
+  lint = parseLint(txt);
+  const f = $('flt'), was = f.value || 'all';
+  f.innerHTML = Object.entries(FILTERS).map(([k, [label, test]]) => {
+    const n = P.filter(test).length;
+    return k === 'all' || n ? `<option value="${k}">${esc(label)} (${n})</option>` : '';
+  }).join('');
+  f.value = f.querySelector(`[value="${was}"]`) ? was : 'all';
+  renderList();
+  if (cur) spec();
+}
+
+// ---------- catálogo
+function renderList() {
+  const q = $('q').value.trim().toLowerCase(), test = FILTERS[$('flt').value]?.[1] || (() => true), s = $('sort').value;
+  const L = P.filter(p => test(p) && (!q || p.name.toLowerCase().includes(q) || (p.mat.name || '').toLowerCase().includes(q)));
+  const list = $('list');
+  list.replaceChildren();
+  $('clear').hidden = !q && $('flt').value === 'all';
+  $('count').textContent = L.length === P.length ? `${P.length} piezas` : `${L.length} de ${P.length} piezas`;
+  if (!L.length) {
+    shown = [];
+    const e = document.createElement('p'); e.className = 'empty';
+    e.textContent = q ? `Ninguna pieza ni material contiene «${$('q').value.trim()}».` : 'Ninguna pieza cumple el filtro.';
+    list.append(e);
+    return;
+  }
+  const byName2 = (a, b) => a.name.localeCompare(b.name, 'es', { numeric: true });
+  let groups;
+  if (s === 'fam') {
+    const G = new Map();
+    for (const p of L) { const f = p.fam || ''; (G.get(f) || G.set(f, []).get(f)).push(p); }
+    groups = [...G].sort((a, b) => !a[0] - !b[0] || a[0].localeCompare(b[0])).map(([f, arr]) => [f || 'Piezas sueltas', arr.sort(byName2)]);
+  } else {
+    const cmp = { name: byName2, tris: (a, b) => b.tris - a.tris, size: (a, b) => b.dim - a.dim }[s];
+    groups = [[null, L.sort(cmp)]];
+  }
+  shown = groups.flatMap(g => g[1]);
+  for (const [title, arr] of groups) {
+    if (title) {
+      const h = document.createElement('h3'), n = document.createElement('span');
+      h.className = 'fam'; h.textContent = title; n.textContent = arr.length;
+      h.append(n); list.append(h);
+    }
+    const g = document.createElement('div');
+    g.className = 'grid'; g.append(...arr.map(p => p.card));
+    list.append(g);
+  }
+  if (cur) spec();
+}
+
+// ---------- selección, cámara y ayudas
+function viewDir(s) {
+  const t = 0.15 * Math.max(s.x, s.y, s.z);
+  if (s.y < t) return new THREE.Vector3(0.2, 1.5, 0.75).normalize();
+  if (s.z < t) return new THREE.Vector3(0.35, 0.25, 1).normalize();
+  if (s.x < t) return new THREE.Vector3(1, 0.3, 0.4).normalize();
+  return new THREE.Vector3(0.65, 0.6, 1).normalize();
+}
+function frame(animate) {
+  const b = cur.box, s = b.getSize(V()), c = b.getCenter(V());
+  let r = Math.max(s.length() / 2, 0.006);
+  if (mode === 'mesa') r = Math.max(r * 3.2, 0.22);
+  const d = r / Math.sin(THREE.MathUtils.degToRad(cam.fov / 2)) * Math.max(1, 1.1 / cam.aspect);
+  const to = c.clone().add(viewDir(s).multiplyScalar(d));
+  cam.near = d / 200; cam.far = d * 20 + 4; cam.updateProjectionMatrix();
+  controls.minDistance = d * 0.12; controls.maxDistance = d * 6;
+  if (!animate || reduce) { cam.position.copy(to); controls.target.copy(c); controls.update(); anim = null; }
+  else anim = { p0: cam.position.clone(), t0: controls.target.clone(), p1: to, t1: c, u: 0 };
+  dirty = true;
+}
+function helpers() {
+  for (const h of [grid, boxH]) if (h) { h.removeFromParent(); h.geometry.dispose(); }
+  if (wire) wire.removeFromParent();
+  grid = boxH = wire = null;
+  for (const p of P) p.mat.polygonOffset = false;
+  $('scale').textContent = '';
+  if (!cur) return;
+  const b = cur.box, s = b.getSize(V()), c = b.getCenter(V()), m = Math.max(s.x, s.y, s.z);
+  if (opt.grid && mode === 'solo') {
+    const cell = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2].find(st => m / st <= 12) || 0.2;
+    const n = Math.max(4, Math.ceil(m * 1.8 / cell));
+    grid = new THREE.GridHelper(n * cell, n, 0x707070, 0x9a9a9a);
+    Object.assign(grid.material, { transparent: true, opacity: 0.5, depthWrite: false });
+    grid.position.set(c.x, b.min.y - m * 0.003, c.z);
+    scene.add(grid);
+    $('scale').textContent = 'Cuadrícula de ' + (cell >= 0.01 ? nf(cell * 100) + ' cm' : nf(cell * 1000) + ' mm');
+  }
+  if (opt.box) { boxH = new THREE.Box3Helper(b, RED); scene.add(boxH); }
+  if (opt.wire) {
+    Object.assign(cur.mat, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    wire = new THREE.Mesh(cur.geo, wireMat);
+    cur.obj.add(wire);
+  }
+  dirty = true;
+}
+function applyView() {
+  for (const p of P) {
+    const on = p === cur;
+    p.obj.visible = on || mode === 'mesa';
+    p.obj.material = on || mode !== 'mesa' ? p.mat : ghost;
+  }
+}
+// how: 'click' (tarjeta), 'key' (flechas), 'nav' (botones, enlaces, #hash), 'init' (carga)
+function select(p, how = 'nav') {
+  if (cur) cur.card.setAttribute('aria-pressed', 'false');
+  cur = p;
+  p.card.setAttribute('aria-pressed', 'true');
+  const wide = matchMedia('(min-width: 900px)').matches;
+  if (p.card.isConnected && (how === 'key' || (wide && how !== 'click'))) p.card.scrollIntoView({ block: 'nearest' });
+  try { history.replaceState(null, '', '#' + p.name.replace(/_/g, '-')); } catch {}
+  applyView(); helpers(); frame(how !== 'init'); spec();
+}
+const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return h ? P.find(p => p.name.replace(/_/g, '-') === h) : null; };
+function step(d, how) {
+  if (!shown.length) return;
+  const i = shown.indexOf(cur);
+  select(shown[i < 0 ? 0 : (i + d + shown.length) % shown.length], how);
+}
+
+// ---------- ficha
+function pivotText(p) {
+  const pv = p.x?.pivot;
+  if (!pv || pv === 'origin') return 'Sin pivote propio';
+  if (pv === 'center') return 'Centro de la pieza';
+  const n = String(pv).match(/-?[\d.]+/g);
+  return n ? n.map(v => mmS(+v)).join(', ') + ' mm' : String(pv);
+}
+function volText(v) {
+  const cm3 = v * 1e6;
+  return cm3 < 0.1 ? nf(v * 1e9, 1) + ' mm³' : nf(cm3, cm3 < 10 ? 2 : 1) + ' cm³';
+}
+function lintText(w) {
+  let m;
+  if (w.code === 'FLOATING_SHELL' && (m = w.msg.match(/(\d+) disconnected/))) return `${m[1]} cáscaras separadas en la misma pieza`;
+  if (w.code === 'THIN_WALL' && (m = w.msg.match(/=([\d.]+) < ([\d.]+)/))) return `grosor ≈ ${nf(m[1] * 1000)} mm (mínimo ${nf(m[2] * 1000)} mm)`;
+  if (w.code === 'EXTREME_ASPECT' && (m = w.msg.match(/\(([\d.]+):1 > ([\d.]+):1\)/))) return `${nf(+m[1], 0)}:1 (máximo ${nf(+m[2], 0)}:1)`;
+  return w.msg;
+}
+function spec() {
+  const p = cur, s = p.box.getSize(V()), c = p.box.getCenter(V()), a = stats(p);
+  const i = shown.indexOf(p);
+  $('pName').textContent = p.name;
+  $('pSub').textContent = (p.fam ? `Familia ${p.fam}` : 'Pieza suelta') + ' · ' + (i < 0 ? 'fuera de la lista filtrada' : `${i + 1} de ${shown.length}`);
+  const wt = p.x ? p.x.watertight : a.wt, nm = p.x ? p.x.non_manifold_edges : a.nm;
+  const rows = [
+    ['Medidas', `<span class="nw">${mm(s.x)} × ${mm(s.z)} × ${mm(s.y)} mm</span><small>ancho × fondo × alto</small>`],
+    ['Centro en la mesa', `<span class="nw">${mmS(c.x)}, ${mmS(-c.z)}, ${mmS(c.y)} mm</span><small>x, y, z de Sculta</small>`],
+    ['Triángulos', nf(p.tris, 0)],
+    ['Vértices', nf(a.verts, 0)],
+    ['Volumen', a.wt ? volText(a.vol) : '—'],
+    ['Cáscaras', String(p.x?.components ?? a.comps)],
+    ['Estanca', wt ? 'Sí' : `<em class="bad">No</em> · ${a.open} bordes abiertos, ${nm} aristas no manifold`],
+    ['Pivote', esc(pivotText(p))],
+  ];
+  $('figs').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const m = p.mat, em = m.emissive && m.emissive.getHex() !== 0 && m.emissiveIntensity > 0;
+  const tags = [em && 'emisivo', m.transparent && 'translúcido', m.metalness > 0.5 && 'metal'].filter(Boolean);
+  const uses = P.filter(q => q.mat === m).length;
+  let h = `<div class="blk"><p class="k">Material</p><button type="button" class="mat" data-m="${esc(m.name || '')}" title="Ver las piezas con este material">`
+    + `<span class="sw" style="background:#${(em ? m.emissive : m.color).getHexString()}"></span><span>${esc(m.name || 'sin nombre')}`
+    + `<small>${tags.length ? ' · ' + tags.join(', ') : ''} · ${uses === 1 ? 'solo esta pieza' : 'en ' + uses + ' piezas'}</small></span></button></div>`;
+  if (p.inst) h += `<div class="blk"><p class="k">Misma malla (${p.inst.length} instancias)</p><div class="chips">${p.inst.filter(q => q !== p).map(q => `<button type="button" class="chip" data-n="${esc(q.name)}">${esc(q.name)}</button>`).join('')}</div></div>`;
+  h += '<div class="blk"><p class="k">Avisos del lint</p>';
+  if (!lint) h += '<p class="note">Sin informe. Abre la página con un servidor (python3 -m http.server) o arrastra build/eval.log.</p>';
+  else {
+    const ws = lint.get(p.name) || [];
+    if (!ws.length) h += '<p class="note">Ninguno.</p>';
+    else {
+      const pairs = new Map(), single = [];
+      for (const w of ws) w.other ? (pairs.get(w.code) || pairs.set(w.code, []).get(w.code)).push(w.other) : single.push(w);
+      h += '<ul class="lint">' + single.map(w => `<li><b>${esc(LINT[w.code] || w.code)}</b> <span>${esc(lintText(w))}</span></li>`).join('')
+        + [...pairs].map(([code, o]) => `<li><b>${esc(LINT[code] || code)}</b><div class="chips">${o.map(n => `<button type="button" class="chip" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div></li>`).join('') + '</ul>';
+    }
+  }
+  $('more').innerHTML = h + '</div>';
+}
+
+// ---------- miniaturas: unas pocas por fotograma, primero las visibles
+const tv = V(), tc = V();
+function thumbs(n) {
+  scene.environment = envThumb;
+  for (const h of [grid, boxH, wire]) if (h) h.visible = false;
+  for (let k = 0; k < n && queue.length; k++) {
+    let i = queue.findIndex(p => p.seen);
+    if (i < 0) i = 0;
+    const p = queue.splice(i, 1)[0];
+    for (const q of P) q.obj.visible = q === p;
+    p.obj.material = p.mat;
+    p.box.getSize(tv); p.box.getCenter(tc);
+    const d = Math.max(tv.length() / 2, 0.004) / Math.sin(THREE.MathUtils.degToRad(tcam.fov / 2)) * 0.92;
+    tcam.position.copy(tc).add(viewDir(tv).multiplyScalar(d));
+    tcam.near = d / 100; tcam.far = d * 10; tcam.updateProjectionMatrix();
+    tcam.lookAt(tc);
+    thumbR.render(scene, tcam);
+    p.ctx.clearRect(0, 0, TW, TH);
+    p.ctx.drawImage(thumbR.domElement, 0, 0);
+  }
+  scene.environment = envMain;
+  for (const h of [grid, boxH, wire]) if (h) h.visible = true;
+  applyView();
+}
+
+// ---------- entrada
+async function load(buf, src, lintTxt) {
+  say('Preparando las piezas…');
+  const gltf = await new Promise((ok, ko) => new GLTFLoader().parse(buf, '', ok, ko));
+  source = src;
+  useModel(gltf);
+  setLint(lintTxt);
+  const pick = fromHash() || P.filter(p => !p.inst && p.dim < 0.3).sort((a, b) => b.tris - a.tris)[0] || P[0];
+  if (pick) select(pick, 'init');
+  say('');
+}
+async function openFiles(fs) {
+  const arr = [...fs], g = arr.find(f => /\.glb$/i.test(f.name)), l = arr.find(f => /\.(log|txt)$/i.test(f.name));
+  try {
+    if (g) await load(await g.arrayBuffer(), g.name, l ? await l.text() : null);
+    else if (l) setLint(await l.text());
+  } catch (err) { say('No se pudo abrir el fichero: ' + (err.message || err)); console.error(err); }
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (cur) { applyView(); helpers(); frame(true); }
+});
+document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+  const k = b.dataset.opt;
+  opt[k] = !opt[k];
+  b.setAttribute('aria-pressed', opt[k]);
+  if (k === 'spin') controls.autoRotate = opt.spin; else helpers();
+  dirty = true;
+});
+$('fit').onclick = () => cur && frame(true);
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('copy').onclick = e => {
+  const b = e.currentTarget;
+  navigator.clipboard.writeText(cur ? cur.name : '').then(() => { b.textContent = 'Copiado'; }, () => { b.textContent = 'No se pudo copiar'; })
+    .finally(() => setTimeout(() => { b.textContent = 'Copiar nombre'; }, 1400));
+};
+$('q').oninput = renderList;
+$('flt').onchange = renderList;
+$('sort').onchange = renderList;
+$('clear').onclick = () => { $('q').value = ''; $('flt').value = 'all'; renderList(); };
+$('more').onclick = e => {
+  const n = e.target.closest('[data-n]'), m = e.target.closest('[data-m]');
+  if (n && byName.get(n.dataset.n)) select(byName.get(n.dataset.n));
+  if (m) { $('q').value = m.dataset.m; renderList(); }
+};
+$('open').onclick = () => $('file').click();
+$('file').onchange = e => { openFiles(e.target.files); e.target.value = ''; };
+addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drop'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
+addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drop'); openFiles(e.dataTransfer.files); });
+addEventListener('hashchange', () => { const p = fromHash(); if (p && p !== cur) select(p); });
+addEventListener('keydown', e => {
+  if (e.target.closest?.('input,select,textarea')) {
+    if (e.key === 'Escape' && e.target.id === 'q') { e.target.value = ''; renderList(); }
+    return;
+  }
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1, 'key'); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1, 'key'); }
+  else if (e.key === '/') { e.preventDefault(); $('q').focus(); }
+});
+controls.addEventListener('change', () => { dirty = true; });
+const stageRO = new ResizeObserver(() => {
+  const w = stage.clientWidth, h = Math.max(stage.clientHeight, 1);
+  renderer.setSize(w, h, false);
+  cam.aspect = w / h; cam.updateProjectionMatrix();
+  dirty = true;
+});
+stageRO.observe(stage);
+
+// ---------- bucle (solo dibuja cuando algo cambia)
+const clock = new THREE.Clock();
+const ease = u => u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (anim) {
+    anim.u = Math.min(1, anim.u + dt / 0.6);
+    const e = ease(anim.u);
+    cam.position.lerpVectors(anim.p0, anim.p1, e);
+    controls.target.lerpVectors(anim.t0, anim.t1, e);
+    if (anim.u >= 1) anim = null;
+    dirty = true;
+  }
+  controls.update();
+  if (queue.length) thumbs(4);
+  if (dirty) { renderer.render(scene, cam); dirty = false; }
+}
+
+tick();
+try {
+  const [buf, lintTxt] = await Promise.all([defaultGLB(), defaultLint()]);
+  await load(buf, 'build/pinball.glb', lintTxt);
+} catch (e) {
+  say('No se pudo cargar la mesa: ' + (e && e.message || e) + '. Puedes abrir o arrastrar un .glb.');
+  $('meta').textContent = 'Sin modelo: ejecuta ./build.sh o abre un .glb.';
+  console.error(e);
+}
+} catch (e) {
+  say('No se pudo cargar el visor 3D: ' + (e && e.message || e));
+  console.error(e);
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+OK [0.63ms] parts=4
+- anim_spinner: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.62e-6 bbox=[-0.02,-0.00,0.02]..[0.02,0.00,0.04] size=[0.05,0.00,0.02]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- guias: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=3.60e-5 bbox=[-0.03,-0.05,0.00]..[0.03,0.05,0.03] size=[0.06,0.10,0.03]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- postes: V=48 F=28 WT=ok NM=0 B=0 g=0 vol=2.43e-6 bbox=[-0.03,-0.00,0.00]..[0.03,0.00,0.04] size=[0.06,0.01,0.04]
+  tags: bottom(2) side(24) top(2)
+- spinner_axle: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=2.04e-7 bbox=[-0.03,-0.00,0.04]..[0.03,0.00,0.04] size=[0.05,0.00,0.00]
+  tags: bottom(1) side(8) top(1)
+diff: +anim_spinner (vol=1.62e-6); +guias (vol=3.60e-5); +postes (vol=2.43e-6); +spinner_axle (vol=2.04e-7)
+lint[WARN|FLOATING_SHELL]: guias: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|FLOATING_SHELL]: postes: 2 disconnected shells in one part (overlap/union or split into named parts)
+lint[WARN|PART_INTERSECTION]: anim_spinner<->spinner_axle: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: guias<->postes: parts volumetrically interpenetrate (add clearance or boolean-union)
+lint[WARN|PART_INTERSECTION]: postes<->spinner_axle: parts volumetrically interpenetrate (add clearance or boolean-union)

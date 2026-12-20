@@ -1,0 +1,3 @@
+[submodule "vendor/sculta"]
+	path = vendor/sculta
+	url = https://github.com/wrong-nebula/sculta.git

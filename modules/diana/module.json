@@ -1,0 +1,127 @@
+{
+  "norma": 2,
+  "id": "diana",
+  "clase": "obstaculo",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros",
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -60,
+    60
+  ],
+  "espejable": true,
+  "altura_max": 0.04,
+  "huella": {
+    "poligono": [
+      [
+        -0.036,
+        -0.004
+      ],
+      [
+        0.036,
+        -0.004
+      ],
+      [
+        0.036,
+        0.015
+      ],
+      [
+        -0.036,
+        0.015
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [],
+  "colisionadores": [
+    {
+      "forma": "caja",
+      "centro": [
+        -0.024,
+        0,
+        0.014
+      ],
+      "medidas": [
+        0.02,
+        0.006,
+        0.028
+      ],
+      "material": "plastico"
+    },
+    {
+      "forma": "caja",
+      "centro": [
+        0,
+        0,
+        0.014
+      ],
+      "medidas": [
+        0.02,
+        0.006,
+        0.028
+      ],
+      "material": "plastico"
+    },
+    {
+      "forma": "caja",
+      "centro": [
+        0.024,
+        0,
+        0.014
+      ],
+      "medidas": [
+        0.02,
+        0.006,
+        0.028
+      ],
+      "material": "plastico"
+    }
+  ],
+  "activos": [
+    {
+      "tipo": "diana",
+      "colisionador": 0,
+      "nodo": "anim_diana_0"
+    },
+    {
+      "tipo": "diana",
+      "colisionador": 1,
+      "nodo": "anim_diana_1"
+    },
+    {
+      "tipo": "diana",
+      "colisionador": 2,
+      "nodo": "anim_diana_2"
+    }
+  ],
+  "eventos": [
+    "golpe"
+  ],
+  "macizos": [
+    {
+      "poligono": [
+        [
+          -0.034,
+          -0.003
+        ],
+        [
+          0.034,
+          -0.003
+        ],
+        [
+          0.034,
+          0.003
+        ],
+        [
+          -0.034,
+          0.003
+        ]
+      ],
+      "alto": 0.028
+    }
+  ]
+}

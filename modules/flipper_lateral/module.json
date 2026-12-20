@@ -1,0 +1,163 @@
+{
+  "norma": 2,
+  "id": "flipper_lateral",
+  "clase": "recorrido",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros",
+    "alta"
+  ],
+  "peso": 1,
+  "giro": [
+    0,
+    0
+  ],
+  "espejable": true,
+  "altura_max": 0.045,
+  "huella": {
+    "poligono": [
+      [
+        0,
+        -0.036
+      ],
+      [
+        0.078,
+        -0.036
+      ],
+      [
+        0.078,
+        0.036
+      ],
+      [
+        0.054,
+        0.115
+      ],
+      [
+        0,
+        0.115
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [
+    {
+      "id": "llegada_alta",
+      "tipo": "alambre",
+      "sentido": "entrada",
+      "pos": [
+        0.0225,
+        0.115,
+        0.046
+      ],
+      "dir": [
+        0,
+        -1,
+        -0.2
+      ],
+      "ancho": 0.03,
+      "final": true
+    }
+  ],
+  "colisionadores": [
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.048,
+          0.06
+        ],
+        [
+          0.048,
+          0.115
+        ]
+      ],
+      "grosor": 0.006,
+      "alto": 0.035,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.048,
+        0.115
+      ],
+      "radio": 0.004,
+      "alto": 0.04,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.048,
+        0.06
+      ],
+      "radio": 0.005,
+      "alto": 0.035,
+      "material": "goma"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.002,
+          0.0725
+        ],
+        [
+          0.004,
+          0.05
+        ],
+        [
+          0.01,
+          0.036
+        ],
+        [
+          0.0175,
+          0.0225
+        ]
+      ],
+      "grosor": 0.004,
+      "alto": 0.04,
+      "material": "metal"
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          0.0225,
+          0.085,
+          0.035
+        ],
+        "medidas": [
+          0.035,
+          0.02,
+          0.07
+        ]
+      },
+      "evento": "paso",
+      "nodo": "zona_lat"
+    }
+  ],
+  "activos": [
+    {
+      "tipo": "flipper",
+      "id": "lat",
+      "mando": "izq",
+      "pivote": [
+        0.0125,
+        0
+      ],
+      "L": 0.058,
+      "r0": 0.0105,
+      "r1": 0.006,
+      "alto": 0.022,
+      "reposo": -28,
+      "arriba": 26.4,
+      "nodo": "anim_flipper_lat"
+    }
+  ],
+  "eventos": [
+    "golpe",
+    "paso"
+  ]
+}

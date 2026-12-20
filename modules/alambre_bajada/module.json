@@ -1,0 +1,172 @@
+{
+  "norma": 2,
+  "id": "alambre_bajada",
+  "clase": "recorrido",
+  "estilo": "infernum",
+  "franjas": [
+    "tiros",
+    "alta"
+  ],
+  "peso": 1.0,
+  "giro": [
+    -180,
+    180
+  ],
+  "espejable": true,
+  "altura_max": 0.125,
+  "huella": {
+    "poligono": [
+      [
+        -0.02,
+        0.07
+      ],
+      [
+        0.02,
+        0.07
+      ],
+      [
+        0.02,
+        -0.07
+      ],
+      [
+        -0.02,
+        -0.07
+      ]
+    ],
+    "margen": 0.032
+  },
+  "agujeros": [],
+  "puertos": [
+    {
+      "id": "entrada",
+      "tipo": "alambre",
+      "sentido": "entrada",
+      "pos": [
+        0,
+        -0.07,
+        0.1
+      ],
+      "dir": [
+        0,
+        1,
+        -0.2857
+      ],
+      "ancho": 0.0278
+    },
+    {
+      "id": "salida",
+      "tipo": "alambre",
+      "sentido": "salida",
+      "pos": [
+        0,
+        0.07,
+        0.06
+      ],
+      "dir": [
+        0,
+        1,
+        -0.2857
+      ],
+      "ancho": 0.0278
+    }
+  ],
+  "colisionadores": [
+    {
+      "forma": "superficie",
+      "nodo": "col_suelo",
+      "material": "metal"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          -0.0155,
+          -0.07
+        ],
+        [
+          -0.0155,
+          0.07
+        ]
+      ],
+      "grosor": 0.0032,
+      "z0": 0.06,
+      "alto": 0.0536,
+      "material": "metal"
+    },
+    {
+      "forma": "muro",
+      "linea": [
+        [
+          0.0155,
+          -0.07
+        ],
+        [
+          0.0155,
+          0.07
+        ]
+      ],
+      "grosor": 0.0032,
+      "z0": 0.06,
+      "alto": 0.0536,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.0,
+        -0.02333
+      ],
+      "radio": 0.0035,
+      "alto": 0.0821,
+      "material": "metal"
+    },
+    {
+      "forma": "cilindro",
+      "centro": [
+        0.0,
+        0.04667
+      ],
+      "radio": 0.0035,
+      "alto": 0.0621,
+      "material": "metal"
+    },
+    {
+      "forma": "sensor",
+      "caja": {
+        "centro": [
+          0,
+          0,
+          0.092
+        ],
+        "medidas": [
+          0.028,
+          0.01,
+          0.03
+        ]
+      },
+      "evento": "paso"
+    }
+  ],
+  "activos": [],
+  "eventos": [
+    "paso"
+  ],
+  "nivel": "aire",
+  "z_base": 0.0556,
+  "apoyos": [
+    {
+      "centro": [
+        0.0,
+        -0.02333
+      ],
+      "radio": 0.0035
+    },
+    {
+      "centro": [
+        0.0,
+        0.04667
+      ],
+      "radio": 0.0035
+    }
+  ]
+}
